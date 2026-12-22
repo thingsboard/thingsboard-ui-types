@@ -58,6 +58,7 @@ export declare class DevicesHomeComponent {
     }>;
     private readonly queries;
     constructor();
+    onPress(event: CustomEvent<string>): void;
     pick(tile: DeviceTile): void;
     sortBy(key: DeviceSortKey): void;
     ariaSort(key: DeviceSortKey): string;

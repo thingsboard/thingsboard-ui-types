@@ -44,6 +44,11 @@ export declare class SolutionOverviewComponent implements OnChanges, AfterViewIn
         icon: string;
         palette: string;
     };
+    readonly roleKind: import("@home/components/ai/ai-action.models").AiEntityKind;
+    readonly fieldKind: import("@home/components/ai/ai-action.models").AiEntityKind;
+    readonly alarmRuleKind: import("@home/components/ai/ai-action.models").AiEntityKind;
+    readonly profileChipKind: import("@home/components/ai/ai-action.models").AiEntityKind;
+    unnamedLabel(entity: SolutionDescriptorEntityBase): string;
     typeLabel(entity: SolutionDescriptorEntityBase): string;
     relationsOf(entity: SolutionDescriptorEntityBase): SolutionDescriptorEntityBaseRelation[];
     dataOf(entity: SolutionDescriptorEntityBase): string;

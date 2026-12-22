@@ -11,13 +11,14 @@ export declare class WelcomeInvitationComponent implements AfterViewInit {
     private data;
     private dialogRef;
     private translate;
+    private dictation;
     readonly cards = 5;
     readonly cardNumbers: number[];
     readonly person: TourPerson;
     readonly step: import("@angular/core").WritableSignal<number>;
     readonly steps: import("@angular/core").Signal<number[]>;
     private frames;
-    private readonly context;
+    private context;
     private readonly coverWords;
     ngAfterViewInit(): void;
     show(k: number): void;

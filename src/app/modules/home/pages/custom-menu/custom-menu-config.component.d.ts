@@ -9,8 +9,8 @@ import { AbstractControl, FormControl, UntypedFormBuilder, UntypedFormGroup } fr
 import { CustomMenuService } from '@core/http/custom-menu.service';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
 import { HasDirtyFlag } from '@core/guards/confirm-on-exit.guard';
-import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { CustomMenuEditorService } from '@home/pages/custom-menu/custom-menu-editor.service';
 import * as i0 from "@angular/core";
 export declare class CustomMenuConfigComponent extends PageComponent implements OnInit, OnDestroy, HasDirtyFlag {
     protected store: Store<AppState>;
@@ -34,9 +34,13 @@ export declare class CustomMenuConfigComponent extends PageComponent implements 
     readonly: boolean;
     showHiddenItems: FormControl;
     customMenuFormGroup: UntypedFormGroup;
+    get hasNotRenderedErrors(): boolean;
     get dragEnabled(): boolean;
     private aiAssistantPanelService;
     private destroyRef;
+    readonly editor: CustomMenuEditorService;
+    private injector;
+    private translate;
     constructor(store: Store<AppState>, fb: UntypedFormBuilder, router: Router, route: ActivatedRoute, customMenuService: CustomMenuService, userPermissionsService: UserPermissionsService, dialog: MatDialog, breakpointObserver: BreakpointObserver);
     ngOnInit(): void;
     ngOnDestroy(): void;
@@ -45,11 +49,12 @@ export declare class CustomMenuConfigComponent extends PageComponent implements 
     resetToDefault(): void;
     hideAll(): void;
     save(): void;
-    menuItemDrop(event: CdkDragDrop<string[]>): void;
     visibleMenuItemsControls(): Array<AbstractControl>;
     removeCustomMenuItem(index: number): void;
+    private notifySectionDeleted;
     isCustom(menuItemControl: AbstractControl): boolean;
     addCustomMenuItem(index?: number): void;
+    private initEditor;
     private menuItemsFormArray;
     private actualItemIndex;
     private prepareMenuItemsFormArray;

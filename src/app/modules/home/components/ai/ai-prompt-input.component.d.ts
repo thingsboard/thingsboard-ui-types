@@ -2,6 +2,8 @@ import { aiFileName } from '@home/components/ai/ai-file.models';
 import { AfterViewInit, ElementRef, EventEmitter, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { MatMenuTrigger } from '@angular/material/menu';
+import { AiComposerDictation, AiMicDevice } from '@home/components/ai/ai-composer-dictation';
 import { AiLinesQuote, AiPromptMessage, AiResourceConfig, AiResourceInfo } from '@shared/models/ai-chat.models';
 import * as i0 from "@angular/core";
 interface PendingAttachment {
@@ -18,6 +20,8 @@ interface PendingAttachment {
     upload?: Subscription;
 }
 export declare class AiPromptInputComponent implements OnChanges, AfterViewInit, OnDestroy {
+    private static lengthIds;
+    readonly lengthId: string;
     readonly fileName: typeof aiFileName;
     private aiResourceService;
     private translate;
@@ -25,6 +29,18 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private renderer;
     private dialog;
     private host;
+    readonly dictation: AiComposerDictation;
+    readonly micMenuTrigger: import("@angular/core").Signal<MatMenuTrigger>;
+    readonly micMenuOpen: import("@angular/core").WritableSignal<boolean>;
+    private micButton;
+    private composerBox;
+    private fieldBox;
+    private eqCell;
+    private said;
+    private ghost;
+    private menuOpener;
+    scrolls: import("@angular/core").WritableSignal<boolean>;
+    scrollAt: import("@angular/core").WritableSignal<string>;
     placeholder: string;
     suggestion: string | null;
     ghostTight: import("@angular/core").WritableSignal<boolean>;
@@ -45,6 +61,7 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     sendWhileWorking: boolean;
     blocked: boolean;
     stopped: EventEmitter<void>;
+    toastTarget: string | undefined;
     get working(): boolean;
     get canStop(): boolean;
     stop(): void;
@@ -59,6 +76,8 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     accept: import("@angular/core").Signal<string>;
     maxPerMessage: import("@angular/core").Signal<number>;
     maxSize: import("@angular/core").Signal<string>;
+    maxMessageLength: import("@angular/core").Signal<number>;
+    textLength: import("@angular/core").WritableSignal<number>;
     uploading: import("@angular/core").Signal<boolean>;
     hasText: import("@angular/core").WritableSignal<boolean>;
     dragging: import("@angular/core").WritableSignal<boolean>;
@@ -68,12 +87,19 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private unlisten;
     private flyTimer;
     private destroyed;
+    get showGhost(): boolean;
     get canSend(): boolean;
+    get sentLength(): number;
+    get tooLong(): boolean;
+    get describedBy(): string | null;
+    get showsLength(): boolean;
     private hasContent;
     ngOnChanges(changes: SimpleChanges): void;
     ngAfterViewInit(): void;
+    private unlistenField;
     ngOnDestroy(): void;
     openShortcuts(event: MouseEvent): void;
+    keepFieldFocused(event: MouseEvent): void;
     onKeydown(event: KeyboardEvent): void;
     onInput(): void;
     send(): void;
@@ -95,6 +121,14 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private patch;
     private fly;
     private resize;
+    private alignGhost;
+    private fitFieldToGhost;
+    private edge;
+    takeSuggestion(): void;
+    onMicContextMenu(event: MouseEvent): void;
+    openMicMenu(opener: HTMLElement): void;
+    onMicMenuClosed(): void;
+    pickDevice(device: AiMicDevice): void;
     ghostHead(): string;
     ghostLast(): string;
     private fitGhost;
@@ -105,6 +139,6 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private listenForDrops;
     private stopListening;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiPromptInputComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiPromptInputComponent, "tb-ai-prompt-input", never, { "placeholder": { "alias": "placeholder"; "required": false; }; "suggestion": { "alias": "suggestion"; "required": false; }; "quote": { "alias": "quote"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "docked": { "alias": "docked"; "required": false; }; "slim": { "alias": "slim"; "required": false; }; "pinned": { "alias": "pinned"; "required": false; }; "dropZone": { "alias": "dropZone"; "required": false; }; "showAutoApprove": { "alias": "showAutoApprove"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "autoApproveInChat": { "alias": "autoApproveInChat"; "required": false; }; "stoppable": { "alias": "stoppable"; "required": false; }; "stopping": { "alias": "stopping"; "required": false; }; "sendWhileWorking": { "alias": "sendWhileWorking"; "required": false; }; "blocked": { "alias": "blocked"; "required": false; }; }, { "quoteRemoved": "quoteRemoved"; "messageSent": "messageSent"; "autoApproveChange": "autoApproveChange"; "stopped": "stopped"; }, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiPromptInputComponent, "tb-ai-prompt-input", never, { "placeholder": { "alias": "placeholder"; "required": false; }; "suggestion": { "alias": "suggestion"; "required": false; }; "quote": { "alias": "quote"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "docked": { "alias": "docked"; "required": false; }; "slim": { "alias": "slim"; "required": false; }; "pinned": { "alias": "pinned"; "required": false; }; "dropZone": { "alias": "dropZone"; "required": false; }; "showAutoApprove": { "alias": "showAutoApprove"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "autoApproveInChat": { "alias": "autoApproveInChat"; "required": false; }; "stoppable": { "alias": "stoppable"; "required": false; }; "stopping": { "alias": "stopping"; "required": false; }; "sendWhileWorking": { "alias": "sendWhileWorking"; "required": false; }; "blocked": { "alias": "blocked"; "required": false; }; "toastTarget": { "alias": "toastTarget"; "required": false; }; }, { "quoteRemoved": "quoteRemoved"; "messageSent": "messageSent"; "autoApproveChange": "autoApproveChange"; "stopped": "stopped"; }, never, never, false, never>;
 }
 export {};

@@ -1,6 +1,6 @@
 import { AfterViewChecked, EventEmitter } from '@angular/core';
 import { AiFile, aiFileMark, aiFileName } from '@home/components/ai/ai-file.models';
-import { AiConnectionCheck, AiHandOver } from '@home/components/ai/ai-action.models';
+import { AiConnectionCheck, AiHandOver, AiReading, AiTestValue } from '@home/components/ai/ai-action.models';
 import * as i0 from "@angular/core";
 export interface AiHandOverWait {
     running: boolean;
@@ -8,6 +8,20 @@ export interface AiHandOverWait {
     progress?: string;
     endedAt?: number;
     check?: AiConnectionCheck | null;
+    test?: AiTestValue;
+    watch?: AiHandOverWatch;
+}
+export interface AiHandOverWatch {
+    key: string;
+    deviceId: string;
+    since: number;
+    until: number;
+}
+export interface AiHandOverWatchEnd {
+    key: string;
+    kind: 'arrived' | 'ended' | 'stopped';
+    at: number;
+    readings?: AiReading[];
 }
 export interface AiHandOverProgress {
     title: string;
@@ -17,6 +31,8 @@ export interface AiHandOverProgress {
     steps: number;
 }
 export declare function aiHandOverProgress(cardId: string): AiHandOverProgress | null;
+export declare function aiHandOverWatchEnd(key: string): AiHandOverWatchEnd | undefined;
+export declare function aiSaveHandOverWatchEnd(end: AiHandOverWatchEnd): void;
 export declare class AiHandOverComponent implements AfterViewChecked {
     handOver: import("@angular/core").InputSignal<AiHandOver>;
     wait: import("@angular/core").InputSignal<AiHandOverWait>;
@@ -32,11 +48,21 @@ export declare class AiHandOverComponent implements AfterViewChecked {
     compose: EventEmitter<string>;
     openFile: EventEmitter<AiFile>;
     listenAgain: EventEmitter<void>;
+    testSent: EventEmitter<void>;
+    watchEnded: EventEmitter<AiHandOverWatchEnd>;
     readonly fileMark: typeof aiFileMark;
     readonly fileName: typeof aiFileName;
     private host;
     private translate;
     private clipboard;
+    private attributeService;
+    private injector;
+    private watched;
+    private watchSub;
+    private sentNote;
+    private listenAgainButton;
+    private stoppedRow;
+    private watching;
     readonly picked: import("@angular/core").WritableSignal<string>;
     readonly ticked: import("@angular/core").WritableSignal<ReadonlySet<number>>;
     readonly shown: import("@angular/core").WritableSignal<ReadonlySet<string>>;
@@ -56,6 +82,8 @@ export declare class AiHandOverComponent implements AfterViewChecked {
     readonly arrivedLine: import("@angular/core").Signal<any>;
     readonly waiting: import("@angular/core").Signal<boolean>;
     readonly canSendTest: import("@angular/core").Signal<boolean>;
+    readonly sentTest: import("@angular/core").Signal<AiTestValue>;
+    readonly sentTestTitle: import("@angular/core").Signal<any>;
     readonly testNote: import("@angular/core").Signal<any>;
     readonly elapsed: import("@angular/core").Signal<number>;
     readonly clock: import("@angular/core").Signal<string>;
@@ -78,10 +106,14 @@ export declare class AiHandOverComponent implements AfterViewChecked {
     reveal(key: string): void;
     masked(value: string): string;
     copy(key: string, value: string): void;
+    stopListening(): void;
+    private watch;
+    private endWatch;
+    private clearWatch;
     sendTest(): Promise<void>;
     unfold(): void;
     startPaste(intro: string): void;
     say(key: string): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiHandOverComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiHandOverComponent, "tb-ai-hand-over", never, { "handOver": { "alias": "handOver"; "required": true; "isSignal": true; }; "wait": { "alias": "wait"; "required": false; "isSignal": true; }; "time": { "alias": "time"; "required": false; "isSignal": true; }; "files": { "alias": "files"; "required": false; "isSignal": true; }; "cardId": { "alias": "cardId"; "required": false; "isSignal": true; }; "testRequest": { "alias": "testRequest"; "required": false; "isSignal": true; }; "canListenAgain": { "alias": "canListenAgain"; "required": false; "isSignal": true; }; }, { "prompt": "prompt"; "stop": "stop"; "compose": "compose"; "openFile": "openFile"; "listenAgain": "listenAgain"; }, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiHandOverComponent, "tb-ai-hand-over", never, { "handOver": { "alias": "handOver"; "required": true; "isSignal": true; }; "wait": { "alias": "wait"; "required": false; "isSignal": true; }; "time": { "alias": "time"; "required": false; "isSignal": true; }; "files": { "alias": "files"; "required": false; "isSignal": true; }; "cardId": { "alias": "cardId"; "required": false; "isSignal": true; }; "testRequest": { "alias": "testRequest"; "required": false; "isSignal": true; }; "canListenAgain": { "alias": "canListenAgain"; "required": false; "isSignal": true; }; }, { "prompt": "prompt"; "stop": "stop"; "compose": "compose"; "openFile": "openFile"; "listenAgain": "listenAgain"; "testSent": "testSent"; "watchEnded": "watchEnded"; }, never, never, false, never>;
 }

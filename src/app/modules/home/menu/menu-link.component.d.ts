@@ -8,8 +8,12 @@ export declare class MenuLinkComponent implements OnInit {
     private chats;
     private countsChats;
     private solutions;
+    private elementRef;
+    private destroyRef;
+    private injector;
     readonly needYou: import("@angular/core").Signal<number>;
     ngOnInit(): void;
+    private watchInView;
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuLinkComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<MenuLinkComponent, "tb-menu-link", never, { "section": { "alias": "section"; "required": false; }; "collapsed": { "alias": "collapsed"; "required": false; }; }, {}, never, never, false, never>;
 }

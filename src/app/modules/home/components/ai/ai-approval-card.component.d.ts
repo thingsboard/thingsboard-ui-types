@@ -14,6 +14,10 @@ export interface AiReviewRow {
     value: string;
     image?: boolean;
     currentImage?: boolean;
+    imageText?: string;
+    currentImageText?: string;
+    swatch?: string;
+    currentSwatch?: string;
     code?: boolean;
     lang?: string;
     chip?: {
@@ -28,7 +32,9 @@ export declare class AiApprovalCardComponent implements OnChanges, AfterViewChec
     durationMs?: number;
     autoApprove: boolean;
     answered: boolean;
+    approvedByReply: boolean;
     busy: boolean;
+    reopened: number;
     denyInput: ElementRef<HTMLInputElement>;
     approvalAction: EventEmitter<ApprovalResult>;
     answerLater: EventEmitter<ApprovalResult>;
@@ -38,11 +44,17 @@ export declare class AiApprovalCardComponent implements OnChanges, AfterViewChec
     handedOver: AiAction | null;
     handedFacts: AiDetailFact[];
     private autoApproved;
+    private answeredFrom;
+    denyDraft: string;
+    denyLength: number;
+    private static denyLengthIds;
+    readonly denyLengthId: string;
     private readonly cd;
     private readonly translate;
     private readonly clipboard;
     private readonly host;
     private readonly loader;
+    readonly maxReasonLength: import("@angular/core").Signal<number>;
     listing: AiRecordView | null;
     private listingId;
     ngAfterViewChecked(): void;
@@ -56,6 +68,7 @@ export declare class AiApprovalCardComponent implements OnChanges, AfterViewChec
     get planned(): boolean;
     get hubVersionId(): string | null;
     get approveLabel(): string;
+    get approveIcon(): string;
     get recordName(): string;
     get alarmRule(): boolean;
     get meta(): string;
@@ -69,13 +82,16 @@ export declare class AiApprovalCardComponent implements OnChanges, AfterViewChec
     toggleUnchanged(): void;
     approve(): void;
     deny(): void;
+    get showsDenyLength(): boolean;
+    get denyTooLong(): boolean;
     sendDeny(words: string): void;
     closeDeny(): void;
     private loadListing;
     private rows;
+    private swatch;
     private chip;
     private value;
     private typeLabel;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiApprovalCardComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiApprovalCardComponent, "tb-ai-approval-card", never, { "data": { "alias": "data"; "required": false; }; "completedExecution": { "alias": "completedExecution"; "required": false; }; "durationMs": { "alias": "durationMs"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "answered": { "alias": "answered"; "required": false; }; "busy": { "alias": "busy"; "required": false; }; }, { "approvalAction": "approvalAction"; "answerLater": "answerLater"; }, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiApprovalCardComponent, "tb-ai-approval-card", never, { "data": { "alias": "data"; "required": false; }; "completedExecution": { "alias": "completedExecution"; "required": false; }; "durationMs": { "alias": "durationMs"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "answered": { "alias": "answered"; "required": false; }; "approvedByReply": { "alias": "approvedByReply"; "required": false; }; "busy": { "alias": "busy"; "required": false; }; "reopened": { "alias": "reopened"; "required": false; }; }, { "approvalAction": "approvalAction"; "answerLater": "answerLater"; }, never, never, false, never>;
 }

@@ -19,6 +19,10 @@ export declare class AiAssistantButtonComponent {
     private introSeen;
     private welcomeSeen;
     readonly introOpen: import("@angular/core").WritableSignal<boolean>;
+    private wasOpen;
+    private focusOnReturn;
+    private closedEffect;
+    private returnFocusEffect;
     private introPopup;
     private introTimer;
     readonly cue: import("@angular/core").Signal<{

@@ -5,6 +5,7 @@ export declare class SysAdminHomeComponent {
     private readonly store;
     private readonly settings;
     private readonly mobileQrEnabled;
+    private readonly getStartedPlace;
     readonly getStartedShown: import("@angular/core").Signal<boolean>;
     readonly cards: import("@angular/core").Signal<HomeCardId[]>;
     readonly mainCards: import("@angular/core").Signal<HomeCardId[]>;

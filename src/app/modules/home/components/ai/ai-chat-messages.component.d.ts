@@ -12,7 +12,7 @@ import { AiFile, aiFileMark, aiFileName, AiMadeFile } from '@home/components/ai/
 import { MatDialog } from '@angular/material/dialog';
 import { AiResourceService } from '@core/http/ai-resource.service';
 import { EntityId } from '@shared/models/id/entity-id';
-import { AiHandOverWait } from '@home/components/ai/ai-hand-over.component';
+import { AiHandOverWait, AiHandOverWatchEnd } from '@home/components/ai/ai-hand-over.component';
 import { AiDetailNames } from '@home/components/ai/ai-action-detail.models';
 import { Router } from '@angular/router';
 import * as i0 from "@angular/core";
@@ -46,10 +46,14 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     completedExecutions: Record<string, ToolExecutionResult>;
     toolDurations: Record<string, number>;
     autoApprove: boolean;
+    planStarting: boolean;
     scrollContainer: HTMLElement;
     initialScroll: 'lastUserMessage' | 'bottom';
     denyReasons: Record<string, string>;
+    approvedByReply: ReadonlySet<string>;
+    reopenedCards: Record<string, number>;
     work: AiWorkState | undefined;
+    streamPaused: boolean;
     feedback: boolean;
     shownFile: string | null;
     latestFiles: Map<string, AiFile>;
@@ -67,8 +71,11 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     resume: EventEmitter<void>;
     dockShown: EventEmitter<boolean>;
     listen: EventEmitter<void>;
+    deviceArrived: EventEmitter<void>;
     slotTaken: boolean;
     testRequests: Record<string, number>;
+    private sentTests;
+    private watchEnds;
     private readonly severityWord;
     dock: AiDockRow | null;
     private madeUrls;
@@ -85,11 +92,12 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     changePlan: EventEmitter<void>;
     openFile: EventEmitter<AiFile>;
     prompt: EventEmitter<string>;
-    stopRun: EventEmitter<void>;
+    stopWait: EventEmitter<void>;
     compose: EventEmitter<string>;
     answer: EventEmitter<{
         message: string;
         secrets?: Record<string, string>;
+        skipped?: boolean;
     }>;
     resourceError: EventEmitter<any>;
     waitApproval: boolean;
@@ -110,6 +118,7 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     retryIndex: number;
     stoppedSteps: Record<number, number>;
     answersAt: Record<number, AiQuestionAnswer[]>;
+    readonly skippedAnswers: Set<string>;
     offerIndex: number;
     streaming: boolean;
     files: Record<number, AiFile>;
@@ -144,6 +153,8 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     private unfolded;
     private dayTimer;
     private static readonly PIN_TO_BOTTOM_MS;
+    private static readonly USER_SCROLL_MS;
+    private static readonly TURN_END_FOLLOW_MS;
     private static readonly COPIED_MS;
     private static readonly FOLD_LINES;
     private static readonly FOLD_CHARS;
@@ -155,6 +166,7 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     reportProblem: AnswerProblem | null;
     copiedIndex: number;
     private cd;
+    private linkActions;
     private copiedTimeout;
     constructor(elementRef: ElementRef<HTMLElement>, clipboard: ClipboardService, translate: TranslateService, router: Router, dialog: MatDialog, aiResourceService: AiResourceService);
     madeUrl(file: AiMadeFile): Observable<string | null>;
@@ -166,6 +178,7 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     decorateCode(answer: HTMLElement, message?: ChatMessage): void;
     private sectionScope;
     openInApp(event: MouseEvent): void;
+    pressLinkAction(event: KeyboardEvent): void;
     isFolded(index: number, content: string): boolean;
     unfold(index: number): void;
     withoutDoneMark(content: string): string;
@@ -188,6 +201,7 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     private turnStart;
     private answeredApprovals;
     private isAnswered;
+    private hasPendingApproval;
     approval($event: ApprovalResult): void;
     private refreshDayLines;
     private dayLabel;
@@ -195,6 +209,7 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     private findReadGroups;
     isListedAction(message: ChatMessage, index?: number): boolean;
     answerQuestions(answers: AiQuestionAnswer[]): void;
+    skipQuestions(answers: AiQuestionAnswer[]): void;
     failText(index: number, message: GeneralChatMessage): string;
     clockText(time?: number): string;
     stoppedText(index: number, content: string): string;
@@ -205,7 +220,6 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     offerActions(): AiCardAction[];
     offerAct(id: string): void;
     listenAgain(): void;
-    resumeActions(): AiCardAction[];
     chipActions(chips: Array<{
         id: string;
         label: string;
@@ -224,9 +238,14 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     private findLastAnswerIndex;
     dockClicked(event: MouseEvent): void;
     toDockCard(): void;
+    watchEnded(end: AiHandOverWatchEnd): void;
+    testSent(executionId: string): void;
     dockTest(): void;
     private findDock;
     private followDock;
+    private watchIntent;
+    private unwatchIntent;
+    private shouldFollow;
     private placeDock;
     ngOnDestroy(): void;
     private pinToBottom;
@@ -238,10 +257,15 @@ export declare class AiChatMessagesComponent implements OnChanges, OnDestroy {
     private scrollToStart;
     parseResult(msg: string): string;
     private motion;
+    private following;
+    private userInputAt;
+    private intentScroller;
+    private readonly markUserInput;
+    private readonly trackIntent;
     private get scroller();
     private isNearBottom;
     private isValidJson;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiChatMessagesComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiChatMessagesComponent, "tb-ai-chat-messages", never, { "messages": { "alias": "messages"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "additionalStyles": { "alias": "additionalStyles"; "required": false; }; "completedExecutions": { "alias": "completedExecutions"; "required": false; }; "toolDurations": { "alias": "toolDurations"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "scrollContainer": { "alias": "scrollContainer"; "required": false; }; "initialScroll": { "alias": "initialScroll"; "required": false; }; "denyReasons": { "alias": "denyReasons"; "required": false; }; "work": { "alias": "work"; "required": false; }; "feedback": { "alias": "feedback"; "required": false; }; "shownFile": { "alias": "shownFile"; "required": false; }; "ghostFirst": { "alias": "ghostFirst"; "required": false; }; "slotTaken": { "alias": "slotTaken"; "required": false; }; }, { "rate": "rate"; "chip": "chip"; "report": "report"; "approvalAction": "approvalAction"; "answerLater": "answerLater"; "editMessage": "editMessage"; "resume": "resume"; "dockShown": "dockShown"; "listen": "listen"; "retry": "retry"; "autoApproveRest": "autoApproveRest"; "runPlan": "runPlan"; "changePlan": "changePlan"; "openFile": "openFile"; "prompt": "prompt"; "stopRun": "stopRun"; "compose": "compose"; "answer": "answer"; "resourceError": "resourceError"; }, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiChatMessagesComponent, "tb-ai-chat-messages", never, { "messages": { "alias": "messages"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "additionalStyles": { "alias": "additionalStyles"; "required": false; }; "completedExecutions": { "alias": "completedExecutions"; "required": false; }; "toolDurations": { "alias": "toolDurations"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "planStarting": { "alias": "planStarting"; "required": false; }; "scrollContainer": { "alias": "scrollContainer"; "required": false; }; "initialScroll": { "alias": "initialScroll"; "required": false; }; "denyReasons": { "alias": "denyReasons"; "required": false; }; "approvedByReply": { "alias": "approvedByReply"; "required": false; }; "reopenedCards": { "alias": "reopenedCards"; "required": false; }; "work": { "alias": "work"; "required": false; }; "streamPaused": { "alias": "streamPaused"; "required": false; }; "feedback": { "alias": "feedback"; "required": false; }; "shownFile": { "alias": "shownFile"; "required": false; }; "ghostFirst": { "alias": "ghostFirst"; "required": false; }; "slotTaken": { "alias": "slotTaken"; "required": false; }; }, { "rate": "rate"; "chip": "chip"; "report": "report"; "approvalAction": "approvalAction"; "answerLater": "answerLater"; "editMessage": "editMessage"; "resume": "resume"; "dockShown": "dockShown"; "listen": "listen"; "deviceArrived": "deviceArrived"; "retry": "retry"; "autoApproveRest": "autoApproveRest"; "runPlan": "runPlan"; "changePlan": "changePlan"; "openFile": "openFile"; "prompt": "prompt"; "stopWait": "stopWait"; "compose": "compose"; "answer": "answer"; "resourceError": "resourceError"; }, never, never, false, never>;
 }
 export {};

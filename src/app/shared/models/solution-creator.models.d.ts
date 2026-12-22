@@ -257,6 +257,7 @@ export interface GeneralChatMessage {
     time?: number;
     questions?: AiQuestion[];
     answers?: AiQuestionAnswer[];
+    skipped?: boolean;
     done?: boolean;
     lead?: string;
     note?: string;

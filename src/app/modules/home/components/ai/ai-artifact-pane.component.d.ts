@@ -7,10 +7,13 @@ export declare class AiArtifactPaneComponent implements AfterViewInit {
     width: import("@angular/core").WritableSignal<number>;
     scrolled: import("@angular/core").WritableSignal<boolean>;
     more: import("@angular/core").WritableSignal<boolean>;
+    leaving: import("@angular/core").WritableSignal<boolean>;
+    narrow: import("@angular/core").WritableSignal<boolean>;
     private host;
     private destroyRef;
     ngAfterViewInit(): void;
     refreshEdges(): void;
+    close(): void;
     onEscape(event: Event): void;
     onDocumentEscape(event: KeyboardEvent): void;
     private onColumnsEscape;

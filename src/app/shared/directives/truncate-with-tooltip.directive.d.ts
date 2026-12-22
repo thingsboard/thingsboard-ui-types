@@ -1,18 +1,21 @@
-import { ElementRef, OnInit, Renderer2 } from '@angular/core';
+import { AfterViewInit, DestroyRef, ElementRef, NgZone, OnInit, Renderer2 } from '@angular/core';
 import { MatTooltip, TooltipPosition } from '@angular/material/tooltip';
-import { ContentObserver } from '@angular/cdk/observers';
 import * as i0 from "@angular/core";
 import * as i1 from "@angular/material/tooltip";
-export declare class TruncateWithTooltipDirective implements OnInit {
+export declare class TruncateWithTooltipDirective implements OnInit, AfterViewInit {
     private elementRef;
     private renderer;
     private tooltip;
-    private contentObserver;
+    private ngZone;
+    private destroyRef;
     text: import("@angular/core").InputSignal<string>;
     tooltipEnabled: import("@angular/core").InputSignalWithTransform<boolean, unknown>;
     position: import("@angular/core").InputSignal<TooltipPosition>;
-    constructor(elementRef: ElementRef<HTMLElement>, renderer: Renderer2, tooltip: MatTooltip, contentObserver: ContentObserver);
+    constructor(elementRef: ElementRef<HTMLElement>, renderer: Renderer2, tooltip: MatTooltip, ngZone: NgZone, destroyRef: DestroyRef);
     ngOnInit(): void;
+    ngAfterViewInit(): void;
+    private message;
+    private updateMessage;
     private showTooltipOnOverflow;
     private applyTruncationStyles;
     private isOverflown;

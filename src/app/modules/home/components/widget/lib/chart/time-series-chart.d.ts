@@ -26,6 +26,8 @@ export declare class TbTimeSeriesChart {
     private dataZoomResetting;
     private dataZoomUpdatePending;
     private dataZoomDebounce;
+    private barsAnimationResume;
+    private pausedBarItems;
     private lastDataZoomStart;
     private lastDataZoomEnd;
     private timewindowChanged;
@@ -44,6 +46,8 @@ export declare class TbTimeSeriesChart {
     private barRenderSharedContext;
     private latestData;
     private onParentScroll;
+    private onPixelRatioChange;
+    private pixelRatioQuery;
     private unitService;
     yMin$: import("rxjs").Observable<number>;
     yMax$: import("rxjs").Observable<number>;
@@ -82,7 +86,11 @@ export declare class TbTimeSeriesChart {
     private minTopOffset;
     private minBottomOffset;
     private _onParentScroll;
+    private watchPixelRatio;
+    private devicePixelRatio;
+    private _onPixelRatioChange;
     private onResize;
     private animationEnabled;
+    private pauseBarsAnimation;
     private updateBarsAnimation;
 }

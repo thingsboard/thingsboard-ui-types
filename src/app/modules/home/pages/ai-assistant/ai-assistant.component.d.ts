@@ -10,6 +10,7 @@ export interface AiRailRow {
     id: string;
     title: string;
     createdTime: number;
+    activeTime: number;
     pinned: boolean;
     pinnedTime?: number;
     prompt?: string;
@@ -39,6 +40,10 @@ export declare class AiAssistantComponent implements OnInit, OnDestroy {
     solutionId: import("@angular/core").WritableSignal<string>;
     getStarted: import("@angular/core").WritableSignal<boolean>;
     cli: import("@angular/core").WritableSignal<boolean>;
+    chatsFailed: import("@angular/core").WritableSignal<{
+        reason: string | null;
+    }>;
+    reloading: import("@angular/core").WritableSignal<boolean>;
     aiChats: AiChatsService;
     private aiChat;
     aiSolutions: AiSolutionsService;
@@ -57,11 +62,24 @@ export declare class AiAssistantComponent implements OnInit, OnDestroy {
     private route;
     private panelService;
     private tourService;
+    touring: import("@angular/core").Signal<boolean>;
+    readonly tourRows: {
+        group: string;
+        rows: {
+            title: string;
+            level?: 'needs';
+            solution?: boolean;
+        }[];
+    }[];
     private initialSelection;
     private host;
     private browsing;
     private pendingEdit;
     private ready;
+    private readonly serviceStatus;
+    serviceDown: import("@angular/core").Signal<boolean>;
+    private wasServiceDown;
+    private serviceWatch;
     private urlEffect;
     private composeEffect;
     private listEdgesEffect;
@@ -71,6 +89,8 @@ export declare class AiAssistantComponent implements OnInit, OnDestroy {
     private refreshTimer;
     ngOnDestroy(): void;
     ngOnInit(): void;
+    reloadChats(): void;
+    private loadFailed;
     onDocumentKeydown(event: KeyboardEvent): void;
     toggleRail(): void;
     openSearch(): void;
@@ -102,6 +122,8 @@ export declare class AiAssistantComponent implements OnInit, OnDestroy {
     levelOf(row: AiRailRow): ChatLevel | null;
     tipOf(row: AiRailRow): string;
     needsAttention(row: AiRailRow): boolean;
+    canRunAgain(chat: ChatInfo): boolean;
+    private static attentionRank;
     togglePinnedSolution(solution: SolutionInfo): void;
     openWaiting(): void;
     selectChat(chat: ChatInfo): void;
@@ -113,11 +135,13 @@ export declare class AiAssistantComponent implements OnInit, OnDestroy {
     togglePinned(chat: ChatInfo): void;
     deleteChat(chat: ChatInfo): void;
     private openFromUrl;
+    private landOpen;
     private landFolded;
     private landOnComposer;
     private setRailOpen;
     private settleRail;
     private initialRailOpen;
+    private reasonOf;
     private showErrorMessage;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiAssistantComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<AiAssistantComponent, "tb-ai-assistant", never, {}, {}, never, never, false, never>;

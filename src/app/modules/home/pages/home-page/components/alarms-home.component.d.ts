@@ -73,6 +73,7 @@ export declare class AlarmsHomeComponent {
     constructor();
     severityLabel(severity: AlarmSeverity | string): string;
     setMine(mine: boolean): void;
+    onPress(event: CustomEvent<string>): void;
     pick(tile: SeverityTile): void;
     sortBy(key: AlarmSortKey): void;
     sortIcon(key: AlarmSortKey): string;

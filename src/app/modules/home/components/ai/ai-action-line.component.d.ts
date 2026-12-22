@@ -32,14 +32,13 @@ export declare class AiActionLineComponent {
     }>;
     private isAlarmRule;
     readonly runWords: import("@angular/core").Signal<string>;
+    readonly midWords: import("@angular/core").Signal<string>;
+    readonly stoppedWords: import("@angular/core").Signal<any>;
     running: import("@angular/core").Signal<any>;
     outcome: import("@angular/core").Signal<any>;
     arrival: import("@angular/core").Signal<{
         text: any;
-        readings: {
-            key: string;
-            value: string;
-        }[];
+        readings: import("@home/components/ai/ai-action.models").AiReading[];
     }>;
     private outcomeWords;
     names: import("@angular/core").InputSignal<AiDetailNames>;
@@ -88,7 +87,6 @@ export declare class AiActionLineComponent {
     toggle(event?: Event): void;
     lineClicked(event: MouseEvent): void;
     private reason;
-    private lowerFirst;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiActionLineComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<AiActionLineComponent, "tb-ai-action-line", never, { "action": { "alias": "action"; "required": true; "isSignal": true; }; "more": { "alias": "more"; "required": false; "isSignal": true; }; "group": { "alias": "group"; "required": false; "isSignal": true; }; "outcomeText": { "alias": "outcomeText"; "required": false; "isSignal": true; }; "autoApproved": { "alias": "autoApproved"; "required": false; "isSignal": true; }; "linkEntity": { "alias": "linkEntity"; "required": false; "isSignal": true; }; "names": { "alias": "names"; "required": false; "isSignal": true; }; "facts": { "alias": "facts"; "required": false; "isSignal": true; }; }, {}, never, [".k-fix"], false, never>;
 }

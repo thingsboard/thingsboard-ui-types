@@ -34,7 +34,10 @@ export interface ChatInfo extends ChatConfiguration {
     status?: ChatStatus;
     statusReason?: string;
     updatedTime?: number;
+    waitingFor?: ChatWait;
 }
+export declare const CHAT_WAITS: readonly ["ANSWER", "APPROVAL"];
+export type ChatWait = typeof CHAT_WAITS[number];
 export type ChatStatus = 'RUNNING' | 'NEEDS_YOU' | 'NO_DATA' | 'FAILED';
 export type ChatLevel = 'needs' | 'nodata' | 'running' | 'error';
 export interface BaseChatEvent {
@@ -133,7 +136,7 @@ export interface ErrorEvent extends BaseChatEvent {
     data: {
         message: string;
         code?: 'CREDITS_USED_UP' | 'RATE_LIMITED';
-        reason?: 'NO_REPLY' | 'TIMED_OUT' | 'MODEL_ERROR' | 'FAILED';
+        reason?: 'NO_REPLY' | 'TIMED_OUT' | 'MODEL_ERROR' | 'FAILED' | 'CARD_ANSWERED';
         wrote?: boolean;
     };
 }
@@ -141,6 +144,8 @@ export interface AiNotice {
     kind: 'info' | 'warn' | 'block';
     icon: string;
     text: string;
+    key?: string;
+    renew?: boolean;
 }
 export interface ChatTitleGeneratedEvent extends BaseChatEvent {
     event: 'chatTitleGenerated';
@@ -197,6 +202,7 @@ export interface ApprovalResult {
     approved: boolean;
     autoApprove?: boolean;
     reason?: string;
+    reply?: boolean;
 }
 export declare enum ToolApprovalResult {
     APPROVED = "APPROVED",
@@ -375,6 +381,8 @@ export interface AiChatClientContext {
         ticked: string[];
         steps: number;
     };
+    skippedQuestions?: boolean;
+    planRun?: boolean;
 }
 export declare function aiClientOs(): string | undefined;
 export interface SendChatMessageRequest {
@@ -387,7 +395,7 @@ export interface SendChatMessageRequest {
     executionId?: string;
     reason?: string;
 }
-export type AiRunAgain = 'retry' | 'resume' | 'listen' | 'approve' | 'deny';
+export type AiRunAgain = 'retry' | 'resume' | 'listen' | 'arrived' | 'approve' | 'deny';
 export interface AiResourceFacts {
     pages?: number;
     rows?: number;
@@ -406,7 +414,9 @@ export interface AiResourceConfig {
     maxPerMessage: number;
     mediaTypes: string[];
     extensions: string[];
+    maxMessageLength?: number;
 }
+export declare function aiMaxReasonLength(config: AiResourceConfig | null): number;
 export interface AiLinesQuote {
     name: string;
     icon: string;
@@ -420,6 +430,8 @@ export interface AiPromptMessage {
     resources: AiResourceInfo[];
     quote?: AiLinesQuote;
     secrets?: Record<string, string>;
+    skippedQuestions?: boolean;
+    planRun?: boolean;
 }
 export declare function aiQuoteText(quote: AiLinesQuote, message: string): string;
 export declare function aiQuoteOf(content: string | undefined): {

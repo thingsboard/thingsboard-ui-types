@@ -91,6 +91,10 @@ export declare class SolutionChatComponent extends PageComponent implements OnIn
     }>;
     json: import("@angular/core").WritableSignal<boolean>;
     opening: import("@angular/core").WritableSignal<boolean>;
+    openFailed: import("@angular/core").WritableSignal<{
+        solutionId: string;
+        reason: string | null;
+    }>;
     jsonWrap: import("@angular/core").WritableSignal<boolean>;
     jsonWhitespace: import("@angular/core").WritableSignal<boolean>;
     jsonDark: import("@angular/core").WritableSignal<boolean>;
@@ -160,6 +164,7 @@ export declare class SolutionChatComponent extends PageComponent implements OnIn
     currentView: import("@angular/core").Signal<SolutionView>;
     showPane: import("@angular/core").Signal<boolean>;
     jsonAvailable: import("@angular/core").Signal<boolean>;
+    jsonWaiting: import("@angular/core").Signal<boolean>;
     trayNote: import("@angular/core").Signal<any>;
     showMoreExamples: import("@angular/core").WritableSignal<boolean>;
     isInitialEmpty: import("@angular/core").Signal<boolean>;
@@ -181,6 +186,9 @@ export declare class SolutionChatComponent extends PageComponent implements OnIn
     private workTimers;
     constructor(route: ActivatedRoute, solutionCreator: SolutionsCreatorService, router: Router, destroyRef: DestroyRef, elementRef: ElementRef, dialogService: DialogService, translate: TranslateService, sanitizer: DomSanitizer, aiSolutions: AiSolutionsService, authService: AuthService);
     ngOnInit(): void;
+    retryOpen(): void;
+    private fetchSolution;
+    private onOpened;
     ngOnDestroy(): void;
     toggleFullscreen(): void;
     renameTo(title: string): void;
@@ -191,6 +199,7 @@ export declare class SolutionChatComponent extends PageComponent implements OnIn
     private creditsLimitOf;
     private restorePrompt;
     private discardFreshSolution;
+    private static serviceRefused;
     private noticeFor;
     private setNotice;
     private wasStopped;
@@ -218,7 +227,6 @@ export declare class SolutionChatComponent extends PageComponent implements OnIn
     updatedSolutionDescriptor(descriptor: SolutionDescriptor): void;
     updatedDashboardOverview(dashboards: DashboardsOverview[]): void;
     get solutionMetadata(): Partial<SolutionMetadata>;
-    get nextButtonLabel(): string;
     updatedSolution($event: SolutionCreatorInfo): void;
     onInstalledChanged($event: {
         solutionId: string;
@@ -234,7 +242,7 @@ export declare class SolutionChatComponent extends PageComponent implements OnIn
     private rememberSolution;
     private sendDashboardConfigurationMsg;
     private updatedCurrentMsg;
-    showErrorMessage(error: any): void;
+    showErrorMessage(error: any, action?: string): void;
     private keepRunningListed;
     private resetSolution;
     private initPredefinedSolution;

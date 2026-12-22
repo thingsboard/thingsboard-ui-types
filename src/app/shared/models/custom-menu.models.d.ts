@@ -1,4 +1,5 @@
 import { MenuId, MenuReference } from '@core/services/menu.models';
+import { ValidatorFn } from '@angular/forms';
 import { BaseData } from '@shared/models/base-data';
 import { CustomMenuId } from '@shared/models/id/custom-menu-id';
 import { TenantId } from '@shared/models/id/tenant-id';
@@ -41,9 +42,8 @@ export interface MenuItem {
     pages?: MenuItem[];
     id?: MenuId;
 }
-export interface DefaultMenuItem extends MenuItem, MenuReference {
+export interface DefaultMenuItem extends MenuItem {
     id: MenuId;
-    pages?: DefaultMenuItem[];
 }
 export declare enum HomeMenuItemType {
     DEFAULT = "DEFAULT",
@@ -78,7 +78,6 @@ export interface CustomMenuItem extends MenuItem {
     hideDashboardToolbar?: boolean;
     url?: string;
     setAccessToken?: boolean;
-    pages?: CustomMenuItem[];
 }
 export interface CustomMenuConfig {
     items: MenuItem[];
@@ -95,11 +94,23 @@ export interface CustomMenuDeleteResult {
 export declare const toCustomMenuDeleteResult: (e?: any) => CustomMenuDeleteResult;
 export declare const isDefaultCustomMenuConflict: (e?: any) => boolean;
 export declare const isDefaultMenuItem: (item: MenuItem) => item is DefaultMenuItem;
+export declare const hiddenMenuItem: (item: MenuItem) => MenuItem;
 export declare const isHomeMenuItem: (item: MenuItem) => item is HomeMenuItem;
 export declare const isCustomMenuItem: (item: MenuItem) => item is CustomMenuItem;
+export type CMItemKind = 'home' | 'section' | 'tabbed' | 'item';
+export declare const cmItemKind: (item: MenuItem) => CMItemKind;
+export declare const hasInvalidMenuItem: (item: MenuItem) => boolean;
+export declare const keepsEmptyPageList: (item: MenuItem) => boolean;
+export declare const pagesKeptOnDelete: (section: MenuItem) => MenuItem[];
+export declare const cmItemNameValidator: ValidatorFn;
+export declare const isCustomizedDefaultMenuItem: (item: MenuItem) => boolean;
+export declare const setMenuItemTarget: (item: MenuItem, target: MenuItem | Pick<HomeMenuItem, "homeType">) => void;
+export declare const resetDefaultMenuItem: (item: MenuItem) => void;
+export declare const canPlaceMenuItem: (item: MenuItem, sourceParent: MenuItem | null, targetParent: MenuItem | null, sameContainer: boolean) => boolean;
 export declare const referenceToMenuItem: (reference: MenuReference) => DefaultMenuItem;
 export declare const isDefaultMenuConfig: (config: CustomMenuConfig, scope: CMScope) => boolean;
-export declare const withCurrentMenuIds: (config: CustomMenuConfig) => CustomMenuConfig;
+export declare const dedupeMenuItems: (items: MenuItem[]) => MenuItem[];
+export declare const normalizeCustomMenuConfig: (config: CustomMenuConfig) => CustomMenuConfig;
 export declare const defaultCustomMenuConfig: (scope: CMScope) => CustomMenuConfig;
 export declare const afterLoadCustomMenuConfig: (config: CustomMenuConfig, scope: CMScope) => CustomMenuConfig;
 export declare const beforeSaveCustomMenuConfig: (config: CustomMenuConfig, scope: CMScope) => CustomMenuConfig;

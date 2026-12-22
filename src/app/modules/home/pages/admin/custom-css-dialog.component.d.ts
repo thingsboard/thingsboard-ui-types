@@ -20,6 +20,8 @@ export declare class CustomCssDialogComponent extends DialogComponent<CustomCssD
     private cssEditor;
     private editorsResizeCaf;
     private editorResize$;
+    private aceSubscription;
+    private cssLinter;
     customCss: string;
     readonly: boolean;
     fullscreen: boolean;

@@ -23,6 +23,7 @@ export declare class WidgetComponentService {
     private http;
     private reportService;
     private cssParser;
+    private static readonly TERMINAL_STYLES_URL;
     private widgetsInfoFetchQueue;
     private init$;
     private missingWidgetType;
@@ -38,6 +39,9 @@ export declare class WidgetComponentService {
     private loadWidgetResources;
     private registerWidgetSettingsForms;
     private expandSettingComponentMap;
+    private usesTerminal;
+    private loadTerminalStyles;
+    private removeSlowTerminalStyleRules;
     private createWidgetControllerDescriptor;
     private processWidgetLoadError;
     private resolveWidgetsInfoFetchQueue;

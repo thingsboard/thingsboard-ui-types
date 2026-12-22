@@ -22,8 +22,10 @@ export declare class GetStartedHomeComponent {
     readonly state: import("@home/pages/home-page/home-load.service").HomeRead<GettingStarted>;
     readonly known: import("@angular/core").Signal<boolean>;
     readonly footText: import("@angular/core").Signal<any>;
+    private readonly doneKeys;
     readonly done: import("@angular/core").Signal<number>;
     readonly allDone: import("@angular/core").Signal<boolean>;
+    private readonly firstOpen;
     readonly open: import("@angular/core").Signal<number>;
     readonly progress: import("@angular/core").Signal<any>;
     constructor();

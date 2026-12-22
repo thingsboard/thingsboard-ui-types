@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { EntityInfo } from '@shared/models/entity.models';
 import { EntityFilter } from '@shared/models/query/query.models';
 import { EntityService } from '@core/http/entity.service';
+import { MatFormFieldAppearance, SubscriptSizing } from '@angular/material/form-field';
 import * as i0 from "@angular/core";
 export declare class AliasesEntityAutocompleteComponent implements ControlValueAccessor, OnInit, AfterViewInit {
     private store;
@@ -22,6 +23,8 @@ export declare class AliasesEntityAutocompleteComponent implements ControlValueA
     get required(): boolean;
     set required(value: boolean);
     disabled: boolean;
+    appearance: MatFormFieldAppearance;
+    subscriptSizing: SubscriptSizing;
     entityInfoInput: ElementRef;
     filteredEntityInfos: Observable<Array<EntityInfo>>;
     searchText: string;
@@ -39,5 +42,5 @@ export declare class AliasesEntityAutocompleteComponent implements ControlValueA
     getEntityInfos(searchText: string): Observable<PageData<EntityInfo>>;
     clear(): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<AliasesEntityAutocompleteComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AliasesEntityAutocompleteComponent, "tb-aliases-entity-autocomplete", never, { "alias": { "alias": "alias"; "required": false; }; "entityFilter": { "alias": "entityFilter"; "required": false; }; "required": { "alias": "required"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; }, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AliasesEntityAutocompleteComponent, "tb-aliases-entity-autocomplete", never, { "alias": { "alias": "alias"; "required": false; }; "entityFilter": { "alias": "entityFilter"; "required": false; }; "required": { "alias": "required"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "appearance": { "alias": "appearance"; "required": false; }; "subscriptSizing": { "alias": "subscriptSizing"; "required": false; }; }, {}, never, never, false, never>;
 }

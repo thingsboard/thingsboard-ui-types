@@ -5,6 +5,8 @@ import { Renderer2 } from '@angular/core';
 export declare function getAce(...preloadModules: string[]): Observable<any>;
 export declare function getAceDiff(): Observable<any>;
 export declare function getCssLanguageProvider(): Observable<LanguageProvider>;
+export declare const CSS_ACE_MODE_OPTIONS: Partial<Ace.EditorOptions>;
+export declare function attachCssLinter(editor: Ace.Editor): Observable<never>;
 export declare function updateEditorSize(editorElement: any, content: string, editor: Ace.Editor, renderer: Renderer2, options?: {
     showGutter?: boolean;
     ignoreHeight?: boolean;

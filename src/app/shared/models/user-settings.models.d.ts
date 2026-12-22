@@ -63,6 +63,7 @@ export interface GettingStarted {
     maxSelectedIndex?: number;
     lastSelectedIndex?: number;
     skipped?: string[];
+    done?: string[];
 }
 export interface AbstractUserDashboardInfo {
     id: string;

@@ -15,6 +15,7 @@ export interface HasDirtyFlag {
     isDirty: boolean;
     confirmOnExitMessage?: string;
 }
+export declare const isComponentDirty: (component: Partial<HasConfirmForm & HasDirtyFlag>) => boolean;
 export declare class ConfirmOnExitGuard {
     private store;
     private dialogService;

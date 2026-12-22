@@ -2,6 +2,7 @@ export interface SceneContext {
     t: (key: string, params?: Record<string, unknown>) => string;
     locale: string;
     still: boolean;
+    mic?: boolean;
 }
 export interface CoverWords {
     pill: string;

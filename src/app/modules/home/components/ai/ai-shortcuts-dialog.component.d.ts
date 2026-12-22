@@ -4,6 +4,7 @@ interface ShortcutRow {
     keys: string[][];
 }
 export declare class AiShortcutsDialogComponent {
+    private dictation;
     readonly groups: Array<{
         title: string;
         rows: ShortcutRow[];

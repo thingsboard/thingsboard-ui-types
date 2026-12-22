@@ -55,6 +55,8 @@ export interface AiDetailFact {
     images?: {
         current?: string;
         value?: string;
+        currentText?: string;
+        valueText?: string;
     };
     chip?: {
         icon?: string;

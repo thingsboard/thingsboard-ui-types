@@ -1,4 +1,5 @@
 import { FeaturesInfo } from '@shared/models/settings.models';
+import { HomeLoadService } from '@home/pages/home-page/home-load.service';
 import * as i0 from "@angular/core";
 type SysAdminStepKey = 'tenant' | 'email' | 'sms' | 'wl' | '2fa' | 'oauth' | 'slack';
 export interface SysAdminStep {
@@ -10,6 +11,7 @@ export interface SysAdminStep {
     feature?: keyof FeaturesInfo;
 }
 export type StepState = 'done' | 'skipped' | 'todo';
+export declare const getStartedSysAdminPlace: (load: HomeLoadService) => "main" | "side" | "off";
 export declare class GetStartedSysAdminHomeComponent {
     readonly card: import("@home/pages/home-page/home-cards.models").HomeCardDefinition;
     readonly total: number;
@@ -40,6 +42,9 @@ export declare class GetStartedSysAdminHomeComponent {
     readonly finished: import("@angular/core").Signal<boolean>;
     readonly open: import("@angular/core").Signal<SysAdminStep>;
     readonly tenantCount: import("@angular/core").Signal<number>;
+    private readonly license;
+    outOfLicense(step: SysAdminStep): boolean;
+    licenseWord(): 'grant' | 'development' | 'license';
     constructor();
     read(): void;
     state(step: SysAdminStep): StepState;

@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { AnswerFeedback, ChatInfo, ChatLevel } from '@shared/models/ai-chat.models';
+import { AnswerFeedback, ChatInfo, ChatLevel, ChatWait } from '@shared/models/ai-chat.models';
 import * as i0 from "@angular/core";
 export declare class AiChatsService {
     private aiChat;
@@ -12,6 +12,8 @@ export declare class AiChatsService {
     readonly chats: import("@angular/core").Signal<ChatInfo[]>;
     private _loaded;
     readonly loaded: import("@angular/core").Signal<boolean>;
+    private _listFailed;
+    readonly listFailed: import("@angular/core").Signal<boolean>;
     private _replying;
     readonly replying: import("@angular/core").Signal<ReadonlySet<string>>;
     private _waiting;
@@ -22,6 +24,9 @@ export declare class AiChatsService {
     private _statusResolved;
     readonly statusChats: import("@angular/core").Signal<ChatInfo[]>;
     readonly statusResolved: import("@angular/core").Signal<boolean>;
+    private _menuCountsInView;
+    readonly menuCountInView: import("@angular/core").Signal<boolean>;
+    menuCountShown(inView: boolean): void;
     private watching;
     private polling;
     private generation;
@@ -37,7 +42,7 @@ export declare class AiChatsService {
     tipOf(chat: ChatInfo): string;
     setFailed(chatId: string | undefined, reason: string): void;
     clearFailure(chatId: string | undefined): void;
-    setWaiting(chatId: string | undefined, waiting: boolean): void;
+    setWaiting(chatId: string | undefined, wait: ChatWait | null): void;
     setOpen(chatId: string | undefined, open: boolean): void;
     refresh(): Observable<ChatInfo[]>;
     private ensuring;

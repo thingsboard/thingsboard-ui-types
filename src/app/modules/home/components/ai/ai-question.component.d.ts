@@ -11,6 +11,7 @@ export declare function aiAnswersOf(content: string | undefined, questions: AiQu
 export declare class AiQuestionComponent {
     questions: import("@angular/core").InputSignal<AiQuestion[]>;
     answered: import("@angular/core").InputSignal<AiQuestionAnswer[]>;
+    skipped: import("@angular/core").InputSignal<boolean>;
     time: import("@angular/core").InputSignal<number>;
     done: EventEmitter<AiQuestionAnswer[]>;
     skip: EventEmitter<AiQuestionAnswer[]>;
@@ -62,5 +63,5 @@ export declare class AiQuestionComponent {
     private answerOf;
     private defaultOf;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiQuestionComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiQuestionComponent, "tb-ai-question", never, { "questions": { "alias": "questions"; "required": true; "isSignal": true; }; "answered": { "alias": "answered"; "required": false; "isSignal": true; }; "time": { "alias": "time"; "required": false; "isSignal": true; }; }, { "done": "done"; "skip": "skip"; }, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiQuestionComponent, "tb-ai-question", never, { "questions": { "alias": "questions"; "required": true; "isSignal": true; }; "answered": { "alias": "answered"; "required": false; "isSignal": true; }; "skipped": { "alias": "skipped"; "required": false; "isSignal": true; }; "time": { "alias": "time"; "required": false; "isSignal": true; }; }, { "done": "done"; "skip": "skip"; }, never, never, false, never>;
 }

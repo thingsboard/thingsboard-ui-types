@@ -1,8 +1,8 @@
-import { AfterViewInit, ElementRef } from '@angular/core';
+import { ElementRef } from '@angular/core';
 import { AiPromptMessage } from '@shared/models/ai-chat.models';
 import { AiPromptInputComponent } from '@home/components/ai/ai-prompt-input.component';
 import * as i0 from "@angular/core";
-export declare class AiAssistantHomeComponent implements AfterViewInit {
+export declare class AiAssistantHomeComponent {
     composer: AiPromptInputComponent;
     composerHost: ElementRef<HTMLElement>;
     readonly composerFocused: import("@angular/core").WritableSignal<boolean>;
@@ -20,8 +20,11 @@ export declare class AiAssistantHomeComponent implements AfterViewInit {
     private viewContainerRef;
     private offer;
     private offerTimer;
+    private readonly viewReady;
+    private readonly aiTour;
+    private readonly offerDue;
     constructor();
-    ngAfterViewInit(): void;
+    private scheduleOffer;
     private showOffer;
     private closeOffer;
     private seen;

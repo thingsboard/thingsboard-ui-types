@@ -22,6 +22,8 @@ export declare class CustomActionPrettyResourcesTabsComponent extends PageCompon
     htmlEditor: Ace.Editor;
     cssEditor: Ace.Editor;
     setValuesPending: boolean;
+    private aceSubscription;
+    private cssLinter;
     customPrettyActionEditorCompleter: import("../../../../../../../../shared/models/ace/completion.models").TbEditorCompleter;
     constructor(raf: RafService);
     ngOnInit(): void;

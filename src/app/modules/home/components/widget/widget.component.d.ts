@@ -97,6 +97,9 @@ export declare class WidgetComponent extends PageComponent implements OnInit, On
     };
     toastTargetId: string;
     private widgetResize$;
+    private static readonly RESIZE_THROTTLE_MS;
+    private resizeThrottleTimer;
+    private resizePending;
     private cssParser;
     private rxSubscriptions;
     constructor(store: Store<AppState>, route: ActivatedRoute, router: Router, widgetComponentService: WidgetComponentService, elementRef: ElementRef, injector: Injector, dialog: MatDialog, renderer: Renderer2, popoverService: TbPopoverService, embedDashboardDialogComponent: ComponentType<any>, dashboardPageComponent: ComponentType<any>, modulesMap: IModulesMap, resources: ResourcesService, timeService: TimeService, deviceService: DeviceService, entityService: EntityService, dashboardService: DashboardService, importExport: ImportExportService, entityDataService: EntityDataService, alarmDataService: AlarmDataService, translate: TranslateService, locationService: LocationService, utils: UtilsService, datePipe: DatePipe, dashboardUtils: DashboardUtilsService, mobileService: MobileService, raf: RafService, unitService: UnitService, ngZone: NgZone, cd: ChangeDetectorRef, http: HttpClient);
@@ -113,6 +116,8 @@ export declare class WidgetComponent extends PageComponent implements OnInit, On
     private detectChanges;
     private isReady;
     private onInit;
+    private throttledResize;
+    private startResizeThrottle;
     private onResize;
     private onEditModeChanged;
     private onMobileModeChanged;

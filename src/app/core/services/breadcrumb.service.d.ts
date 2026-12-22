@@ -22,7 +22,12 @@ export declare class BreadcrumbService {
     get lastBreadcrumb$(): import("rxjs").Observable<BreadCrumb>;
     constructor(router: Router, store: Store<AppState>, activatedRoute: ActivatedRoute, translate: TranslateService, menuService: MenuService, activeComponentService: ActiveComponentService, utils: UtilsService);
     private setActiveComponent;
+    private currentBreadcrumbs;
     private buildBreadCrumbs;
+    private menuIdOf;
+    private withMenuSection;
+    private landingPage;
+    private routeChain;
     private lastChild;
     static ɵfac: i0.ɵɵFactoryDeclaration<BreadcrumbService, never>;
     static ɵprov: i0.ɵɵInjectableDeclaration<BreadcrumbService>;

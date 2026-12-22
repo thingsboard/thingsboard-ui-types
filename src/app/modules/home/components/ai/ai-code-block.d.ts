@@ -27,6 +27,7 @@ export declare function onCodeTabGroup(group: string, picked: (id: string) => vo
 export declare function codeTabsBlock(tabs: CodeTab[], lang: string, translate: TranslateService, copy: (text: string) => boolean, initial?: number, picked?: (tab: CodeTab) => void, options?: CodeBlockOptions): HTMLElement;
 export declare function labelledCodeBlock(text: string, label: string, lang: string, translate: TranslateService, copy: (text: string) => boolean, options?: CodeBlockOptions): HTMLElement;
 export declare function valueBlock(label: string, value: string, translate: TranslateService, copy: (text: string) => boolean, ariaLabel?: string): HTMLElement;
+export declare function decorateLinkLines(root: HTMLElement, translate: TranslateService, copy: (text: string) => boolean): void;
 export declare function commandRow(text: string, windows: boolean, translate: TranslateService, copy: (text: string) => boolean): HTMLElement;
 export declare function announceCopied(words: string): void;
 export declare function highlightCode(lang: string, text: string): HTMLElement[];

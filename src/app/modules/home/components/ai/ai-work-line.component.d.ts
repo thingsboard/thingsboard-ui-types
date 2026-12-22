@@ -6,6 +6,7 @@ export declare class AiWorkLineComponent implements OnInit {
     kind: import("@angular/core").InputSignal<AiSpinKind>;
     since: import("@angular/core").InputSignal<number>;
     held: import("@angular/core").InputSignal<boolean>;
+    mid: import("@angular/core").InputSignal<string>;
     private now;
     private elapsed;
     private shown;
@@ -17,5 +18,5 @@ export declare class AiWorkLineComponent implements OnInit {
     private destroyRef;
     ngOnInit(): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiWorkLineComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiWorkLineComponent, "tb-ai-work-line", never, { "words": { "alias": "words"; "required": true; "isSignal": true; }; "kind": { "alias": "kind"; "required": false; "isSignal": true; }; "since": { "alias": "since"; "required": false; "isSignal": true; }; "held": { "alias": "held"; "required": false; "isSignal": true; }; }, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiWorkLineComponent, "tb-ai-work-line", never, { "words": { "alias": "words"; "required": true; "isSignal": true; }; "kind": { "alias": "kind"; "required": false; "isSignal": true; }; "since": { "alias": "since"; "required": false; "isSignal": true; }; "held": { "alias": "held"; "required": false; "isSignal": true; }; "mid": { "alias": "mid"; "required": false; "isSignal": true; }; }, {}, never, never, false, never>;
 }

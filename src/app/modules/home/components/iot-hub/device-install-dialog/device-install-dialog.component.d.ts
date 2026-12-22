@@ -224,7 +224,7 @@ export declare class TbDeviceInstallDialogComponent extends DialogComponent<TbDe
      * withFormValues false: only the entity outputs, e.g. to keep the values the user has just entered.
      */
     private restoreInstallState;
-    /** The outputs of the installed package's entity steps, by alias, as its install state records them. */
+    /** The outputs of the installed package's entity steps, by alias, with the URL review mode opens them at. */
     private installedEntityOutputs;
     private resolveGatewayDockerCompose;
     private startWizard;

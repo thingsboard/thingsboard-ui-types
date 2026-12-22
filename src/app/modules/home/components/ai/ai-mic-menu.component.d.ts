@@ -1,0 +1,32 @@
+import { OnDestroy } from '@angular/core';
+import { MatMenu } from '@angular/material/menu';
+import { AiMicDevice } from '@home/components/ai/ai-composer-dictation';
+import * as i0 from "@angular/core";
+export declare class AiMicMenuComponent implements OnDestroy {
+    private zone;
+    readonly deviceId: import("@angular/core").InputSignal<string>;
+    readonly live: import("@angular/core").InputSignal<() => number>;
+    readonly picked: import("@angular/core").OutputEmitterRef<AiMicDevice>;
+    readonly labelled: import("@angular/core").OutputEmitterRef<string>;
+    readonly menu: import("@angular/core").Signal<MatMenu>;
+    private items;
+    private meter;
+    readonly dots: unknown[];
+    readonly noteId: string;
+    readonly devices: import("@angular/core").WritableSignal<AiMicDevice[]>;
+    readonly named: import("@angular/core").WritableSignal<boolean>;
+    private open;
+    private session;
+    private frame;
+    private input;
+    private readonly onVisibility;
+    ngOnDestroy(): void;
+    isCurrent(device: AiMicDevice): boolean;
+    opened(): void;
+    closed(): void;
+    private loadDevices;
+    private startMeter;
+    private stopMeter;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiMicMenuComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiMicMenuComponent, "tb-ai-mic-menu", never, { "deviceId": { "alias": "deviceId"; "required": false; "isSignal": true; }; "live": { "alias": "live"; "required": false; "isSignal": true; }; }, { "picked": "picked"; "labelled": "labelled"; }, never, never, false, never>;
+}

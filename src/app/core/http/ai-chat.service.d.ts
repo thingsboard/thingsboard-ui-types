@@ -16,6 +16,7 @@ export declare class AiChatService {
     resolveToolApproval(result: ApprovalResult, config?: RequestConfig): Observable<ToolApprovalResult>;
     sendChatMessage(chatId: string, request: SendChatMessageRequest, config?: RequestConfig): Observable<ChatEvent>;
     stopChat(chatId: string, config?: RequestConfig): Observable<void>;
+    stopWait(chatId: string, config?: RequestConfig): Observable<void>;
     /**
      * Follows the reply still running in the chat: a 'turnResumed' event, every event of the reply so far, then the
      * live ones. Completes with no events when nothing is running.

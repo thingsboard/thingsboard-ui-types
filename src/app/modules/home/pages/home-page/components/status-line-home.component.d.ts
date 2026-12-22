@@ -6,7 +6,9 @@ interface StatusPart {
     params?: Record<string, unknown>;
     cards?: HomeCardId[];
     link?: string;
+    press?: string;
 }
+export declare const HOME_PRESS_EVENT = "tb-home-press";
 export declare class StatusLineHomeComponent {
     private telemetryWsService;
     private zone;

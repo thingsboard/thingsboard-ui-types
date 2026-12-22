@@ -11,6 +11,7 @@ export declare class TourLauncher implements TourLauncherApi {
     private environmentInjector;
     welcome(): void;
     assistantTour(): Promise<void>;
+    private composerHasMic;
     private play;
     private spotlight;
     private destroy;

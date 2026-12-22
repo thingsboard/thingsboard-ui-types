@@ -90,6 +90,8 @@ export declare class DashboardComponent extends PageComponent implements IDashbo
     breakpointObserverSubscription: Subscription;
     private optionsChangeNotificationsPaused;
     private gridsterResize$;
+    private gridsterResizeFrame;
+    private gridsterParentSize;
     constructor(store: Store<AppState>, utils: UtilsService, timeService: TimeService, breakpointObserver: BreakpointObserver, differs: IterableDiffers, kvDiffers: KeyValueDiffers, whiteLabelingService: WhiteLabelingService, ngZone: NgZone);
     ngOnInit(): void;
     ngOnDestroy(): void;

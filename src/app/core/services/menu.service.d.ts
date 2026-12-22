@@ -33,6 +33,8 @@ export declare class MenuService {
     private updateCurrentCustomSection;
     private detectCurrentCustomSection;
     private detectCurrentCustomChildSection;
+    private findSection;
+    pageSection(url: string): MenuSection | null | undefined;
     private extractQueryParams;
     getRedirectPath(parentPath: string, redirectPath: string): Observable<string>;
     private findSectionByPath;

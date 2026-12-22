@@ -8,7 +8,7 @@ export interface AiActionWords {
     params?: Record<string, string | AiWordList>;
     kind: AiSpinKind;
 }
-export type AiWorkMoment = 'reading-request' | 'going-through-results' | 'applying-change' | 'reading-what-to-change';
+export type AiWorkMoment = 'reading-request' | 'going-through-results' | 'applying-change' | 'reading-what-to-change' | 'preparing-next-step' | 'reconnecting';
 export interface AiWorkState {
     moment: AiWorkMoment;
     since: number;
@@ -83,18 +83,32 @@ export interface AiHandOverTest {
     accessToken?: string;
 }
 export declare function aiHandOverOf(args: unknown): AiHandOver | null;
+export interface AiReading {
+    key: string;
+    value: string;
+}
 export interface AiConnectionCheck {
     dataArriving: boolean;
     failedStep?: string;
     name?: string;
     note?: string;
-    readings: {
-        key: string;
-        value: string;
-    }[];
+    readings: AiReading[];
     keyCount: number;
     gateway: boolean;
+    test?: AiTestValue;
+    since?: number;
+    arrivedAt?: number;
 }
+export interface AiTestValue {
+    at: number;
+    readings: AiReading[];
+}
+export declare const AI_TEST_MARKER = "aiTestValue";
+export declare function aiFreshReadings(data: Record<string, Array<{
+    ts: number;
+    value: unknown;
+}>> | null | undefined, since: number): AiTestValue;
+export declare function aiTestReadings(values: unknown): AiReading[];
 export declare function aiConnectionCheckOf(result: unknown): AiConnectionCheck | null;
 export declare const isKitCardTool: (tool: string) => boolean;
 export interface AiPlanStep {
@@ -147,6 +161,7 @@ export declare const isAiWordList: (value: unknown) => value is AiWordList;
 export declare function aiJoinWords(translate: TranslateService, list: AiWordList): string;
 export declare function aiThingWord(translate: TranslateService, entityType: string | undefined, fallback: string): string;
 export declare function aiActionText(translate: TranslateService, words: AiActionWords, phase: 'run' | 'done'): string;
+export declare function aiActionMidText(translate: TranslateService, words: AiActionWords): string | null;
 export declare function widgetParts(values: Record<string, any>): string[];
 export declare function aiActionWords(tool: string, args: unknown): AiActionWords;
 export declare function aiActionDuration(translate: TranslateService, ms: number): string;

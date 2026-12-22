@@ -9,6 +9,10 @@ export interface AiCustomizationSaved {
     menuId?: string;
     deleted?: boolean;
 }
+export interface AiComposedPrompt {
+    text: string;
+    send: boolean;
+}
 export declare class AiAssistantPanelService implements OnDestroy {
     private _editorDraftProvider;
     private static readonly WITHOUT_PANEL;
@@ -29,6 +33,7 @@ export declare class AiAssistantPanelService implements OnDestroy {
     private _detailsOpen;
     readonly detailsOpen: import("@angular/core").Signal<boolean>;
     private _clientContext;
+    private _pageContext;
     readonly clientContext: import("@angular/core").Signal<AiChatClientContext>;
     private _sentClientContextByChat;
     private _lastChatIdByContext;
@@ -41,6 +46,7 @@ export declare class AiAssistantPanelService implements OnDestroy {
     private _entryId;
     private _restoreOpen;
     private routeWatch;
+    private syncSuppressed;
     private static readSession;
     private static writeSession;
     private static readChats;
@@ -76,13 +82,15 @@ export declare class AiAssistantPanelService implements OnDestroy {
     noteStartedHere(chatId: string): void;
     chatsStartedHere(): string[];
     setLastChatId(id: string | undefined): void;
+    readonly pageChatId: import("@angular/core").Signal<string>;
     lastChatIdForContext(): string | undefined;
     close(): void;
     openPanel(): void;
     private _composed;
-    readonly composed: import("@angular/core").Signal<string>;
-    compose(text: string): void;
-    takeComposed(): string | null;
+    readonly composed: import("@angular/core").Signal<AiComposedPrompt>;
+    compose(text: string, send?: boolean): void;
+    ask(text: string): void;
+    takeComposed(): AiComposedPrompt | null;
     setEnabled(enabled: boolean): void;
     private _viewName;
     readonly viewName: import("@angular/core").Signal<string>;
