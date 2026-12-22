@@ -8,6 +8,8 @@ export declare class JsLibraryTableHeaderComponent extends EntityTableHeaderComp
     protected store: Store<AppState>;
     readonly jsResourceSubTypes: ResourceSubType[];
     readonly resourceSubTypesTranslationMap: Map<ResourceSubType, string>;
+    private translate;
+    readonly jsResourceSubTypeLabel: (resourceSubType: ResourceSubType) => string;
     constructor(store: Store<AppState>);
     jsResourceSubTypeChanged(resourceSubType: ResourceSubType): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<JsLibraryTableHeaderComponent, never>;

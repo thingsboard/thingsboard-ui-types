@@ -1,7 +1,8 @@
-import { ResolveFn } from '@angular/router';
+import { CanActivateFn, ResolveFn } from '@angular/router';
 import { CalculatedFieldsTableConfig } from '@home/components/calculated-fields/calculated-fields-table-config';
 import * as i0 from "@angular/core";
 import * as i1 from "@angular/router";
+export declare const calculatedFieldPageGuard: CanActivateFn;
 export declare const CalculatedFieldsTableConfigResolver: ResolveFn<CalculatedFieldsTableConfig>;
 export declare class CalculatedFieldsRoutingModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<CalculatedFieldsRoutingModule, never>;

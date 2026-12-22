@@ -1,18 +1,17 @@
+import { OnChanges } from '@angular/core';
 import { CdkOverlayOrigin, ConnectionPositionPair } from '@angular/cdk/overlay';
+import { PasswordErrorRule } from '@shared/models/password.models';
 import { AbstractControl } from '@angular/forms';
 import { UserPasswordPolicy } from '@shared/models/settings.models';
 import * as i0 from "@angular/core";
-export declare class PasswordRequirementsTooltipComponent {
+export declare class PasswordRequirementsTooltipComponent implements OnChanges {
     passwordControl: AbstractControl;
     passwordPolicy: UserPasswordPolicy;
     trigger: CdkOverlayOrigin;
-    passwordErrorRules: {
-        key: string;
-        policyProp: string;
-        translation: import("@shared/models/password.models").TooltipPasswordErrorMessageKey;
-    }[];
+    applicableRules: PasswordErrorRule[];
     isTooltipOpen: boolean;
     overlayPositions: ConnectionPositionPair[];
+    ngOnChanges(): void;
     checkForError(errorName: string): boolean;
     onFocus(): void;
     onBlur(): void;

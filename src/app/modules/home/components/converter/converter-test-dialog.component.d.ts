@@ -73,6 +73,7 @@ export declare class ConverterTestDialogComponent extends DialogComponent<Conver
     cancel(): void;
     test(): void;
     updateMsg($event: Event, matButton: MatIconButton): void;
+    private stringifyMetadataValues;
     private testConverter;
     private checkInputParamErrors;
     save(): void;

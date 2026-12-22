@@ -27,6 +27,7 @@ export declare class UserGroupConfigFactory implements EntityGroupStateConfigFac
     private router;
     private store;
     private window;
+    private aiAssistantConfigService;
     constructor(groupConfigTableConfigService: GroupConfigTableConfigService<UserInfo>, userPermissionsService: UserPermissionsService, translate: TranslateService, utils: UtilsService, dialog: MatDialog, homeDialogs: HomeDialogsService, userService: UserService, authService: AuthService, router: Router, store: Store<AppState>, window: Window);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<UserInfo>): Observable<GroupEntityTableConfig<UserInfo>>;
     addUser(config: GroupEntityTableConfig<UserInfo>): Observable<UserInfo>;

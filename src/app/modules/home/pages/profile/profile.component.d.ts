@@ -12,6 +12,7 @@ import { AuthService } from '@core/auth/auth.service';
 import { UnitSystem } from '@shared/models/unit.models';
 import { UnitService } from '@core/services/unit.service';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import * as i0 from "@angular/core";
 export declare class ProfileComponent extends PageComponent implements OnInit, HasConfirmForm {
     protected store: Store<AppState>;
@@ -21,6 +22,7 @@ export declare class ProfileComponent extends PageComponent implements OnInit, H
     private unitService;
     private fb;
     private userPermissionsService;
+    private aiAssistantPanelService;
     authorities: typeof Authority;
     profile: UntypedFormGroup;
     user: User;
@@ -28,7 +30,7 @@ export declare class ProfileComponent extends PageComponent implements OnInit, H
     UnitSystems: UnitSystem[];
     authState: import("../../../../core/public-api").AuthState;
     readonly: boolean;
-    constructor(store: Store<AppState>, route: ActivatedRoute, userService: UserService, authService: AuthService, unitService: UnitService, fb: UntypedFormBuilder, userPermissionsService: UserPermissionsService);
+    constructor(store: Store<AppState>, route: ActivatedRoute, userService: UserService, authService: AuthService, unitService: UnitService, fb: UntypedFormBuilder, userPermissionsService: UserPermissionsService, aiAssistantPanelService: AiAssistantPanelService);
     ngOnInit(): void;
     private buildProfileForm;
     save(): void;

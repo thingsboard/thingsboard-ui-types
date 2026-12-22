@@ -1,3 +1,5 @@
+import { AiResourceFacts } from '@shared/models/ai-chat.models';
+import { TranslateService } from '@ngx-translate/core';
 export declare const AI_SVG_EXTENSION = ".svg";
 export interface AiAttachmentKind {
     icon: string;
@@ -12,3 +14,4 @@ export declare const namePastedImage: (file: File) => File;
 export declare const fitAiImage: (file: File, maxSize: number) => Promise<File>;
 export declare const svgToAiImage: (file: File, maxSize: number) => Promise<File>;
 export declare function aiServerMessage(error: unknown): string | undefined;
+export declare function aiResourceFact(facts: AiResourceFacts | undefined, translate: TranslateService): string | null;

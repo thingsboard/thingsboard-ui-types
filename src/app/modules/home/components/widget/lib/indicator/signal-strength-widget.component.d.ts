@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, DestroyRef, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef } from '@angular/core';
 import { WidgetContext } from '@home/models/widget-component.models';
 import { ColorProcessor, ComponentStyle, DateFormatProcessor } from '@shared/models/widget-settings.models';
 import { WidgetComponent } from '@home/components/widget/widget.component';
@@ -15,6 +15,7 @@ export declare class SignalStrengthWidgetComponent implements OnInit, OnDestroy,
     private translate;
     private renderer;
     private cd;
+    private destroyRef;
     signalStrengthShape: ElementRef<HTMLElement>;
     signalStrengthTooltip: ElementRef<HTMLElement>;
     settings: SignalStrengthWidgetSettings;
@@ -52,7 +53,7 @@ export declare class SignalStrengthWidgetComponent implements OnInit, OnDestroy,
     private noSignal;
     private noData;
     private noSignalRssiValue;
-    constructor(widgetComponent: WidgetComponent, imagePipe: ImagePipe, sanitizer: DomSanitizer, translate: TranslateService, renderer: Renderer2, cd: ChangeDetectorRef);
+    constructor(widgetComponent: WidgetComponent, imagePipe: ImagePipe, sanitizer: DomSanitizer, translate: TranslateService, renderer: Renderer2, cd: ChangeDetectorRef, destroyRef: DestroyRef);
     ngOnInit(): void;
     ngAfterViewInit(): void;
     ngOnDestroy(): void;

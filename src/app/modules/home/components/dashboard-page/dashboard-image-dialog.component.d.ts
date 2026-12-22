@@ -39,6 +39,8 @@ export declare class DashboardImageDialogComponent extends DialogComponent<Dashb
     constructor(store: Store<AppState>, router: Router, data: DashboardImageDialogData, dialogRef: MatDialogRef<DashboardImageDialogComponent, DashboardImageDialogResult>, dashboardService: DashboardService, sanitizer: DomSanitizer, developmentService: DevelopmentService, fb: UntypedFormBuilder);
     private convertUserPercent;
     takeScreenShot(): void;
+    private includeInScreenshot;
+    private cropCanvas;
     cancel(): void;
     save(): void;
     private updateImage;

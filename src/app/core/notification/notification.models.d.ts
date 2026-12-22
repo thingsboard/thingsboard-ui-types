@@ -15,7 +15,10 @@ export declare class NotificationMessage {
     verticalPosition?: NotificationVerticalPosition;
     panelClass?: string | string[];
     modern?: boolean;
+    actionLabel?: string;
+    onAction?: () => void;
 }
 export declare class HideNotification {
     target?: string;
+    message?: string;
 }

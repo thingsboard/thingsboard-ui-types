@@ -154,7 +154,6 @@ export interface Dashboard extends BaseData<DashboardId>, HasTenantId, HasVersio
 export type DashboardInfo = Dashboard & GroupEntityInfo<DashboardId>;
 export interface HomeDashboard extends Dashboard {
     hideDashboardToolbar: boolean;
-    isSystemDashboard?: boolean;
 }
 export interface HomeDashboardInfo {
     dashboardId: DashboardId;
@@ -163,3 +162,5 @@ export interface HomeDashboardInfo {
 export declare const isPublicDashboard: (dashboard: DashboardInfo) => boolean;
 export declare const getDashboardAssignedCustomersText: (dashboard: DashboardInfo) => string;
 export declare const isCurrentPublicDashboardCustomer: (dashboard: DashboardInfo, customerId: string) => boolean;
+export declare const maxGridsterCol = 3000;
+export declare const maxGridsterRow = 3000;

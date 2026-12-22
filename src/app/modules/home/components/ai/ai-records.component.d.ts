@@ -1,0 +1,32 @@
+import { AiRecordView, AiShownRecords } from '@home/components/ai/ai-record.models';
+import { AiCardAction } from '@home/components/ai/ai-card-actions.component';
+import { AiRecordPrimary } from '@home/components/ai/ai-record-card.component';
+import * as i0 from "@angular/core";
+export declare class AiRecordsComponent {
+    shown: import("@angular/core").InputSignal<AiShownRecords>;
+    compose: import("@angular/core").OutputEmitterRef<string>;
+    made: import("@angular/core").InputSignal<string[]>;
+    views: import("@angular/core").WritableSignal<AiRecordView[]>;
+    allShown: import("@angular/core").WritableSignal<boolean>;
+    private listToggled;
+    listOpen: import("@angular/core").Signal<boolean>;
+    toggleList(): void;
+    readonly LIST_SHOWN = 8;
+    single: import("@angular/core").Signal<AiRecordView>;
+    primary: import("@angular/core").Signal<AiRecordPrimary>;
+    cardActions: import("@angular/core").Signal<AiCardAction[]>;
+    shownViews: import("@angular/core").Signal<AiRecordView[]>;
+    sameKind: import("@angular/core").Signal<boolean>;
+    listKind: import("@angular/core").Signal<import("@home/components/ai/ai-action.models").AiEntityKind>;
+    listLabel: import("@angular/core").Signal<any>;
+    private loader;
+    private translate;
+    private destroyRef;
+    private loading;
+    private key;
+    constructor();
+    lineMeta(view: AiRecordView): string;
+    private kindKey;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiRecordsComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiRecordsComponent, "tb-ai-records", never, { "shown": { "alias": "shown"; "required": true; "isSignal": true; }; "made": { "alias": "made"; "required": false; "isSignal": true; }; }, { "compose": "compose"; }, never, never, false, never>;
+}

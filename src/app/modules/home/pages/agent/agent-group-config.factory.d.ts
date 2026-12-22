@@ -14,6 +14,7 @@ export declare class AgentGroupConfigFactory implements EntityGroupStateConfigFa
     private homeDialogs;
     private agentService;
     private router;
+    private aiAssistantConfigService;
     constructor(groupConfigTableConfigService: GroupConfigTableConfigService<AgentInfo>, translate: TranslateService, homeDialogs: HomeDialogsService, agentService: AgentService, router: Router);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<AgentInfo>): Observable<GroupEntityTableConfig<AgentInfo>>;
     private openAgent;

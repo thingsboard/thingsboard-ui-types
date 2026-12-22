@@ -63,7 +63,9 @@ export declare class TbMarkersDataLayer extends TbLatestMapDataLayer<MarkersData
     tooltipOffset: L.LatLngTuple;
     private markersClusterContainer;
     private clusterMarkerColorFunction;
-    constructor(map: TbMap<any>, inputSettings: MarkersDataLayerSettings);
+    private readonly markersPane;
+    constructor(map: TbMap<any>, inputSettings: MarkersDataLayerSettings, markersLayerIndex: number);
+    getMarkersPane(): string;
     dataLayerType(): MapDataLayerType;
     placeItem(item: UnplacedMapDataItem, layer: L.Layer): void;
     saveMarkerLocation(data: FormattedData<TbMapDatasource>, position: L.LatLng): Observable<{

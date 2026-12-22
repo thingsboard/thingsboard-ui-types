@@ -29,6 +29,11 @@ export declare class TbIotHubInstalledItemsComponent implements OnInit, OnDestro
     checkForUpdates(): void;
     get isCheckingUpdates(): boolean;
     get updatesChecked(): boolean;
+    get updatesCheckFailed(): boolean;
+    get onlyUpdates(): boolean;
+    get updatesCount(): number | null;
+    get installedCount(): number;
+    showOnlyUpdates(onlyUpdates: boolean): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<TbIotHubInstalledItemsComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<TbIotHubInstalledItemsComponent, "tb-iot-hub-installed-items", never, {}, {}, never, never, false, never>;
 }

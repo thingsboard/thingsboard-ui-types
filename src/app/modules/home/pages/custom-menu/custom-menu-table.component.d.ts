@@ -24,6 +24,8 @@ export declare class CustomMenuTableComponent implements OnInit {
     private viewContainerRef;
     readonly customMenuTableConfig: EntityTableConfig<CustomMenuInfo, import("../../../../shared/public-api").PageLink, CustomMenuInfo>;
     constructor(customMenuService: CustomMenuService, userPermissionsService: UserPermissionsService, translate: TranslateService, datePipe: DatePipe, dialog: MatDialog, store: Store<AppState>, router: Router, popoverService: TbPopoverService, renderer: Renderer2, viewContainerRef: ViewContainerRef);
+    private aiAssistantPanelService;
+    private destroyRef;
     ngOnInit(): void;
     private addCustomMenu;
     private updateCustomMenuName;

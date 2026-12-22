@@ -1,7 +1,7 @@
 import { RequestConfig } from './http-utils';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { AdminSettings, AutoCommitSettings, FeaturesInfo, JwtSettings, LicenseUsageInfo, MailConfigTemplate, MailServerSettings, RepositorySettings, RepositorySettingsInfo, SecuritySettings, TestSmsRequest, UpdateMessage } from '@shared/models/settings.models';
+import { AdminSettings, AutoCommitSettings, FeaturesInfo, JwtSettings, MailConfigTemplate, MailServerSettings, RepositorySettings, RepositorySettingsInfo, SecuritySettings, TestSmsRequest, UpdateMessage } from '@shared/models/settings.models';
 import { EntitiesVersionControlService } from '@core/http/entities-version-control.service';
 import { LoginResponse } from '@shared/models/login.models';
 import { SubscriptionInfo } from '@shared/models/subscription.models';
@@ -29,7 +29,6 @@ export declare class AdminService {
     deleteAutoCommitSettings(config?: RequestConfig): Observable<Object>;
     checkUpdates(config?: RequestConfig): Observable<UpdateMessage>;
     getFeaturesInfo(config?: RequestConfig): Observable<FeaturesInfo>;
-    getLicenseUsageInfo(config?: RequestConfig): Observable<LicenseUsageInfo>;
     getSubscriptionInfo(config?: RequestConfig): Observable<SubscriptionInfo>;
     /**
      * Coalesces concurrent callers onto a single in-flight request. Two overlapping refreshes (router

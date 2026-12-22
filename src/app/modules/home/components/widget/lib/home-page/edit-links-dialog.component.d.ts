@@ -24,7 +24,7 @@ export declare class EditLinksDialogComponent extends DialogComponent<EditLinksD
     addMode: boolean;
     editMode: boolean;
     links: DocumentationLinks | QuickLinks;
-    mode: "docs" | "quickLinks";
+    mode: "quickLinks" | "docs";
     addingLink: Partial<DocumentationLink> | string;
     editLinksFormGroup: UntypedFormGroup;
     constructor(store: Store<AppState>, router: Router, data: EditLinksDialogData, dialogRef: MatDialogRef<EditLinksDialogComponent, boolean>, fb: UntypedFormBuilder, userSettingsService: UserSettingsService);

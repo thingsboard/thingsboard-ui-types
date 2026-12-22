@@ -36,6 +36,7 @@ export declare class WhiteLabelingComponent extends PageComponent implements OnI
     isTenant: boolean;
     readonly: boolean;
     isLoginWl: boolean;
+    private aiAssistantPanelService;
     uiHelpBaseUrlPlaceholder$: Observable<string>;
     thingsboardVersion: any;
     showPosition: {

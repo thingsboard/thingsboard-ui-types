@@ -24,10 +24,13 @@ export declare class WidgetTypesTableConfigResolver {
     private router;
     private iotHubActions;
     private readonly config;
+    private aiAssistantConfigService;
     constructor(store: Store<AppState>, dialog: MatDialog, widgetsService: WidgetService, userPermissionsService: UserPermissionsService, translate: TranslateService, importExport: ImportExportService, datePipe: DatePipe, router: Router, iotHubActions: IotHubActionsService);
     resolve(): EntityTableConfig<WidgetTypeInfo | WidgetTypeDetails>;
     isWidgetTypeEditable(widgetType: BaseWidgetType, authority: Authority): boolean;
     addWidgetType($event: Event): void;
+    private aiAvailable;
+    configureWithAi($event: Event): void;
     addWidgetFromIotHub(): void;
     importWidgetType($event: Event): void;
     openWidgetEditor($event: Event, widgetType: BaseWidgetType): void;

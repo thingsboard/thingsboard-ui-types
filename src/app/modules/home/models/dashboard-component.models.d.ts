@@ -62,8 +62,7 @@ export interface IDashboardComponent {
     resumeChangeNotifications(): any;
     notifyLayoutUpdated(): any;
 }
-export declare const maxGridsterCol = 3000;
-export declare const maxGridsterRow = 3000;
+export { maxGridsterCol, maxGridsterRow } from '@shared/models/dashboard.models';
 export declare class DashboardWidgets implements Iterable<DashboardWidget> {
     private dashboard;
     private widgetsDiffer;

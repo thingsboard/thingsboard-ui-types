@@ -27,6 +27,7 @@ export declare class AgentAppUpdateFlowComponent extends PageComponent implement
     finished: EventEmitter<AgentAppWizardFinish>;
     cancelled: EventEmitter<AgentAppUpgradeResult>;
     back: EventEmitter<void>;
+    selectedIndex: number;
     bindings: StepBinding[];
     proposedYaml: string;
     currentYaml: string;

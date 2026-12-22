@@ -19,6 +19,7 @@ export declare class AgentAppProfilesTableConfigResolver {
     private router;
     private dialog;
     private dialogService;
+    private aiAssistantConfigService;
     private readonly config;
     private templateCache;
     constructor(store: Store<AppState>, agentService: AgentService, translate: TranslateService, datePipe: DatePipe, router: Router, dialog: MatDialog, dialogService: DialogService);

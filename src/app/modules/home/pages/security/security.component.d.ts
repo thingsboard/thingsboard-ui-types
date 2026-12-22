@@ -10,6 +10,7 @@ import { DialogService } from '@core/services/dialog.service';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { ClipboardService } from 'ngx-clipboard';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import { TwoFactorAuthenticationService } from '@core/http/two-factor-authentication.service';
 import { TwoFactorAuthProviderType } from '@shared/models/two-factor-auth.models';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
@@ -29,6 +30,7 @@ export declare class SecurityComponent extends PageComponent implements OnInit, 
     private userPermissionsService;
     private authService;
     private clipboardService;
+    private aiAssistantPanelService;
     private readonly destroy$;
     private accountConfig;
     twoFactorAuth: UntypedFormGroup;
@@ -42,7 +44,7 @@ export declare class SecurityComponent extends PageComponent implements OnInit, 
     activeSingleProvider: boolean;
     get jwtToken(): string;
     get jwtTokenExpiration(): string;
-    constructor(store: Store<AppState>, route: ActivatedRoute, translate: TranslateService, twoFaService: TwoFactorAuthenticationService, dialog: MatDialog, dialogService: DialogService, fb: UntypedFormBuilder, datePipe: DatePipe, userPermissionsService: UserPermissionsService, authService: AuthService, clipboardService: ClipboardService);
+    constructor(store: Store<AppState>, route: ActivatedRoute, translate: TranslateService, twoFaService: TwoFactorAuthenticationService, dialog: MatDialog, dialogService: DialogService, fb: UntypedFormBuilder, datePipe: DatePipe, userPermissionsService: UserPermissionsService, authService: AuthService, clipboardService: ClipboardService, aiAssistantPanelService: AiAssistantPanelService);
     ngOnInit(): void;
     ngOnDestroy(): void;
     private buildTwoFactorForm;

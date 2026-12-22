@@ -32,6 +32,7 @@ export declare class DashboardsTableConfigResolver {
     private utils;
     private dialog;
     private dashboardUtils;
+    private aiAssistantConfigService;
     constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<DashboardInfo>, store: Store<AppState>, userPermissionsService: UserPermissionsService, dashboardService: DashboardService, customerService: CustomerService, homeDialogs: HomeDialogsService, importExport: ImportExportService, translate: TranslateService, datePipe: DatePipe, router: Router, utils: UtilsService, dialog: MatDialog, dashboardUtils: DashboardUtilsService);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<DashboardInfo>>;
     configDefaults(config: EntityTableConfig<DashboardInfo>): void;
@@ -45,7 +46,7 @@ export declare class DashboardsTableConfigResolver {
     importDashboard(_$event: Event, config: EntityTableConfig<DashboardInfo>): void;
     private editMissingAliases;
     exportDashboard($event: Event, dashboard: DashboardInfo): void;
-    importDashboardFile($event: Event, dashboard: DashboardInfo): Observable<boolean>;
+    importDashboardFile($event: Event, dashboard: DashboardInfo, config: EntityTableConfig<DashboardInfo>): void;
     manageOwnerAndGroups($event: Event, dashboard: DashboardInfo, config: EntityTableConfig<DashboardInfo>): void;
     onDashboardAction(action: EntityAction<DashboardInfo>, config: EntityTableConfig<DashboardInfo>): boolean;
     static ɵfac: i0.ɵɵFactoryDeclaration<DashboardsTableConfigResolver, never>;

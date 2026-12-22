@@ -8,6 +8,7 @@ import { HasConfirmForm } from '@core/guards/confirm-on-exit.guard';
 import { MatDialog } from '@angular/material/dialog';
 import { NotificationService } from '@core/http/notification.service';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
+import { ActivatedRoute } from '@angular/router';
 import * as i0 from "@angular/core";
 export declare class SmsProviderComponent extends PageComponent implements HasConfirmForm {
     protected store: Store<AppState>;
@@ -15,6 +16,7 @@ export declare class SmsProviderComponent extends PageComponent implements HasCo
     private notificationService;
     private dialog;
     private userPermissionsService;
+    private route;
     fb: FormBuilder;
     private destroyRef;
     smsProvider: FormGroup;
@@ -23,7 +25,7 @@ export declare class SmsProviderComponent extends PageComponent implements HasCo
     private notificationSettings;
     private readonly authUser;
     readonly: boolean;
-    constructor(store: Store<AppState>, adminService: AdminService, notificationService: NotificationService, dialog: MatDialog, userPermissionsService: UserPermissionsService, fb: FormBuilder, destroyRef: DestroyRef);
+    constructor(store: Store<AppState>, adminService: AdminService, notificationService: NotificationService, dialog: MatDialog, userPermissionsService: UserPermissionsService, route: ActivatedRoute, fb: FormBuilder, destroyRef: DestroyRef);
     private setSmsProviderSettings;
     private setNotificationSettings;
     isTenantAdmin(): boolean;

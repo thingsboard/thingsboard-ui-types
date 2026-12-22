@@ -25,6 +25,7 @@ export declare class ReportTemplatesTableConfigResolver {
     private utils;
     private router;
     private datePipe;
+    private aiAssistantConfigService;
     constructor(store: Store<AppState>, reportTemplateService: ReportTemplateService, reportService: ReportService, importExport: ImportExportService, userPermissionsService: UserPermissionsService, dialog: MatDialog, translate: TranslateService, utils: UtilsService, router: Router, datePipe: DatePipe);
     resolve(_route: ActivatedRouteSnapshot): EntityTableConfig<ReportTemplateInfo>;
     configDefaults(config: EntityTableConfig<ReportTemplateInfo>): void;
@@ -33,6 +34,8 @@ export declare class ReportTemplatesTableConfigResolver {
     configureCellActions(config: EntityTableConfig<ReportTemplateInfo>): Array<CellActionDescriptor<ReportTemplateInfo>>;
     configureGroupActions(_config: EntityTableConfig<ReportTemplateInfo>): Array<GroupActionDescriptor<ReportTemplateInfo>>;
     configureAddActions(config: EntityTableConfig<ReportTemplateInfo>): Array<HeaderActionDescriptor>;
+    private aiAvailable;
+    configureWithAi($event: Event, config: EntityTableConfig<ReportTemplateInfo>): void;
     openReportTemplate($event: Event, reportTemplate: ReportTemplateInfo, config: EntityTableConfig<ReportTemplateInfo>): void;
     importReportTemplate(_$event: Event, config: EntityTableConfig<ReportTemplateInfo>): void;
     exportReportTemplate($event: Event, reportTemplate: ReportTemplateInfo): void;

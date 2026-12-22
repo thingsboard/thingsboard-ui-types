@@ -10,6 +10,7 @@ import { MatExpansionPanel } from '@angular/material/expansion';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
 import { NotificationTargetConfigType } from '@shared/models/notification.models';
 import { EntityType } from '@shared/models/entity-type.models';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import * as i0 from "@angular/core";
 export declare class TwoFactorAuthSettingsComponent extends PageComponent implements OnInit, HasConfirmForm {
     protected store: Store<AppState>;
@@ -17,6 +18,7 @@ export declare class TwoFactorAuthSettingsComponent extends PageComponent implem
     private userPermissionsService;
     private fb;
     private destroyRef;
+    private aiAssistantPanelService;
     private readonly posIntValidation;
     authState: import("../../../../core/public-api").AuthState;
     authUser: import("../../../../shared/public-api").AuthUser;
@@ -31,8 +33,9 @@ export declare class TwoFactorAuthSettingsComponent extends PageComponent implem
     entityType: typeof EntityType;
     showMainLoadingBar: boolean;
     expansionPanel: QueryList<MatExpansionPanel>;
-    constructor(store: Store<AppState>, twoFaService: TwoFactorAuthenticationService, userPermissionsService: UserPermissionsService, fb: UntypedFormBuilder, destroyRef: DestroyRef);
+    constructor(store: Store<AppState>, twoFaService: TwoFactorAuthenticationService, userPermissionsService: UserPermissionsService, fb: UntypedFormBuilder, destroyRef: DestroyRef, aiAssistantPanelService: AiAssistantPanelService);
     ngOnInit(): void;
+    private loadSettings;
     confirmForm(): UntypedFormGroup;
     isTenantAdmin(): boolean;
     save(): void;

@@ -146,6 +146,7 @@ export declare class EntityTableConfig<T extends BaseData<HasId>, P extends Page
     groupParams?: EntityGroupParams;
     customerId: string;
     backNavigationCommands?: any[];
+    backNavigationUrl?: string;
     constructor(groupParams?: EntityGroupParams);
     displayBackButton(): boolean;
     private table;
@@ -167,6 +168,7 @@ export declare class EntityTableConfig<T extends BaseData<HasId>, P extends Page
     hideDetailsTabsOnEdit: boolean;
     rowPointer: boolean;
     aiAssistantConfig: AiAssistantPanelConfig;
+    aiReloadEntityType: EntityType;
     actionsColumnTitle: any;
     entityTranslations: EntityTypeTranslation;
     entityResources: EntityTypeResource<T>;

@@ -66,12 +66,29 @@ export declare enum ReportDataKeySettingsType {
 export interface ReportDataKeySettings {
     type: ReportDataKeySettingsType;
 }
+export declare enum BorderType {
+    solid = "solid",
+    dashed = "dashed",
+    dotted = "dotted",
+    double = "double"
+}
+export declare const borderTypes: BorderType[];
+export declare const borderTypeTranslations: Map<BorderType, string>;
+/**
+ * Converts the configured width (thickness of a single line) into the CSS border-width.
+ * A double border is two lines of that thickness with an equal gap between them (the same model Word uses),
+ * so its CSS width is three times larger. Mirrors BorderType.toCssWidth() on the backend.
+ */
+export declare const borderCssWidth: (type: BorderType, lineWidth: number) => number;
 export interface TableReportCellSettings {
     font?: Font;
     color?: string;
     backgroundColor?: string;
     textAlignment?: alignment;
     verticalAlignment?: alignment;
+    borderType?: BorderType;
+    borderColor?: string;
+    borderWidth?: number;
 }
 export interface TableReportColumnSettings extends ReportDataKeySettings {
     type: ReportDataKeySettingsType.COLUMN;
@@ -291,13 +308,6 @@ export declare enum BorderLength {
 }
 export declare const borderLengths: BorderLength[];
 export declare const borderLengthTranslations: Map<BorderLength, string>;
-export declare enum BorderType {
-    solid = "solid",
-    dashed = "dashed",
-    dotted = "dotted"
-}
-export declare const borderTypes: BorderType[];
-export declare const borderTypeTranslations: Map<BorderType, string>;
 export interface DividerReportComponentConfig extends LayoutReportComponentConfig {
     length: BorderLength;
     borderType: BorderType;

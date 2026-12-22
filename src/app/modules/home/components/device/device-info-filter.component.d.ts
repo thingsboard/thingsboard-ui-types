@@ -1,57 +1,19 @@
-import { ChangeDetectorRef, DestroyRef, ElementRef, InjectionToken, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
-import { ControlValueAccessor, FormBuilder, FormGroup } from '@angular/forms';
-import { Overlay, OverlayRef } from '@angular/cdk/overlay';
-import { TranslateService } from '@ngx-translate/core';
+import { ControlValueAccessor } from '@angular/forms';
 import { DeviceInfoFilter } from '@shared/models/device.models';
-import { EntityInfoData } from '@shared/models/entity.models';
-import { DeviceProfileService } from '@core/http/device-profile.service';
 import * as i0 from "@angular/core";
-export declare const DEVICE_FILTER_CONFIG_DATA: InjectionToken<any>;
-export interface DeviceFilterConfigData {
-    panelMode: boolean;
-    deviceInfoFilter: DeviceInfoFilter;
-    initialFilterConfig?: DeviceInfoFilter;
-}
-export declare class DeviceInfoFilterComponent implements OnInit, ControlValueAccessor {
-    private data;
-    private overlayRef;
+export declare class DeviceInfoFilterComponent implements ControlValueAccessor {
     private fb;
-    private translate;
-    private overlay;
-    private nativeElement;
-    private viewContainerRef;
-    private deviceProfileService;
-    private cd;
     private destroyRef;
-    deviceFilterPanel: TemplateRef<any>;
-    disabled: boolean;
-    buttonMode: boolean;
-    initialDeviceFilterConfig: DeviceInfoFilter;
-    panelMode: boolean;
-    buttonDisplayValue: any;
-    deviceInfoFilterForm: FormGroup;
-    deviceFilterOverlayRef: OverlayRef;
-    panelResult: DeviceInfoFilter;
-    private deviceProfileInfo;
-    private deviceInfoFilter;
-    private resizeWindows;
+    deviceInfoFilterForm: import("@angular/forms").FormGroup<{
+        deviceProfileId: import("@angular/forms").FormControl<import("../../../../shared/public-api").DeviceProfileId>;
+        active: import("@angular/forms").FormControl<boolean>;
+    }>;
     private propagateChange;
-    constructor(data: DeviceFilterConfigData | undefined, overlayRef: OverlayRef, fb: FormBuilder, translate: TranslateService, overlay: Overlay, nativeElement: ElementRef, viewContainerRef: ViewContainerRef, deviceProfileService: DeviceProfileService, cd: ChangeDetectorRef, destroyRef: DestroyRef);
-    ngOnInit(): void;
+    constructor();
     registerOnChange(fn: any): void;
     registerOnTouched(_fn: any): void;
     setDisabledState(isDisabled: boolean): void;
     writeValue(deviceInfoFilter?: DeviceInfoFilter): void;
-    toggleDeviceFilterPanel($event: Event): void;
-    cancel(): void;
-    update(): void;
-    reset(): void;
-    deviceProfileChanged(deviceProfileInfo: EntityInfoData): void;
-    private deviceInfoFilterConfigEquals;
-    private updateDeviceInfoFilterForm;
-    private deviceFilterUpdated;
-    private updateButtonDisplayValue;
-    private deviceFilterFromFormValue;
-    static ɵfac: i0.ɵɵFactoryDeclaration<DeviceInfoFilterComponent, [{ optional: true; }, { optional: true; }, null, null, null, null, null, null, null, null]>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<DeviceInfoFilterComponent, "tb-device-info-filter", never, { "disabled": { "alias": "disabled"; "required": false; }; "buttonMode": { "alias": "buttonMode"; "required": false; }; "initialDeviceFilterConfig": { "alias": "initialDeviceFilterConfig"; "required": false; }; }, {}, never, never, false, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<DeviceInfoFilterComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<DeviceInfoFilterComponent, "tb-device-info-filter", never, {}, {}, never, never, false, never>;
 }

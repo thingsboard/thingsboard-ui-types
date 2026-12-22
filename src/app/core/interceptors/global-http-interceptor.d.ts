@@ -19,6 +19,7 @@ export declare class GlobalHttpInterceptor implements HttpInterceptor {
     private AUTH_SCHEME;
     private AUTH_HEADER_NAME;
     private activeRequests;
+    private connectionErrorShown;
     constructor(store: Store<AppState>, dialogService: DialogService, translate: TranslateService, authService: AuthService, sanitizer: DomSanitizer, systemSetupService: SystemSetupService, document: Document);
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>>;
     private jwtIntercept;
@@ -31,6 +32,7 @@ export declare class GlobalHttpInterceptor implements HttpInterceptor {
     private isTokenBasedAuthEntryPoint;
     private updateLoadingState;
     private handleLock;
+    private connectionRestored;
     private showError;
     static ɵfac: i0.ɵɵFactoryDeclaration<GlobalHttpInterceptor, never>;
     static ɵprov: i0.ɵɵInjectableDeclaration<GlobalHttpInterceptor>;

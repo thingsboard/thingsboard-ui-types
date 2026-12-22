@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 import { ImagePipe } from '@shared/pipe/image.pipe';
 import { MarkerIconContainer, MarkerShape } from '@shared/models/widget/maps/marker-shape.models';
 import { ColorRange, DateFormatSettings } from '@shared/models/widget-settings.models';
+export declare const markersPaneZIndex: (markersLayerIndex: number) => number;
 export declare enum MapType {
     geoMap = "geoMap",
     image = "image"
@@ -276,6 +277,7 @@ export interface BaseMapSettings {
     additionalDataSources: AdditionalMapDataSourceSettings[];
     controlsPosition: MapControlsPosition;
     zoomActions: MapZoomAction[];
+    useGestureHandling: boolean;
     scales: MapScale[];
     dragModeButton: boolean;
     fitMapBounds: boolean;
@@ -295,6 +297,7 @@ export declare enum MapProvider {
     openfreemap = "openfreemap",
     openstreet = "openstreet",
     carto = "carto",
+    esri = "esri",
     google = "google",
     here = "here",
     tencent = "tencent",
@@ -313,16 +316,14 @@ export interface MapLayerSettings {
     label?: string;
     provider: MapProvider;
     referenceLayer?: ReferenceLayerType;
+    referenceLayerApiKey?: string;
 }
 export declare const mapLayerValid: (layer: MapLayerSettings) => boolean;
 export declare const mapLayerValidator: (control: AbstractControl) => ValidationErrors | null;
 export declare const defaultLayerTitle: (layer: MapLayerSettings) => string;
 export declare enum OpenStreetLayerType {
     openStreetMapnik = "OpenStreetMap.Mapnik",
-    openStreetHot = "OpenStreetMap.HOT",
-    esriWorldStreetMap = "Esri.WorldStreetMap",
-    esriWorldTopoMap = "Esri.WorldTopoMap",
-    esriWorldImagery = "Esri.WorldImagery"
+    openStreetHot = "OpenStreetMap.HOT"
 }
 export declare const openStreetLayerTypes: OpenStreetLayerType[];
 export declare const openStreetMapLayerTranslationMap: Map<OpenStreetLayerType, string>;
@@ -355,6 +356,19 @@ export interface CartoMapLayerSettings extends MapLayerSettings {
     apiKey?: string;
 }
 export declare const defaultCartoMapLayerSettings: CartoMapLayerSettings;
+export declare enum EsriLayerType {
+    esriWorldImagery = "Esri.WorldImagery",
+    esriWorldStreetMap = "Esri.WorldStreetMap",
+    esriWorldTopoMap = "Esri.WorldTopoMap"
+}
+export declare const esriLayerTypes: EsriLayerType[];
+export declare const esriLayerTranslationMap: Map<EsriLayerType, string>;
+export interface EsriMapLayerSettings extends MapLayerSettings {
+    provider: MapProvider.esri;
+    layerType: EsriLayerType;
+    apiKey?: string;
+}
+export declare const defaultEsriMapLayerSettings: EsriMapLayerSettings;
 export declare enum GoogleLayerType {
     roadmap = "roadmap",
     satellite = "satellite",
@@ -404,7 +418,8 @@ export interface CustomMapLayerSettings extends MapLayerSettings {
 }
 export declare const defaultCustomMapLayerSettings: CustomMapLayerSettings;
 export declare const mapProviderHasApiKey: (provider: MapProvider) => boolean;
-export declare const mapProviderRequiresApiKey: (provider: MapProvider) => boolean;
+export declare const mapLayerHasReferenceLayerApiKey: (provider: MapProvider, referenceLayer: ReferenceLayerType) => boolean;
+export declare const mapProviderApiKeyMissingWarningMap: Map<MapProvider, string>;
 export declare const normalizeMapLayerSettings: (layer: MapLayerSettings) => MapLayerSettings;
 export declare const defaultMapLayerSettings: (provider: MapProvider) => MapLayerSettings;
 export declare const defaultMapLayers: MapLayerSettings[];

@@ -1,9 +1,10 @@
 import { CanActivateFn, ResolveFn } from '@angular/router';
-import { MailTemplatesSettings } from '@shared/models/settings.models';
+import { AdminSettings, MailConfigTemplate, MailServerSettings, MailTemplatesSettings, SmsProviderConfiguration } from '@shared/models/settings.models';
 import { BreadCrumbLabelFunction } from '@shared/components/breadcrumb';
 import { ScadaSymbolComponent } from '@home/pages/scada-symbol/scada-symbol.component';
 import { ScadaSymbolData } from '@home/pages/scada-symbol/scada-symbol-editor.models';
 import { SubscriptionInfo } from '@shared/models/subscription.models';
+import { NotificationSettings } from '@shared/models/notification.models';
 import * as i0 from "@angular/core";
 import * as i1 from "@angular/router";
 export declare const subscriptionInfoResolver: ResolveFn<SubscriptionInfo>;
@@ -14,6 +15,15 @@ export declare const subscriptionInfoResolver: ResolveFn<SubscriptionInfo>;
  */
 export declare const licenseManagementGuard: CanActivateFn;
 export declare const mailTemplateSettingsResolver: ResolveFn<MailTemplatesSettings>;
+export declare const mailServerSettingsResolver: ResolveFn<{
+    loginProcessingUrl: string;
+    mailConfigTemplate: Array<MailConfigTemplate>;
+    adminSettings: AdminSettings<MailServerSettings>;
+}>;
+export declare const notificationsSettingsResolver: ResolveFn<{
+    notificationSettings: NotificationSettings;
+    smsProviderSettings: AdminSettings<SmsProviderConfiguration>;
+}>;
 export declare const scadaSymbolResolver: ResolveFn<ScadaSymbolData>;
 export declare const scadaSymbolBreadcumbLabelFunction: BreadCrumbLabelFunction<ScadaSymbolComponent>;
 export declare class AdminRoutingModule {

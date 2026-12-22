@@ -29,6 +29,7 @@ export declare class DashboardGroupConfigFactory implements EntityGroupStateConf
     private dashboardUtils;
     private store;
     private window;
+    private aiAssistantConfigService;
     constructor(groupConfigTableConfigService: GroupConfigTableConfigService<DashboardInfo>, userPermissionsService: UserPermissionsService, translate: TranslateService, utils: UtilsService, router: Router, dialog: MatDialog, importExport: ImportExportService, homeDialogs: HomeDialogsService, dashboardService: DashboardService, dashboardUtils: DashboardUtilsService, store: Store<AppState>, window: Window);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<DashboardInfo>): Observable<GroupEntityTableConfig<DashboardInfo>>;
     openDashboard($event: Event, dashboard: ShortEntityView | Dashboard, config: GroupEntityTableConfig<DashboardInfo>, params: EntityGroupParams, queryParams?: {
@@ -39,6 +40,7 @@ export declare class DashboardGroupConfigFactory implements EntityGroupStateConf
     importDashboard($event: Event, config: GroupEntityTableConfig<DashboardInfo>): void;
     private editMissingAliases;
     openPublicDashboardLinkDialog($event: Event, dashboard: ShortEntityView | DashboardInfo, config: GroupEntityTableConfig<DashboardInfo>): void;
+    importDashboardFile($event: Event, dashboard: DashboardInfo, config: GroupEntityTableConfig<DashboardInfo>): void;
     manageOwnerAndGroups($event: Event, dashboard: DashboardInfo, config: GroupEntityTableConfig<DashboardInfo>): void;
     onDashboardAction(action: EntityAction<DashboardInfo>, config: GroupEntityTableConfig<DashboardInfo>, params: EntityGroupParams): boolean;
     static ɵfac: i0.ɵɵFactoryDeclaration<DashboardGroupConfigFactory, never>;

@@ -116,3 +116,5 @@ export declare const getFilenameFromHttpHeader: (headers: HttpHeaders) => string
 export declare function debounce<T extends (...args: any[]) => any>(func: T, wait: number): (...args: Parameters<T>) => void;
 export declare const validateEmail: (control: AbstractControl) => ValidationErrors | null;
 export declare const objectRequired: () => ValidatorFn;
+export declare function escapeHtml(value: string): string;
+export declare function escapeHtmlAttr(value: string): string;

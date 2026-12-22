@@ -2,7 +2,7 @@ import { Store } from '@ngrx/store';
 import { AppState } from '../core.state';
 import { AuthState } from './auth.models';
 import { AuthUser } from '@shared/models/user.model';
-import { UserSettings } from '@shared/models/user-settings.models';
+import { AiTourStep, UserSettings } from '@shared/models/user-settings.models';
 export declare const selectAuthState: import("@ngrx/store").MemoizedSelector<object, AuthState, import("@ngrx/store").DefaultProjectorFn<AuthState>>;
 export declare const selectAuth: import("@ngrx/store").MemoizedSelector<object, AuthState, (s1: AuthState) => AuthState>;
 export declare const selectIsAuthenticated: import("@ngrx/store").MemoizedSelector<object, boolean, (s1: AuthState) => boolean>;
@@ -21,16 +21,12 @@ export declare const selectHasRepository: import("@ngrx/store").MemoizedSelector
 export declare const selectTbelEnabled: import("@ngrx/store").MemoizedSelector<object, boolean, (s1: AuthState) => boolean>;
 export declare const selectPersistDeviceStateToTelemetry: import("@ngrx/store").MemoizedSelector<object, boolean, (s1: AuthState) => boolean>;
 export declare const selectMobileQrEnabled: import("@ngrx/store").MemoizedSelector<object, boolean, (s1: AuthState) => boolean>;
-export declare const selectHomeDashboardParams: import("@ngrx/store").MemoizedSelector<object, {
-    persistDeviceStateToTelemetry: boolean;
-    mobileQrEnabled: boolean;
-}, (s1: boolean, s2: boolean) => {
-    persistDeviceStateToTelemetry: boolean;
-    mobileQrEnabled: boolean;
-}>;
 export declare const selectUserSettings: import("@ngrx/store").MemoizedSelector<object, UserSettings, (s1: AuthState) => UserSettings>;
 export declare const selectUserSettingsProperty: (path: NestedKeyOf<UserSettings>) => import("@ngrx/store").MemoizedSelector<object, any, (s1: AuthState) => any>;
 export declare const selectOpenedMenuSections: import("@ngrx/store").MemoizedSelector<object, string[], (s1: AuthState) => string[]>;
+export declare const selectAiTour: import("@ngrx/store").MemoizedSelector<object, Partial<Record<AiTourStep, number>>, (s1: AuthState) => Partial<Record<AiTourStep, number>>>;
+export declare const selectAiTourStepSeen: (step: AiTourStep) => import("@ngrx/store").MemoizedSelector<object, boolean, (s1: Partial<Record<AiTourStep, number>>) => boolean>;
+export declare const selectHomeCards: import("@ngrx/store").MemoizedSelector<object, Partial<Record<import("@shared/models/user-settings.models").HomeCardId, boolean>>, (s1: AuthState) => Partial<Record<import("@shared/models/user-settings.models").HomeCardId, boolean>>>;
 export declare const getCurrentAuthState: (store: Store<AppState>) => AuthState;
 export declare const getCurrentAuthUser: (store: Store<AppState>) => AuthUser;
 export declare const getCurrentUserSettings: (store: Store<AppState>) => UserSettings;

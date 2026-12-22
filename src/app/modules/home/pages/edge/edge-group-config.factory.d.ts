@@ -27,6 +27,7 @@ export declare class EdgeGroupConfigFactory implements EntityGroupStateConfigFac
     private broadcast;
     private router;
     private window;
+    private aiAssistantConfigService;
     constructor(groupConfigTableConfigService: GroupConfigTableConfigService<EdgeInfo>, userPermissionsService: UserPermissionsService, store: Store<AppState>, translate: TranslateService, utils: UtilsService, dialog: MatDialog, homeDialogs: HomeDialogsService, edgeService: EdgeService, broadcast: BroadcastService, router: Router, window: Window);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<EdgeInfo>): Observable<GroupEntityTableConfig<EdgeInfo>>;
     importEdges($event: Event, config: GroupEntityTableConfig<EdgeInfo>): void;

@@ -1,4 +1,4 @@
-import { AfterViewInit, ElementRef, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { AfterViewInit, ElementRef, OnDestroy, OnInit, Renderer2, ViewContainerRef } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -49,6 +49,12 @@ export declare class HomeComponent extends PageComponent implements AfterViewIni
     private scrollShadowWatcher$;
     private sidebarScrollUnlisten;
     private destroy$;
+    private tourService;
+    readonly aiAvailable: import("@angular/core").Signal<boolean>;
+    readonly aiPanelLoaded: import("@angular/core").WritableSignal<boolean>;
+    private injector;
+    private panelHost;
+    set aiPanelHost(host: ViewContainerRef | undefined);
     constructor(store: Store<AppState>, window: Window, activeComponentService: ActiveComponentService, fb: FormBuilder, renderer: Renderer2, wl: WhiteLabelingService, translate: TranslateService, breakpointObserver: BreakpointObserver, homeService: HomeService, panelService: AiAssistantPanelService);
     ngOnInit(): void;
     ngOnDestroy(): void;

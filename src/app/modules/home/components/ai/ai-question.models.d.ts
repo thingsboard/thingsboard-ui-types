@@ -1,0 +1,15 @@
+import { AiQuestion, AiQuestionKind } from '@shared/models/solution-creator.models';
+export { aiLocale } from '@home/components/ai/ai-text';
+export declare function aiColorOf(text: string | undefined): string | null;
+export declare function aiIsFree(question: AiQuestion): boolean;
+export declare function aiIsColor(question: AiQuestion): boolean;
+export declare function aiIsNumber(question: AiQuestion): boolean;
+export declare function aiIsChipRow(question: AiQuestion): boolean;
+export declare function aiQuestionKind(question: AiQuestion): AiQuestionKind;
+export declare function aiKindOf(question: AiQuestion): AiQuestionKind;
+export declare function aiSayNumber(value: number, locale?: string): string;
+export declare function aiReadNumber(text: string, locale?: string): number;
+export declare function aiNumberReady(text: string, locale?: string): boolean;
+export declare function aiStepDecimals(step: number): number;
+export declare function aiHexOf(text: string | undefined): string | null;
+export declare function aiReadTime(text: string): string | null;

@@ -18,6 +18,7 @@ import { AppState } from '@core/core.state';
 import { TranslateService } from '@ngx-translate/core';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
 import { AiAssistantPanelConfig, AiAssistantViewType } from '@shared/models/ai-chat.models';
+import { Authority } from '@shared/models/authority.enum';
 export interface Notification {
     readonly id: NotificationId;
     readonly requestId: NotificationRequestId;
@@ -371,6 +372,7 @@ export declare enum NotificationType {
     ADDON_ACCESS_REQUEST = "ADDON_ACCESS_REQUEST",
     ADDON_ACCESS_ERROR = "ADDON_ACCESS_ERROR",
     PLAN_UPGRADE_REQUEST = "PLAN_UPGRADE_REQUEST",
+    AI_CREDITS_LIMIT_INCREASE_REQUEST = "AI_CREDITS_LIMIT_INCREASE_REQUEST",
     API_USAGE_LIMIT = "API_USAGE_LIMIT",
     NEW_PLATFORM_VERSION = "NEW_PLATFORM_VERSION",
     RULE_NODE = "RULE_NODE",
@@ -424,6 +426,8 @@ export interface NotificationUserSetting {
         [key: string]: boolean;
     };
 }
-export declare const singleNotificationTypeTemplate: (type: NotificationType) => type is NotificationType.ENTITIES_LIMIT_INCREASE_REQUEST | NotificationType.USER_ACTIVATED | NotificationType.USER_REGISTERED;
+export declare const singleNotificationTypeTemplate: (type: NotificationType) => type is NotificationType.ENTITIES_LIMIT_INCREASE_REQUEST | NotificationType.AI_CREDITS_LIMIT_INCREASE_REQUEST | NotificationType.USER_ACTIVATED | NotificationType.USER_REGISTERED;
+export declare const isSysAdminNotificationType: (type: NotificationType | TriggerType) => boolean;
+export declare const isNotificationTypeReceivable: (type: NotificationType, authority: Authority, edgesSupportEnabled: boolean) => boolean;
 export declare function notificationAiAssistantConfig(store: Store<AppState>, userPermissionsService: UserPermissionsService, translate: TranslateService, listView: AiAssistantViewType): AiAssistantPanelConfig | null;
 export {};

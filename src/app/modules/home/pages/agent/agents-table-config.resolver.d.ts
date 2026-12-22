@@ -27,6 +27,7 @@ export declare class AgentsTableConfigResolver {
     private router;
     private dialog;
     private autoProvisionDialogService;
+    private aiAssistantConfigService;
     private agentErrorEvents;
     constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<AgentInfo>, store: Store<AppState>, agentService: AgentService, customerService: CustomerService, dialogService: DialogService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, router: Router, dialog: MatDialog, autoProvisionDialogService: AgentAutoProvisionDialogService);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<AgentInfo>>;

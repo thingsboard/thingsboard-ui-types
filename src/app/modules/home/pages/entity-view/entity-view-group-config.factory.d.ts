@@ -24,6 +24,7 @@ export declare class EntityViewGroupConfigFactory implements EntityGroupStateCon
     private router;
     private broadcast;
     private window;
+    private aiAssistantConfigService;
     constructor(groupConfigTableConfigService: GroupConfigTableConfigService<EntityViewInfo>, userPermissionsService: UserPermissionsService, translate: TranslateService, utils: UtilsService, dialog: MatDialog, homeDialogs: HomeDialogsService, entityViewService: EntityViewService, router: Router, broadcast: BroadcastService, window: Window);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<EntityViewInfo>): Observable<GroupEntityTableConfig<EntityViewInfo>>;
     private openEntityView;

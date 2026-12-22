@@ -17,6 +17,7 @@ import { AllEntitiesTableConfigService } from '@home/components/entity/all-entit
 import { AuthUser } from '@shared/models/user.model';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
 import { UtilsService } from '@core/services/utils.service';
+import { AgentAutoProvisionDialogService } from '@home/components/agent/dialog/agent-auto-provision-dialog.service';
 import * as i0 from "@angular/core";
 export declare class EdgesTableConfigResolver {
     private allEntitiesTableConfigService;
@@ -32,7 +33,9 @@ export declare class EdgesTableConfigResolver {
     private datePipe;
     private router;
     private dialog;
-    constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<EdgeInfo>, userPermissionsService: UserPermissionsService, store: Store<AppState>, broadcast: BroadcastService, edgeService: EdgeService, customerService: CustomerService, dialogService: DialogService, homeDialogs: HomeDialogsService, translate: TranslateService, utils: UtilsService, datePipe: DatePipe, router: Router, dialog: MatDialog);
+    private autoProvisionDialogService;
+    private aiAssistantConfigService;
+    constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<EdgeInfo>, userPermissionsService: UserPermissionsService, store: Store<AppState>, broadcast: BroadcastService, edgeService: EdgeService, customerService: CustomerService, dialogService: DialogService, homeDialogs: HomeDialogsService, translate: TranslateService, utils: UtilsService, datePipe: DatePipe, router: Router, dialog: MatDialog, autoProvisionDialogService: AgentAutoProvisionDialogService);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<EdgeInfo>>;
     configDefaults(authUser: AuthUser, config: EntityTableConfig<EdgeInfo>): void;
     configureColumns(authUser: AuthUser, config: EntityTableConfig<EdgeInfo>): Array<EntityColumn<EdgeInfo>>;

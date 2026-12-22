@@ -10,7 +10,12 @@ import { AiResourceService } from '@core/http/ai-resource.service';
 import { AiResourceInfo } from '@shared/models/ai-chat.models';
 import * as i0 from "@angular/core";
 export interface AiAttachmentPreviewDialogData {
-    resource: AiResourceInfo;
+    resource?: AiResourceInfo;
+    name?: string;
+    url?: string;
+    vector?: boolean;
+    download?: () => void;
+    downloadPng?: () => Promise<void>;
 }
 interface AiAttachmentPreview {
     url?: string;
@@ -25,8 +30,10 @@ export declare class AiAttachmentPreviewDialogComponent extends DialogComponent<
     private translate;
     private sanitizer;
     readonly preview$: Observable<AiAttachmentPreview>;
+    readonly title: string;
     constructor(store: Store<AppState>, router: Router, dialogRef: MatDialogRef<AiAttachmentPreviewDialogComponent>, data: AiAttachmentPreviewDialogData, aiResourceService: AiResourceService, translate: TranslateService, sanitizer: DomSanitizer);
     download(): void;
+    downloadPng(): void;
     close(): void;
     private errorMessage;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiAttachmentPreviewDialogComponent, never>;

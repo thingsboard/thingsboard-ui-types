@@ -1,0 +1,30 @@
+import { OnInit } from '@angular/core';
+import { AiCreditsLimitType } from '@home/components/ai/ai-credits.models';
+import * as i0 from "@angular/core";
+type RequestState = 'idle' | 'sending' | 'sent' | 'failed';
+export declare class AiCreditsOutComponent implements OnInit {
+    limitType: import("@angular/core").InputSignal<AiCreditsLimitType>;
+    dismissed: import("@angular/core").OutputEmitterRef<void>;
+    private notificationService;
+    private shortNumber;
+    private readonly tenantId;
+    readonly used: import("@angular/core").WritableSignal<number>;
+    readonly limit: import("@angular/core").WritableSignal<number>;
+    readonly resetDate: Date;
+    readonly state: import("@angular/core").WritableSignal<RequestState>;
+    readonly tenantLimit: import("@angular/core").Signal<boolean>;
+    readonly hasUsage: import("@angular/core").Signal<boolean>;
+    readonly usedLabel: import("@angular/core").Signal<string>;
+    readonly limitLabel: import("@angular/core").Signal<string>;
+    readonly percent: import("@angular/core").Signal<number>;
+    constructor();
+    ngOnInit(): void;
+    request(): void;
+    private requestKey;
+    private wasRequested;
+    private rememberRequested;
+    private periodStart;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiCreditsOutComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiCreditsOutComponent, "tb-ai-credits-out", never, { "limitType": { "alias": "limitType"; "required": false; "isSignal": true; }; }, { "dismissed": "dismissed"; }, never, never, false, never>;
+}
+export {};

@@ -16,6 +16,7 @@ export declare class TableColumnsAssignmentComponent implements OnInit, ControlV
     displayedColumns: string[];
     columnTypes: AssignmentColumnType[];
     columnDeviceCredentials: AssignmentColumnType[];
+    columnDeviceGateway: AssignmentColumnType[];
     columnTypesTranslations: Map<ImportEntityColumnType, string>;
     readonly entityTypeDevice = EntityType.DEVICE;
     private columns;

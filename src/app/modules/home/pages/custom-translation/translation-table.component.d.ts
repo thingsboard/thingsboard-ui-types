@@ -36,6 +36,7 @@ export declare class TranslationTableComponent extends PageComponent implements 
     displayedHeaderColumns: string[];
     displayedColumns: string[];
     private destroy$;
+    private aiAssistantPanelService;
     constructor(store: Store<AppState>, fb: FormBuilder, customTranslationService: CustomTranslationService, translate: TranslateService, dialogService: DialogService, dialog: MatDialog, router: Router, route: ActivatedRoute, userPermissionsService: UserPermissionsService);
     ngOnInit(): void;
     ngOnDestroy(): void;

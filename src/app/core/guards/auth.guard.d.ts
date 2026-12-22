@@ -1,5 +1,5 @@
 import { NgZone } from '@angular/core';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { Store } from '@ngrx/store';
 import { AppState } from '../core.state';
@@ -31,8 +31,9 @@ export declare class AuthGuard {
     private zone;
     constructor(store: Store<AppState>, router: Router, authService: AuthService, dialogService: DialogService, utils: UtilsService, translate: TranslateService, whiteLabelingService: WhiteLabelingService, selfRegistrationService: SelfRegistrationService, userPermissionsService: UserPermissionsService, menuService: MenuService, mobileService: MobileService, reportService: DashboardReportService, zone: NgZone);
     getAuthState(): Observable<AuthState>;
-    canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | import("@angular/router").UrlTree>;
-    canActivateChild(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | import("@angular/router").UrlTree>;
+    canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree>;
+    private checkRouteData;
+    canActivateChild(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree>;
     static ɵfac: i0.ɵɵFactoryDeclaration<AuthGuard, never>;
     static ɵprov: i0.ɵɵInjectableDeclaration<AuthGuard>;
 }

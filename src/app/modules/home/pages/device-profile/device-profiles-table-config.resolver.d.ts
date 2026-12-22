@@ -24,6 +24,7 @@ export declare class DeviceProfilesTableConfigResolver {
     private dialog;
     private customTranslate;
     private readonly config;
+    private aiAssistantConfigService;
     constructor(deviceProfileService: DeviceProfileService, importExport: ImportExportService, userPermissionsService: UserPermissionsService, translate: TranslateService, datePipe: DatePipe, dialogService: DialogService, utils: UtilsService, router: Router, dialog: MatDialog, customTranslate: CustomTranslatePipe);
     resolve(): EntityTableConfig<DeviceProfile>;
     configureAddActions(): Array<HeaderActionDescriptor>;

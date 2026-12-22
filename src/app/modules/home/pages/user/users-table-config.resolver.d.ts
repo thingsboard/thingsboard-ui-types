@@ -34,6 +34,7 @@ export declare class UsersTableConfigResolver {
     private datePipe;
     private router;
     private dialog;
+    private aiAssistantConfigService;
     constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<UserInfo>, store: Store<AppState>, userService: UserService, authService: AuthService, tenantService: TenantService, customerService: CustomerService, userPermissionsService: UserPermissionsService, translate: TranslateService, homeDialogs: HomeDialogsService, datePipe: DatePipe, router: Router, dialog: MatDialog);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<UserInfo>>;
     configDefaults(config: EntityTableConfig<UserInfo>, authUser: AuthUser, tenantId?: string): void;

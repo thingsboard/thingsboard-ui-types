@@ -30,6 +30,7 @@ export declare class ConverterDialogComponent extends DialogComponent<ConverterD
     isEdit: boolean;
     dialogTitle: string;
     converter: Converter;
+    converterName: string;
     converterComponent: ConverterComponent;
     constructor(store: Store<AppState>, router: Router, data: ConverterDialogData, dialogRef: MatDialogRef<ConverterDialogComponent, BaseData<HasId>>, converterService: ConverterService);
     ngOnInit(): void;

@@ -70,6 +70,11 @@ export interface DeviceConnectivityInfo {
     port: number;
 }
 export type DeviceConnectivitySettings = Record<DeviceConnectivityProtocol, DeviceConnectivityInfo>;
+export type DeviceConnectivityHostSource = 'DEVICE_CONNECTIVITY' | 'BASE_URL' | 'REQUEST';
+export interface ResolvedDeviceConnectivityInfo extends DeviceConnectivityInfo {
+    hostSource?: DeviceConnectivityHostSource;
+}
+export type ResolvedDeviceConnectivitySettings = Partial<Record<DeviceConnectivityProtocol, ResolvedDeviceConnectivityInfo>>;
 export declare enum MailTemplate {
     test = "test",
     activation = "activation",
@@ -263,11 +268,4 @@ export interface LicenseInfo {
     whiteLabelingEnabled: boolean;
     development: boolean;
     plan: string;
-}
-export interface LicenseUsageInfo extends LicenseInfo {
-    devicesCount: number;
-    assetsCount: number;
-    edgesCount: number;
-    dashboardsCount: number;
-    integrationsCount: number;
 }

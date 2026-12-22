@@ -1,6 +1,7 @@
 import { PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import * as i0 from "@angular/core";
+export declare const nextAgoChangeDelay: (ts: number) => number | null;
 export declare class DateAgoPipe implements PipeTransform {
     private translate;
     constructor(translate: TranslateService);

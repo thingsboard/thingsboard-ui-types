@@ -9,10 +9,11 @@ export declare enum TooltipPasswordErrorMessageKey {
     notSpecial = "security.password-requirement.password-tooltip-special-characters",
     hasWhitespaces = "security.password-requirement.password-should-not-contain-spaces"
 }
-export declare const passwordErrorRules: {
+export interface PasswordErrorRule {
     key: string;
-    policyProp: string;
     translation: TooltipPasswordErrorMessageKey;
-}[];
+    applies: (policy: UserPasswordPolicy) => boolean;
+}
+export declare const passwordErrorRules: PasswordErrorRule[];
 export declare const passwordsMatchValidator: (firstControlName: string, secondControlName: string) => ValidatorFn;
 export declare const passwordStrengthValidator: (passwordPolicy: UserPasswordPolicy) => ValidatorFn;

@@ -27,6 +27,7 @@ export declare class EntityDetailsPanelComponent extends PageComponent implement
     detailsForm: UntypedFormGroup;
     entitiesTableConfigValue: EntityTableConfig<BaseData<HasId>>;
     isEditValue: boolean;
+    private aiPanelService;
     selectedTab: number;
     entityTypes: typeof EntityType;
     entityDetailsFormAnchor: TbAnchorComponent;

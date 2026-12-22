@@ -17,12 +17,17 @@ export declare class UserMenuComponent {
     userDisplayName$: import("rxjs").Observable<string>;
     userFullName$: import("rxjs").Observable<string>;
     userInitials$: import("rxjs").Observable<string>;
-    userEmail$: import("rxjs").Observable<string>;
+    userEmail$: import("rxjs").Observable<{
+        full: string;
+        local: string;
+        domain: string;
+    }>;
     constructor(store: Store<AppState>, router: Router, authService: AuthService);
     private getAuthorityName;
     private getUserDisplayName;
     private getUserFullName;
     private getUserInitials;
+    private splitEmail;
     openAccount(): void;
     logout(): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<UserMenuComponent, never>;

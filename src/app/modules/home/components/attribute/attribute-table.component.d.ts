@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, DestroyRef, ElementRef, NgZone, OnDestroy, OnInit, ViewContainerRef } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, ElementRef, NgZone, OnDestroy, OnInit, ViewContainerRef } from '@angular/core';
 import { PageComponent } from '@shared/components/page.component';
 import { PageLink } from '@shared/models/page/page-link';
 import { MatPaginator } from '@angular/material/paginator';
@@ -45,7 +45,6 @@ export declare class AttributeTableComponent extends PageComponent implements Af
     private elementRef;
     private fb;
     private timeService;
-    private destroyRef;
     private aiDashboardGenerationService;
     telemetryTypeTranslationsMap: Map<TelemetryType, string>;
     isClientSideTelemetryTypeMap: Map<TelemetryType, boolean>;
@@ -92,7 +91,7 @@ export declare class AttributeTableComponent extends PageComponent implements Af
     isSysAdmin: boolean;
     private destroy$;
     selectAllModel: boolean;
-    constructor(store: Store<AppState>, attributeService: AttributeService, telemetryWsService: TelemetryWebsocketService, translate: TranslateService, dialog: MatDialog, overlay: Overlay, viewContainerRef: ViewContainerRef, dialogService: DialogService, entityService: EntityService, utils: UtilsService, dashboardUtils: DashboardUtilsService, widgetService: WidgetService, userPermissionsService: UserPermissionsService, zone: NgZone, cd: ChangeDetectorRef, elementRef: ElementRef, fb: FormBuilder, timeService: TimeService, destroyRef: DestroyRef, aiDashboardGenerationService: AiDashboardGenerationService);
+    constructor(store: Store<AppState>, attributeService: AttributeService, telemetryWsService: TelemetryWebsocketService, translate: TranslateService, dialog: MatDialog, overlay: Overlay, viewContainerRef: ViewContainerRef, dialogService: DialogService, entityService: EntityService, utils: UtilsService, dashboardUtils: DashboardUtilsService, widgetService: WidgetService, userPermissionsService: UserPermissionsService, zone: NgZone, cd: ChangeDetectorRef, elementRef: ElementRef, fb: FormBuilder, timeService: TimeService, aiDashboardGenerationService: AiDashboardGenerationService);
     ngOnInit(): void;
     ngOnDestroy(): void;
     attributeScopeChanged(attributeScope: TelemetryType): void;

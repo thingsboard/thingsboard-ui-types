@@ -17,6 +17,7 @@ export declare class TemplateTableConfigResolver {
     private datePipe;
     private userPermissionsService;
     private readonly config;
+    private panelService;
     constructor(store: Store<AppState>, notificationService: NotificationService, translate: TranslateService, dialog: MatDialog, datePipe: DatePipe, userPermissionsService: UserPermissionsService);
     resolve(_route: ActivatedRouteSnapshot): EntityTableConfig<NotificationTemplate>;
     private configureCellActions;

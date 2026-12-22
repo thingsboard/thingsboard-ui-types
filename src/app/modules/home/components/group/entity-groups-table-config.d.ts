@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { HomeDialogsService } from '@home/dialogs/home-dialogs.service';
 import { EntityType } from '@shared/models/entity-type.models';
 import { MatDialog } from '@angular/material/dialog';
+import { EntityId } from '@shared/models/id/entity-id';
 import { CustomTranslatePipe } from '@shared/pipe/custom-translate.pipe';
 import { AuthUser } from '@shared/models/user.model';
 export declare class EntityGroupsTableConfig extends EntityTableConfig<EntityGroupInfo> {
@@ -24,6 +25,7 @@ export declare class EntityGroupsTableConfig extends EntityTableConfig<EntityGro
     private authUser;
     private params;
     edgeId: string;
+    edgeOwnerId: EntityId;
     groupType: EntityType;
     shared: boolean;
     constructor(entityGroupService: EntityGroupService, userPermissionsService: UserPermissionsService, translate: TranslateService, datePipe: DatePipe, utils: UtilsService, router: Router, dialog: MatDialog, homeDialogs: HomeDialogsService, customTranslate: CustomTranslatePipe, authUser: AuthUser, params: EntityGroupParams);

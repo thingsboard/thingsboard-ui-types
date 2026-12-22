@@ -38,6 +38,7 @@ export declare class AgentProfileWizardComponent implements OnInit {
     submitting: boolean;
     assignmentsLoadState: 'loading' | 'loaded' | 'failed';
     stepper: MatStepper;
+    selectedIndex: number;
     stepperLabelPosition: Observable<'bottom' | 'end'>;
     readonly canCreateAppProfile: boolean;
     constructor(agentService: AgentService, userPermissionsService: UserPermissionsService, fb: UntypedFormBuilder, dialog: MatDialog, breakpointObserver: BreakpointObserver, data: AgentProfileWizardData | null, dialogRef: MatDialogRef<AgentProfileWizardComponent, AgentProfile> | null);

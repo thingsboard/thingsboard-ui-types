@@ -18,6 +18,7 @@ export declare class SecretKeyInputComponent extends PageComponent implements On
     label: string;
     requiredText: string;
     hint: string;
+    placeholder: string;
     required: boolean;
     disabled: boolean;
     readonly: boolean;
@@ -29,6 +30,8 @@ export declare class SecretKeyInputComponent extends PageComponent implements On
      *  but whose plaintext form is not actually a secret (e.g. Application ID). */
     inputType: 'text' | 'password';
     secretStorageKey: string;
+    /** Name of a referenced secret that does not exist; the placeholder is kept as a plain value. */
+    missingSecretName: string;
     allowSecret: boolean;
     private modelValue;
     private propagateChange;
@@ -45,7 +48,7 @@ export declare class SecretKeyInputComponent extends PageComponent implements On
     remove($event: Event): void;
     openSecretKeyDialog($event: Event): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<SecretKeyInputComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<SecretKeyInputComponent, "tb-secret-key-input", never, { "label": { "alias": "label"; "required": false; }; "requiredText": { "alias": "requiredText"; "required": false; }; "hint": { "alias": "hint"; "required": false; }; "required": { "alias": "required"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "readonly": { "alias": "readonly"; "required": false; }; "maxLength": { "alias": "maxLength"; "required": false; }; "maxLengthErrorText": { "alias": "maxLengthErrorText"; "required": false; }; "appearance": { "alias": "appearance"; "required": false; }; "inputType": { "alias": "inputType"; "required": false; }; }, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<SecretKeyInputComponent, "tb-secret-key-input", never, { "label": { "alias": "label"; "required": false; }; "requiredText": { "alias": "requiredText"; "required": false; }; "hint": { "alias": "hint"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; "required": { "alias": "required"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "readonly": { "alias": "readonly"; "required": false; }; "maxLength": { "alias": "maxLength"; "required": false; }; "maxLengthErrorText": { "alias": "maxLengthErrorText"; "required": false; }; "appearance": { "alias": "appearance"; "required": false; }; "inputType": { "alias": "inputType"; "required": false; }; }, {}, never, never, false, never>;
     static ngAcceptInputType_required: unknown;
     static ngAcceptInputType_readonly: unknown;
 }

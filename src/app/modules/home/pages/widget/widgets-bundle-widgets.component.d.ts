@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, OnInit } from '@angular/core';
+import { ChangeDetectorRef, OnDestroy, OnInit } from '@angular/core';
 import { PageComponent } from '@shared/components/page.component';
 import { AuthUser } from '@shared/models/user.model';
 import { Store } from '@ngrx/store';
@@ -13,7 +13,7 @@ import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import * as i0 from "@angular/core";
 type WidgetTypeBundle = WithOptional<WidgetTypeInfo, 'widgetType'>;
-export declare class WidgetsBundleWidgetsComponent extends PageComponent implements OnInit {
+export declare class WidgetsBundleWidgetsComponent extends PageComponent implements OnInit, OnDestroy {
     protected store: Store<AppState>;
     private router;
     private route;
@@ -30,8 +30,16 @@ export declare class WidgetsBundleWidgetsComponent extends PageComponent impleme
     widgets: Array<WidgetTypeBundle>;
     excludeWidgetTypeIds: Array<string>;
     addWidgetFormControl: FormControl<any>;
+    private panelService;
+    private userPermissionsService;
+    private translate;
+    private destroyRef;
     constructor(store: Store<AppState>, router: Router, route: ActivatedRoute, widgetsService: WidgetService, importExport: ImportExportService, cd: ChangeDetectorRef, dialog: MatDialog);
     ngOnInit(): void;
+    ngOnDestroy(): void;
+    get aiAssistantAvailable(): boolean;
+    private setupAiAssistant;
+    private reloadFromServer;
     widgetDrop(event: CdkDragDrop<string[]>): void;
     addWidgetMode(): void;
     cancelAddWidgetMode(): void;

@@ -1,3 +1,4 @@
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import { ChangeDetectorRef, Injector, OnDestroy, OnInit, TemplateRef } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
@@ -20,6 +21,7 @@ export declare class EntityDetailsPageComponent extends EntityDetailsPanelCompon
     private broadcast;
     private translate;
     private dialogService;
+    private panelService;
     protected store: Store<AppState>;
     headerTitle: string;
     headerSubtitle: string;
@@ -30,7 +32,7 @@ export declare class EntityDetailsPageComponent extends EntityDetailsPanelCompon
     get entitiesTableConfig(): EntityTableConfig<BaseData<HasId>>;
     get headerExtensionTemplate(): TemplateRef<unknown> | null;
     'tb-absolute-fill': any;
-    constructor(route: ActivatedRoute, router: Router, injector: Injector, cd: ChangeDetectorRef, broadcast: BroadcastService, translate: TranslateService, dialogService: DialogService, store: Store<AppState>);
+    constructor(route: ActivatedRoute, router: Router, injector: Injector, cd: ChangeDetectorRef, broadcast: BroadcastService, translate: TranslateService, dialogService: DialogService, panelService: AiAssistantPanelService, store: Store<AppState>);
     ngOnInit(): void;
     ngOnDestroy(): void;
     reload(): void;
@@ -39,6 +41,7 @@ export declare class EntityDetailsPageComponent extends EntityDetailsPanelCompon
     confirmForm(): UntypedFormGroup;
     goBack(): void;
     private onUpdateEntity;
+    private updateAiAssistant;
     private deleteEntity;
     static ɵfac: i0.ɵɵFactoryDeclaration<EntityDetailsPageComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<EntityDetailsPageComponent, "tb-entity-details-page", never, {}, {}, never, never, false, never>;

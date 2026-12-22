@@ -3,12 +3,12 @@ import { PageComponent } from '@shared/components/page.component';
 import { AddonType, SubscriptionInfo, UsageItemType } from '@shared/models/subscription.models';
 import { ActivatedRoute } from '@angular/router';
 import { AdminService } from '@core/http/admin.service';
-import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 import { DateAgoPipe } from '@shared/pipe/date-ago.pipe';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { FormControl } from '@angular/forms';
 import { SystemSetupService } from '@core/http/system-setup.service';
+import { LicenseActionsService } from '@home/components/license/license-actions.service';
 import * as i0 from "@angular/core";
 declare enum ManageLicenseState {
     MANAGE = "MANAGE",
@@ -20,7 +20,7 @@ export declare class LicenseManagementComponent extends PageComponent implements
     private systemSetupService;
     private translate;
     private dateAgoPipe;
-    private dialog;
+    private licenseActions;
     ManageLicenseState: typeof ManageLicenseState;
     UsageItemType: typeof UsageItemType;
     usageItemTypeTranslationMap: Map<UsageItemType, string>;
@@ -49,7 +49,7 @@ export declare class LicenseManagementComponent extends PageComponent implements
     subscriptionPreview: SubscriptionInfo;
     newLicenseApplied: boolean;
     private updatedAgoTimer?;
-    constructor(route: ActivatedRoute, adminService: AdminService, systemSetupService: SystemSetupService, translate: TranslateService, dateAgoPipe: DateAgoPipe, dialog: MatDialog);
+    constructor(route: ActivatedRoute, adminService: AdminService, systemSetupService: SystemSetupService, translate: TranslateService, dateAgoPipe: DateAgoPipe, licenseActions: LicenseActionsService);
     ngOnInit(): void;
     ngOnDestroy(): void;
     manageSubscription($event: Event): void;
@@ -70,17 +70,6 @@ export declare class LicenseManagementComponent extends PageComponent implements
     changeKey(): void;
     enabledAddOnsText(subscription: SubscriptionInfo): string;
     private updateSubscriptionInfo;
-    private addDevices;
-    private addEdges;
-    private addInstances;
-    private addAiCredits;
-    private addAgents;
-    private addEdge;
-    private addTrendz;
-    private addProfessionalUpgrade;
-    private addLicenseItem;
-    private upgradePlan;
-    private openPortalLinkMaybeShowDialog;
     private refreshAgoTextIfNeeded;
     private refreshAgoText;
     private stopAgoTextTimer;

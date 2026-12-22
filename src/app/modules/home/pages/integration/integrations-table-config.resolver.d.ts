@@ -25,6 +25,7 @@ export declare class IntegrationsTableConfigResolver {
     private entityDebugSettingsService;
     private destroyRef;
     private dialog;
+    private aiAssistantConfigService;
     constructor(integrationService: IntegrationService, userPermissionsService: UserPermissionsService, edgeService: EdgeService, translate: TranslateService, datePipe: DatePipe, router: Router, utils: UtilsService, dialogService: DialogService, entityDebugSettingsService: EntityDebugSettingsService, destroyRef: DestroyRef, dialog: MatDialog);
     resolve(route: ActivatedRouteSnapshot): EntityTableConfig<Integration, PageLink, IntegrationInfo>;
     resolveIntegrationsTableConfig(params: IntegrationParams): EntityTableConfig<Integration, PageLink, IntegrationInfo>;

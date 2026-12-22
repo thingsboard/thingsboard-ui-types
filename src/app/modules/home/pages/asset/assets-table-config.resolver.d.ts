@@ -30,6 +30,7 @@ export declare class AssetsTableConfigResolver {
     private utils;
     private router;
     private dialog;
+    private aiAssistantConfigService;
     constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<AssetInfo>, store: Store<AppState>, broadcast: BroadcastService, assetService: AssetService, customerService: CustomerService, dialogService: DialogService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, utils: UtilsService, router: Router, dialog: MatDialog);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<AssetInfo>>;
     configDefaults(config: EntityTableConfig<AssetInfo>): void;

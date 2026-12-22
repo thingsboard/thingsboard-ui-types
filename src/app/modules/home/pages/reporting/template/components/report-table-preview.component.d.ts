@@ -9,13 +9,14 @@ export declare abstract class AbstractReportTablePreviewComponent<C extends Tabl
     headingHeight: string;
     headingStyle: ComponentStyle;
     onComponentUpdated(): void;
-    headerStyle(column: DataKey): ComponentStyle;
-    cellStyle(column: DataKey): ComponentStyle;
+    headerStyle(column: DataKey, firstColumn: boolean): ComponentStyle;
+    cellStyle(column: DataKey, firstColumn: boolean): ComponentStyle;
     columnWidth(column: DataKey): string;
     hasSortOrder(column: DataKey): boolean;
     ascSortOrder(): boolean;
     cellContent(column: DataKey): string;
-    protected styleFromColumnSettings(column: DataKey, header?: boolean): ComponentStyle;
+    protected styleFromColumnSettings(column: DataKey, header?: boolean, firstColumn?: boolean): ComponentStyle;
+    private applyBorderStyle;
     static ɵfac: i0.ɵɵFactoryDeclaration<AbstractReportTablePreviewComponent<any>, never>;
     static ɵdir: i0.ɵɵDirectiveDeclaration<AbstractReportTablePreviewComponent<any>, never, never, {}, {}, never, never, true, never>;
 }

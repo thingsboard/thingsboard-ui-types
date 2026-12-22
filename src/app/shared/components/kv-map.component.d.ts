@@ -10,12 +10,19 @@ export declare class KeyValMapComponent extends PageComponent implements Control
     private fb;
     disabled: boolean;
     isValueRequired: boolean;
+    showRequiredErrors: boolean;
     titleText: string;
     keyPlaceholderText: string;
     valuePlaceholderText: string;
     noDataText: string;
     singlePredefinedKey: string;
     isStrokedButton: boolean;
+    /** Renders values with tb-secret-key-input (Use secret picker) and shows the secret placeholder hint.
+     *  Use for maps whose values the backend resolves ${secret:...} placeholders in. */
+    secretValues: boolean;
+    /** Shows only the secret placeholder hint, keeping plain value inputs.
+     *  Use for maps that may hold secrets among non-secret values (e.g. Kafka properties). */
+    secretHint: boolean;
     subscriptSizing: SubscriptSizing;
     appearance: MatFormFieldAppearance;
     kvListFormGroup: UntypedFormGroup;
@@ -38,5 +45,5 @@ export declare class KeyValMapComponent extends PageComponent implements Control
     get isSinglePredefinedKey(): boolean;
     private updateModel;
     static ɵfac: i0.ɵɵFactoryDeclaration<KeyValMapComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<KeyValMapComponent, "tb-key-val-map", never, { "disabled": { "alias": "disabled"; "required": false; }; "isValueRequired": { "alias": "isValueRequired"; "required": false; }; "titleText": { "alias": "titleText"; "required": false; }; "keyPlaceholderText": { "alias": "keyPlaceholderText"; "required": false; }; "valuePlaceholderText": { "alias": "valuePlaceholderText"; "required": false; }; "noDataText": { "alias": "noDataText"; "required": false; }; "singlePredefinedKey": { "alias": "singlePredefinedKey"; "required": false; }; "isStrokedButton": { "alias": "isStrokedButton"; "required": false; }; "subscriptSizing": { "alias": "subscriptSizing"; "required": false; }; "appearance": { "alias": "appearance"; "required": false; }; }, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<KeyValMapComponent, "tb-key-val-map", never, { "disabled": { "alias": "disabled"; "required": false; }; "isValueRequired": { "alias": "isValueRequired"; "required": false; }; "showRequiredErrors": { "alias": "showRequiredErrors"; "required": false; }; "titleText": { "alias": "titleText"; "required": false; }; "keyPlaceholderText": { "alias": "keyPlaceholderText"; "required": false; }; "valuePlaceholderText": { "alias": "valuePlaceholderText"; "required": false; }; "noDataText": { "alias": "noDataText"; "required": false; }; "singlePredefinedKey": { "alias": "singlePredefinedKey"; "required": false; }; "isStrokedButton": { "alias": "isStrokedButton"; "required": false; }; "secretValues": { "alias": "secretValues"; "required": false; }; "secretHint": { "alias": "secretHint"; "required": false; }; "subscriptSizing": { "alias": "subscriptSizing"; "required": false; }; "appearance": { "alias": "appearance"; "required": false; }; }, {}, never, never, false, never>;
 }

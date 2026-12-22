@@ -15,6 +15,7 @@ export declare class AgentApplicationsTableConfigResolver {
     private router;
     private dialog;
     private dialogService;
+    private aiAssistantConfigService;
     private readonly config;
     private agentId;
     private agent;

@@ -107,6 +107,7 @@ export declare abstract class TbMap<S extends BaseMapSettings> {
     protected abstract createMap(): Observable<L.Map>;
     protected abstract onResize(): void;
     protected abstract fitBounds(bounds: L.LatLngBounds): void;
+    protected get gestureHandlingMapOptions(): Pick<L.MapOptions, 'gestureHandling' | 'gestureHandlingOptions'>;
     protected doSetupControls(): Observable<any>;
     protected invalidateDataLayersCoordinates(): void;
     protected getSidebar(): L.TB.SidebarControl;
@@ -116,6 +117,7 @@ export declare abstract class TbMap<S extends BaseMapSettings> {
     type(): MapType;
     useShapePattern(patternId: string, prevPatternId?: string): L.TB.Pattern;
     unUseShapePattern(patternId: string): void;
+    getMarkersPane(markersLayerIndex: number): string;
     storeShapePattern(patternId: string, pattern: L.TB.Pattern): void;
     enabledDataLayersUpdated(): void;
     dataItemClick($event: Event, action: WidgetAction, data: FormattedData<TbMapDatasource>): void;

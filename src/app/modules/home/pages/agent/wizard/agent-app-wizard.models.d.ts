@@ -21,6 +21,12 @@ export interface AgentAppWizardFinish {
     application?: AgentApplication | null;
     closeOnly?: boolean;
 }
+export type AgentAppInstallStepKey = 'agent' | 'type' | 'config' | 'summary' | 'deploy';
+export declare const AGENT_APP_INSTALL_STEP_LABELS: Record<AgentAppInstallStepKey, string>;
+export type AgentAppUpgradeStepKey = 'profile' | 'config' | 'summary';
+export declare const AGENT_APP_UPGRADE_STEP_LABELS: Record<AgentAppUpgradeStepKey, string>;
+export type AgentAppProfileStepKey = 'type' | 'config' | 'save';
+export declare const AGENT_APP_PROFILE_STEP_LABELS: Record<AgentAppProfileStepKey, string>;
 export interface AgentTypeCard {
     type: AgentApplicationType;
     icon: string;

@@ -9,7 +9,7 @@ import { DeprecatedFilter, IWidgetSettingsComponent, WidgetType, widgetType, Wid
 import { WidgetInfo } from '@app/modules/home/models/widget-component.models';
 import { WidgetTypeId } from '@shared/models/id/widget-type-id';
 import { Router } from '@angular/router';
-import { IBasicWidgetConfigComponent } from '@home/components/widget/config/widget-config.component.models';
+import type { BasicWidgetConfigComponent, IBasicWidgetConfigComponent } from '@home/components/widget/config/widget-config.component.models';
 import { ResourcesService } from '@core/services/resources.service';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
 import * as i0 from "@angular/core";
@@ -57,7 +57,7 @@ export declare class WidgetService {
     clearWidgetInfoInMemoryCache(): void;
     getWidgetInfoFromCache(fullFqn: string): WidgetInfo | undefined;
     putWidgetInfoToCache(widgetInfo: WidgetInfo): void;
-    registerBasicWidgetConfigComponents(module: any): void;
+    registerBasicWidgetConfigComponents(module: any, baseType: typeof BasicWidgetConfigComponent): void;
     getBasicWidgetSettingsComponentBySelector(selector: string): Type<IBasicWidgetConfigComponent>;
     putBasicWidgetSettingsComponentToMap(selector: string, compType: Type<IBasicWidgetConfigComponent>): void;
     registerWidgetSettingsComponents(module: any): void;

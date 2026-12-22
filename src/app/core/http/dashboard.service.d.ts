@@ -18,7 +18,7 @@ export declare class DashboardService {
     getTenantDashboards(pageLink: PageLink, config?: RequestConfig): Observable<PageData<DashboardInfo>>;
     getTenantDashboardsByTenantId(tenantId: string, pageLink: PageLink, config?: RequestConfig): Observable<PageData<DashboardInfo>>;
     getDashboards(dashboardIds: string[], config?: RequestConfig): Observable<Array<DashboardInfo>>;
-    getUserDashboards(userId: string, operation: Operation, pageLink: PageLink, config?: RequestConfig): Observable<PageData<DashboardInfo>>;
+    getUserDashboards(userId: string, operation: Operation, pageLink: PageLink, config?: RequestConfig, mobile?: boolean): Observable<PageData<DashboardInfo>>;
     getAllDashboards(includeCustomers: boolean, pageLink: PageLink, config?: RequestConfig): Observable<PageData<DashboardInfo>>;
     getCustomerDashboards(includeCustomers: boolean, customerId: string, pageLink: PageLink, config?: RequestConfig): Observable<PageData<DashboardInfo>>;
     getGroupDashboards(groupId: string, pageLink: PageLink, config?: RequestConfig): Observable<PageData<DashboardInfo>>;

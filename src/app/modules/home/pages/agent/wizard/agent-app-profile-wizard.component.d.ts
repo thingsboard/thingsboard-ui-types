@@ -12,6 +12,8 @@ import { Observable } from 'rxjs';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { AgentAppProfile, AgentApplicationType, AgentAppTemplate } from '@shared/models/agent.models';
 import { EdgeTemplateCompatibilityService } from '@home/pages/agent/util/edge-template-compatibility.service';
+import { AgentAppWizardLoaderService } from '@home/pages/agent/wizard/agent-app-wizard-loader.service';
+import { AgentAppProfileStepKey } from '@home/pages/agent/wizard/agent-app-wizard.models';
 import * as i0 from "@angular/core";
 export interface AgentAppProfileWizardData {
     profile?: AgentAppProfile;
@@ -29,11 +31,15 @@ export declare class AgentAppProfileWizardComponent extends DialogComponent<Agen
     protected router: Router;
     protected translate: TranslateService;
     private agentService;
+    private loader;
     private breakpointObserver;
     private edgeTemplateCompatibility;
     private fb;
     data: AgentAppProfileWizardData;
     dialogRef: MatDialogRef<AgentAppProfileWizardComponent, AgentAppProfile>;
+    readonly stepLabels: Record<AgentAppProfileStepKey, string>;
+    steps: AgentAppProfileStepKey[];
+    selectedIndex: number;
     proposedYaml: string;
     currentYaml: string;
     typeCards: TypeCard[];
@@ -46,7 +52,8 @@ export declare class AgentAppProfileWizardComponent extends DialogComponent<Agen
     availableTemplates: AgentAppTemplate[];
     selectedTemplateVersion: string | null;
     loadingTemplates: boolean;
-    private templatesByTypeCache;
+    private templatesSubscription;
+    private previewSubscription;
     profileForm: UntypedFormGroup;
     composeYaml: string;
     diffSyncScroll: boolean;
@@ -57,7 +64,7 @@ export declare class AgentAppProfileWizardComponent extends DialogComponent<Agen
     get editMode(): boolean;
     get profileName(): string;
     get profileDescription(): string;
-    constructor(store: Store<AppState>, router: Router, translate: TranslateService, agentService: AgentService, breakpointObserver: BreakpointObserver, edgeTemplateCompatibility: EdgeTemplateCompatibilityService, fb: UntypedFormBuilder, data: AgentAppProfileWizardData, dialogRef: MatDialogRef<AgentAppProfileWizardComponent, AgentAppProfile>);
+    constructor(store: Store<AppState>, router: Router, translate: TranslateService, agentService: AgentService, loader: AgentAppWizardLoaderService, breakpointObserver: BreakpointObserver, edgeTemplateCompatibility: EdgeTemplateCompatibilityService, fb: UntypedFormBuilder, data: AgentAppProfileWizardData, dialogRef: MatDialogRef<AgentAppProfileWizardComponent, AgentAppProfile>);
     ngOnInit(): void;
     get titleKey(): string;
     get profileNamePlaceholder(): string;
@@ -72,6 +79,10 @@ export declare class AgentAppProfileWizardComponent extends DialogComponent<Agen
     onComposeTypeChange(composeType: string): void;
     private rebuildComposePreview;
     cancel(): void;
+    isLastStep(): boolean;
+    canGoNext(): boolean;
+    nextStepLabel(): string;
+    private buildSteps;
     canProceedFromType(): boolean;
     canSubmit(): boolean;
     isComposeYamlInvalid(): boolean;

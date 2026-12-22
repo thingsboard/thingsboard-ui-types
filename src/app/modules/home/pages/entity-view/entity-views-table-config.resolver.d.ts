@@ -32,6 +32,7 @@ export declare class EntityViewsTableConfigResolver {
     private utils;
     private router;
     private dialog;
+    private aiAssistantConfigService;
     constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<EntityViewInfo>, store: Store<AppState>, broadcast: BroadcastService, entityViewService: EntityViewService, customerService: CustomerService, edgeService: EdgeService, dialogService: DialogService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, utils: UtilsService, router: Router, dialog: MatDialog);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<EntityViewInfo>>;
     configDefaults(config: EntityTableConfig<EntityViewInfo>): void;

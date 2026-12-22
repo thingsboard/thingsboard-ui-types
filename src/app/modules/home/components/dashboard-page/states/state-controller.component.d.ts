@@ -42,6 +42,9 @@ export declare abstract class StateControllerComponent implements IStateControll
     get states(): {
         [id: string]: DashboardState;
     };
+    replaceStates(states: {
+        [id: string]: DashboardState;
+    }): void;
     currentState: string;
     syncStateWithQueryParam: boolean;
     private rxSubscriptions;
@@ -50,6 +53,7 @@ export declare abstract class StateControllerComponent implements IStateControll
     ngOnInit(): void;
     ngOnDestroy(): void;
     protected normalizeStateObject(stateObject: StateControllerState): StateControllerState;
+    protected normalizeIncomingStateObject(stateObject: StateControllerState): StateControllerState;
     protected updateStateParam(newState: string, replaceCurrentHistoryUrl?: boolean): void;
     stateChanged(): Observable<string>;
     stateId(): Observable<string>;

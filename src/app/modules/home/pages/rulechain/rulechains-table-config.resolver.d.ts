@@ -28,6 +28,7 @@ export declare class RuleChainsTableConfigResolver {
     private utils;
     private userPermissionsService;
     private iotHubActions;
+    private aiAssistantConfigService;
     constructor(ruleChainService: RuleChainService, dialogService: DialogService, dialog: MatDialog, importExport: ImportExportService, itembuffer: ItemBufferService, edgeService: EdgeService, translate: TranslateService, datePipe: DatePipe, router: Router, customTranslate: CustomTranslatePipe, utils: UtilsService, userPermissionsService: UserPermissionsService, iotHubActions: IotHubActionsService);
     resolve(route: ActivatedRouteSnapshot): EntityTableConfig<RuleChain>;
     resolveRuleChainsTableConfig(params: ActivatedRouteSnapshot | RuleChainParams): EntityTableConfig<RuleChain>;

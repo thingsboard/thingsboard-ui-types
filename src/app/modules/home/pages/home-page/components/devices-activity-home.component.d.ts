@@ -1,0 +1,52 @@
+import { AfterViewInit } from '@angular/core';
+import { HomeToggleOption } from '@home/pages/home-page/components/home-toggle.component';
+import * as i0 from "@angular/core";
+type ActivitySeries = 'devices' | 'messages';
+interface ActivitySeriesConfig {
+    id: ActivitySeries;
+    key: string;
+    label: string;
+    daily: boolean;
+}
+export declare class DevicesActivityHomeComponent implements AfterViewInit {
+    readonly card: import("@home/pages/home-page/home-cards.models").HomeCardDefinition;
+    readonly sysAdmin: boolean;
+    readonly series: ActivitySeriesConfig[];
+    readonly tabOptions: HomeToggleOption<ActivitySeries>[];
+    private telemetryWsService;
+    private zone;
+    private renderer;
+    private translate;
+    private host;
+    readonly tab: import("@angular/core").WritableSignal<ActivitySeries>;
+    private readonly data;
+    readonly loaded: import("@angular/core").Signal<boolean>;
+    readonly empty: import("@angular/core").Signal<boolean>;
+    private readonly devicesChart;
+    private readonly messagesChart;
+    private charts;
+    private subscribers;
+    private resizeObserver;
+    private endTs;
+    private startTs;
+    private readonly raw;
+    private historyLoaded;
+    private subscriber;
+    private dayTimer;
+    constructor();
+    private subscribe;
+    private put;
+    private refresh;
+    ngAfterViewInit(): void;
+    private dailyBuckets;
+    private dayStart;
+    private xLabel;
+    private tooltipHeader;
+    retry(): void;
+    setTab(tab: ActivitySeries): void;
+    private render;
+    private option;
+    static ɵfac: i0.ɵɵFactoryDeclaration<DevicesActivityHomeComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<DevicesActivityHomeComponent, "tb-devices-activity-home", never, {}, {}, never, never, false, never>;
+}
+export {};

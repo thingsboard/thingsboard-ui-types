@@ -99,6 +99,7 @@ export declare const isHomeMenuItem: (item: MenuItem) => item is HomeMenuItem;
 export declare const isCustomMenuItem: (item: MenuItem) => item is CustomMenuItem;
 export declare const referenceToMenuItem: (reference: MenuReference) => DefaultMenuItem;
 export declare const isDefaultMenuConfig: (config: CustomMenuConfig, scope: CMScope) => boolean;
+export declare const withCurrentMenuIds: (config: CustomMenuConfig) => CustomMenuConfig;
 export declare const defaultCustomMenuConfig: (scope: CMScope) => CustomMenuConfig;
 export declare const afterLoadCustomMenuConfig: (config: CustomMenuConfig, scope: CMScope) => CustomMenuConfig;
 export declare const beforeSaveCustomMenuConfig: (config: CustomMenuConfig, scope: CMScope) => CustomMenuConfig;

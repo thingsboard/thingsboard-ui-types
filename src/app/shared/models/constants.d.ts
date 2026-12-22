@@ -254,6 +254,7 @@ export declare const HelpLinks: {
         integrationCustom: string;
         integrationTuya: string;
         whiteLabeling: string;
+        loginWhiteLabeling: string;
         entityGroups: string;
         customTranslation: string;
         customMenu: string;

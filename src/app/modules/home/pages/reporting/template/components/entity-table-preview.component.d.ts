@@ -10,7 +10,7 @@ export declare class EntityTablePreviewComponent extends AbstractReportTablePrev
     private timestampPreview;
     ngOnInit(): void;
     cellContent(column: DataKey): string;
-    protected styleFromColumnSettings(column: DataKey, header?: boolean): ComponentStyle;
+    protected styleFromColumnSettings(column: DataKey, header?: boolean, firstColumn?: boolean): ComponentStyle;
     get columns(): DataKey[];
     static ɵfac: i0.ɵɵFactoryDeclaration<EntityTablePreviewComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<EntityTablePreviewComponent, "tb-entity-table-preview", never, {}, {}, never, never, false, never>;

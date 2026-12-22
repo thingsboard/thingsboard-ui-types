@@ -1,4 +1,7 @@
 import { ColorSettings, cssUnit, Font } from '@shared/models/widget-settings.models';
+import { WidgetConfigComponentData } from '@home/models/widget-component.models';
+import { DatasourceType } from '@shared/models/widget.models';
+import { UtilsService } from '@core/services/utils.service';
 export declare enum CountCardLayout {
     column = "column",
     row = "row"
@@ -31,3 +34,4 @@ export interface CountWidgetSettings {
     chevronColor: string;
 }
 export declare const countDefaultSettings: (alarmElseEntity: boolean) => CountWidgetSettings;
+export declare const normalizeCountWidgetDatasource: (configData: WidgetConfigComponentData, type: DatasourceType.alarmCount | DatasourceType.entityCount, utils: UtilsService, force?: boolean) => boolean;

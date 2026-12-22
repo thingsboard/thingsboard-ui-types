@@ -10,11 +10,13 @@ import { CdkOverlayOrigin, Overlay } from '@angular/cdk/overlay';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Operation } from '@shared/models/security.models';
 import { UtilsService } from '@core/services/utils.service';
+import { MobileService } from '@core/services/mobile.service';
 import * as i0 from "@angular/core";
 export declare class DashboardSelectComponent implements ControlValueAccessor, OnInit {
     private store;
     private dashboardService;
     private utils;
+    private mobileService;
     private overlay;
     private breakpointObserver;
     private viewContainerRef;
@@ -33,10 +35,11 @@ export declare class DashboardSelectComponent implements ControlValueAccessor, O
     dashboardId: string | null;
     dashboardSelectPanelOrigin: CdkOverlayOrigin;
     private propagateChange;
-    constructor(store: Store<AppState>, dashboardService: DashboardService, utils: UtilsService, overlay: Overlay, breakpointObserver: BreakpointObserver, viewContainerRef: ViewContainerRef, nativeElement: ElementRef, document: Document, window: Window);
+    constructor(store: Store<AppState>, dashboardService: DashboardService, utils: UtilsService, mobileService: MobileService, overlay: Overlay, breakpointObserver: BreakpointObserver, viewContainerRef: ViewContainerRef, nativeElement: ElementRef, document: Document, window: Window);
     registerOnChange(fn: any): void;
     registerOnTouched(fn: any): void;
     ngOnInit(): void;
+    reload(): void;
     setDisabledState(isDisabled: boolean): void;
     writeValue(value: string | null): void;
     dashboardIdChanged(): void;

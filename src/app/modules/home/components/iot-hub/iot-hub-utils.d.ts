@@ -1,6 +1,7 @@
 import { FilterParamInfo } from '@shared/models/iot-hub/iot-hub-item.models';
 import { MpItemVersionView } from '@shared/models/iot-hub/iot-hub-version.models';
 import { IotHubApiService } from '@core/http/iot-hub-api.service';
+import { TranslateService } from '@ngx-translate/core';
 export declare const IOT_HUB_FILTER_GROUPING_THRESHOLD = 11;
 export declare const IOT_HUB_FILTER_POPULAR_LIMIT = 10;
 /** Above this many options a filter list scrolls, and the search page's facet gets a search box. */
@@ -33,3 +34,18 @@ export declare function filterIotHubItemsBySearch(items: FilterParamInfo[], sear
 export declare function measureGridColumns(el: HTMLElement): number;
 export declare function groupIotHubFilterItems(items: FilterParamInfo[], search: string): IotHubFilterGroup[];
 export declare function resolveIotHubItemImageUrl(item: MpItemVersionView, api: IotHubApiService): string | null;
+/** The message as it is when it reads like one written for the user, null for an internal one (a stack trace, a URL, too long). */
+export declare const readableMessage: (message: unknown) => string | null;
+/**
+ * What the user sees for a failed request: ThingsBoard's validation and limit messages as they are,
+ * anything else (a server error, the network, a bug) as a common message, with the details in the console.
+ */
+export declare const requestFailureMessage: (error: any, translate: TranslateService) => string;
+/** A translated text with a link written as <a>…</a>, which the translation may put anywhere in it, split around the link. */
+export declare const splitTextWithLink: (text: string) => {
+    before: string;
+    link: string;
+    after: string;
+};
+/** Saves an entity as a JSON file named after it. */
+export declare const downloadEntityJson: (entity: any, name: string) => void;

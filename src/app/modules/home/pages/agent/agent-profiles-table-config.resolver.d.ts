@@ -21,6 +21,7 @@ export declare class AgentProfilesTableConfigResolver {
     private dialog;
     private dialogService;
     private agentProfileCreateDialogService;
+    private aiAssistantConfigService;
     private readonly config;
     constructor(store: Store<AppState>, agentService: AgentService, translate: TranslateService, datePipe: DatePipe, router: Router, dialog: MatDialog, dialogService: DialogService, agentProfileCreateDialogService: AgentProfileCreateDialogService);
     private openAddWizard;

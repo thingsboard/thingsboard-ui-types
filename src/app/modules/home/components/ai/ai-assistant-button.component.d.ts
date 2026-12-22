@@ -1,0 +1,42 @@
+import { ChatLevel } from '@shared/models/ai-chat.models';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
+import { AiMarkCue } from '@home/components/ai/ai-mark.component';
+import * as i0 from "@angular/core";
+export declare class AiAssistantButtonComponent {
+    panelService: AiAssistantPanelService;
+    private store;
+    private readonly authState;
+    readonly available: import("@angular/core").Signal<boolean>;
+    private dialog;
+    private chats;
+    private translate;
+    private context;
+    private tourPopup;
+    private tourService;
+    private renderer;
+    private viewContainerRef;
+    private buttonRef;
+    private introSeen;
+    private welcomeSeen;
+    readonly introOpen: import("@angular/core").WritableSignal<boolean>;
+    private introPopup;
+    private introTimer;
+    readonly cue: import("@angular/core").Signal<{
+        level: ChatLevel;
+        tip: string;
+    }>;
+    readonly markCue: import("@angular/core").Signal<AiMarkCue>;
+    private introWanted;
+    private introEffect;
+    private statusWatch;
+    constructor();
+    toggle($event: Event): void;
+    private openChat;
+    private showIntro;
+    private closeIntro;
+    private hideIntro;
+    private clearIntroTimer;
+    private visible;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiAssistantButtonComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiAssistantButtonComponent, "tb-ai-assistant-button", never, {}, {}, never, never, false, never>;
+}

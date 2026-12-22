@@ -1,4 +1,3 @@
-import { DestroyRef } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { CellActionDescriptor, EntityColumn, EntityTableConfig, GroupActionDescriptor, HeaderActionDescriptor } from '@home/models/entity/entities-table-config.models';
 import { TranslateService } from '@ngx-translate/core';
@@ -37,10 +36,9 @@ export declare class DevicesTableConfigResolver {
     private router;
     private dialog;
     private wl;
-    private destroyRef;
     private iotHubActions;
     private aiDashboardGenerationService;
-    constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<DeviceInfo>, store: Store<AppState>, userPermissionsService: UserPermissionsService, broadcast: BroadcastService, deviceService: DeviceService, customerService: CustomerService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, utils: UtilsService, router: Router, dialog: MatDialog, wl: WhiteLabelingService, destroyRef: DestroyRef, iotHubActions: IotHubActionsService, aiDashboardGenerationService: AiDashboardGenerationService);
+    constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<DeviceInfo>, store: Store<AppState>, userPermissionsService: UserPermissionsService, broadcast: BroadcastService, deviceService: DeviceService, customerService: CustomerService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, utils: UtilsService, router: Router, dialog: MatDialog, wl: WhiteLabelingService, iotHubActions: IotHubActionsService, aiDashboardGenerationService: AiDashboardGenerationService);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<DeviceInfo>>;
     configDefaults(config: EntityTableConfig<DeviceInfo>): void;
     onLoadAction(config: EntityTableConfig<DeviceInfo>, route: ActivatedRoute): void;

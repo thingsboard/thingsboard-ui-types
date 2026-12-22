@@ -1,7 +1,8 @@
+import { aiFileName } from '@home/components/ai/ai-file.models';
 import { AfterViewInit, ElementRef, EventEmitter, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { AiPromptMessage, AiResourceConfig, AiResourceInfo } from '@shared/models/ai-chat.models';
+import { AiLinesQuote, AiPromptMessage, AiResourceConfig, AiResourceInfo } from '@shared/models/ai-chat.models';
 import * as i0 from "@angular/core";
 interface PendingAttachment {
     key: string;
@@ -17,17 +18,39 @@ interface PendingAttachment {
     upload?: Subscription;
 }
 export declare class AiPromptInputComponent implements OnChanges, AfterViewInit, OnDestroy {
+    readonly fileName: typeof aiFileName;
     private aiResourceService;
     private translate;
     private sanitizer;
     private renderer;
+    private dialog;
     private host;
     placeholder: string;
+    suggestion: string | null;
+    ghostTight: import("@angular/core").WritableSignal<boolean>;
+    quote: AiLinesQuote | null;
+    quoteRemoved: EventEmitter<void>;
     loading: boolean;
     docked: boolean;
+    slim: boolean;
+    pinned: boolean;
     dropZone: HTMLElement;
+    showAutoApprove: boolean;
+    autoApprove: boolean;
+    autoApproveInChat: boolean;
     messageSent: EventEmitter<AiPromptMessage>;
+    autoApproveChange: EventEmitter<boolean>;
+    stoppable: boolean;
+    stopping: boolean;
+    sendWhileWorking: boolean;
+    blocked: boolean;
+    stopped: EventEmitter<void>;
+    get working(): boolean;
+    get canStop(): boolean;
+    stop(): void;
     textarea: ElementRef<HTMLTextAreaElement>;
+    private slash;
+    private removeSlash;
     fileInput: ElementRef<HTMLInputElement>;
     message: FormControl<string>;
     config: import("@angular/core").Signal<AiResourceConfig>;
@@ -46,16 +69,19 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private flyTimer;
     private destroyed;
     get canSend(): boolean;
+    private hasContent;
     ngOnChanges(changes: SimpleChanges): void;
     ngAfterViewInit(): void;
     ngOnDestroy(): void;
-    onDocumentKeydown(event: KeyboardEvent): void;
+    openShortcuts(event: MouseEvent): void;
     onKeydown(event: KeyboardEvent): void;
     onInput(): void;
     send(): void;
     reset(): void;
+    restoreAttachments(resources: AiResourceInfo[]): void;
     focus(): void;
-    setValue(value: string): void;
+    setValue(value: string, showStart?: boolean): void;
+    toggleAutoApprove(event: Event): void;
     openFilePicker(): void;
     onFilesPicked(event: Event): void;
     onPaste(event: ClipboardEvent): void;
@@ -69,6 +95,9 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private patch;
     private fly;
     private resize;
+    ghostHead(): string;
+    ghostLast(): string;
+    private fitGhost;
     private clearText;
     private clearAttachments;
     private discard;
@@ -76,6 +105,6 @@ export declare class AiPromptInputComponent implements OnChanges, AfterViewInit,
     private listenForDrops;
     private stopListening;
     static ɵfac: i0.ɵɵFactoryDeclaration<AiPromptInputComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AiPromptInputComponent, "tb-ai-prompt-input", never, { "placeholder": { "alias": "placeholder"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "docked": { "alias": "docked"; "required": false; }; "dropZone": { "alias": "dropZone"; "required": false; }; }, { "messageSent": "messageSent"; }, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiPromptInputComponent, "tb-ai-prompt-input", never, { "placeholder": { "alias": "placeholder"; "required": false; }; "suggestion": { "alias": "suggestion"; "required": false; }; "quote": { "alias": "quote"; "required": false; }; "loading": { "alias": "loading"; "required": false; }; "docked": { "alias": "docked"; "required": false; }; "slim": { "alias": "slim"; "required": false; }; "pinned": { "alias": "pinned"; "required": false; }; "dropZone": { "alias": "dropZone"; "required": false; }; "showAutoApprove": { "alias": "showAutoApprove"; "required": false; }; "autoApprove": { "alias": "autoApprove"; "required": false; }; "autoApproveInChat": { "alias": "autoApproveInChat"; "required": false; }; "stoppable": { "alias": "stoppable"; "required": false; }; "stopping": { "alias": "stopping"; "required": false; }; "sendWhileWorking": { "alias": "sendWhileWorking"; "required": false; }; "blocked": { "alias": "blocked"; "required": false; }; }, { "quoteRemoved": "quoteRemoved"; "messageSent": "messageSent"; "autoApproveChange": "autoApproveChange"; "stopped": "stopped"; }, never, never, false, never>;
 }
 export {};

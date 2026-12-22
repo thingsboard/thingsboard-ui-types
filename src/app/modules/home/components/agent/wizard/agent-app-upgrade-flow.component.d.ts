@@ -9,7 +9,7 @@ import { AgentApplication, AgentAppProfile, AgentApplicationType, AgentAppTempla
 import { StepBinding } from '@home/pages/agent/util/agent-app-step-inputs';
 import { AgentAppWizardLoaderService } from '@home/pages/agent/wizard/agent-app-wizard-loader.service';
 import { AgentAppWizardSubmitService } from '@home/pages/agent/wizard/agent-app-wizard-submit.service';
-import { AgentAppUpgradeResult, AgentAppWizardFinish } from '@home/pages/agent/wizard/agent-app-wizard.models';
+import { AgentAppUpgradeResult, AgentAppUpgradeStepKey, AgentAppWizardFinish } from '@home/pages/agent/wizard/agent-app-wizard.models';
 import * as i0 from "@angular/core";
 export declare class AgentAppUpgradeFlowComponent extends PageComponent implements OnInit {
     private translate;
@@ -39,8 +39,10 @@ export declare class AgentAppUpgradeFlowComponent extends PageComponent implemen
     profileLoadError: string;
     profileUpgrading: boolean;
     profileUpgraded: boolean;
-    showProfileUpgradeStep: boolean;
     stepper: MatStepper;
+    readonly stepLabels: Record<AgentAppUpgradeStepKey, string>;
+    steps: AgentAppUpgradeStepKey[];
+    selectedIndex: number;
     bindings: StepBinding[];
     proposedYaml: string;
     currentYaml: string;
@@ -78,6 +80,11 @@ export declare class AgentAppUpgradeFlowComponent extends PageComponent implemen
     canSubmit(): boolean;
     submit(): void;
     cancel(): void;
+    currentStep(): AgentAppUpgradeStepKey | undefined;
+    canGoBack(): boolean;
+    showNext(): boolean;
+    canGoNext(): boolean;
+    nextStepLabel(): string;
     static ɵfac: i0.ɵɵFactoryDeclaration<AgentAppUpgradeFlowComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<AgentAppUpgradeFlowComponent, "tb-agent-app-upgrade-flow", never, { "agentId": { "alias": "agentId"; "required": false; }; "agent": { "alias": "agent"; "required": false; }; "existingApplication": { "alias": "existingApplication"; "required": false; }; "lockedRelatedEntity": { "alias": "lockedRelatedEntity"; "required": false; }; "embedded": { "alias": "embedded"; "required": false; }; "showBack": { "alias": "showBack"; "required": false; }; "stepperOrientation": { "alias": "stepperOrientation"; "required": false; }; "stepperLabelPosition": { "alias": "stepperLabelPosition"; "required": false; }; }, { "finished": "finished"; "cancelled": "cancelled"; "back": "back"; }, never, never, false, never>;
 }

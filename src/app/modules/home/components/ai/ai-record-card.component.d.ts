@@ -1,0 +1,40 @@
+import { AiRecordFact, AiRecordView } from '@home/components/ai/ai-record.models';
+import { AiCardAction } from '@home/components/ai/ai-card-actions.component';
+import * as i0 from "@angular/core";
+export type AiRecordPrimary = 'open' | 'install' | null;
+export declare function aiDashboardThumb(cards: number): string;
+export declare function aiWidgetThumb(): string;
+export declare class AiRecordCardComponent {
+    view: import("@angular/core").InputSignal<AiRecordView>;
+    primary: import("@angular/core").InputSignal<AiRecordPrimary>;
+    meta: import("@angular/core").InputSignal<string>;
+    facts: import("@angular/core").InputSignal<AiRecordFact[]>;
+    note: import("@angular/core").InputSignal<string>;
+    actions: import("@angular/core").InputSignal<AiCardAction[]>;
+    act: import("@angular/core").OutputEmitterRef<string>;
+    compose: import("@angular/core").OutputEmitterRef<string>;
+    tight: import("@angular/core").WritableSignal<boolean>;
+    installing: import("@angular/core").WritableSignal<boolean>;
+    kind: import("@angular/core").Signal<import("@home/components/ai/ai-action.models").AiEntityKind>;
+    picture: import("@angular/core").Signal<boolean>;
+    primaryAction: import("@angular/core").Signal<AiRecordPrimary>;
+    shownFacts: import("@angular/core").Signal<AiRecordFact[]>;
+    hasFoot: import("@angular/core").Signal<boolean>;
+    thumb: import("@angular/core").Signal<import("@angular/platform-browser").SafeHtml>;
+    openLabel: import("@angular/core").Signal<any>;
+    openTip: import("@angular/core").Signal<any>;
+    private card;
+    private sanitizer;
+    private translate;
+    private iotHubActions;
+    private destroyRef;
+    constructor();
+    parts(fact: AiRecordFact): {
+        text: string;
+        code: boolean;
+    }[];
+    install(): void;
+    private typeWord;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiRecordCardComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiRecordCardComponent, "tb-ai-record-card", never, { "view": { "alias": "view"; "required": true; "isSignal": true; }; "primary": { "alias": "primary"; "required": false; "isSignal": true; }; "meta": { "alias": "meta"; "required": false; "isSignal": true; }; "facts": { "alias": "facts"; "required": false; "isSignal": true; }; "note": { "alias": "note"; "required": false; "isSignal": true; }; "actions": { "alias": "actions"; "required": false; "isSignal": true; }; }, { "act": "act"; "compose": "compose"; }, never, never, false, never>;
+}

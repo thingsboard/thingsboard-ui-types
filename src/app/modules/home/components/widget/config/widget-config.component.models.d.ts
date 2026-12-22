@@ -38,6 +38,7 @@ export declare abstract class BasicWidgetConfigComponent extends PageComponent i
     protected constructor(store: Store<AppState>, widgetConfigComponent: WidgetConfigComponent);
     ngOnInit(): void;
     ngAfterViewInit(): void;
+    protected emitConfigChangedDeferred(): void;
     protected setupConfig(widgetConfig: WidgetConfigComponentData): void;
     protected setupDefaults(configData: WidgetConfigComponentData): void;
     protected defaultDataKeys(configData: WidgetConfigComponentData): DataKey[];

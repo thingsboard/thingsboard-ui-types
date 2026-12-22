@@ -24,6 +24,7 @@ export declare class ConvertersTableConfigResolver {
     private destroyRef;
     private customTranslate;
     private readonly config;
+    private aiAssistantConfigService;
     constructor(converterService: ConverterService, userPermissionsService: UserPermissionsService, translate: TranslateService, importExport: ImportExportService, datePipe: DatePipe, router: Router, utils: UtilsService, entityDebugSettingsService: EntityDebugSettingsService, destroyRef: DestroyRef, customTranslate: CustomTranslatePipe);
     resolve(route: ActivatedRouteSnapshot): EntityTableConfig<Converter>;
     private configureEntityFunctions;

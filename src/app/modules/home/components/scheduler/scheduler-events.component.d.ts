@@ -28,6 +28,7 @@ import { TbPopoverService } from '@shared/components/popover.service';
 import { CustomTranslatePipe } from '@shared/pipe/custom-translate.pipe';
 import { DomSanitizer } from "@angular/platform-browser";
 import { TbAnchorComponent } from '@shared/components/tb-anchor.component';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import * as i0 from "@angular/core";
 export declare class SchedulerEventsComponent extends PageComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
     protected store: Store<AppState>;
@@ -47,6 +48,7 @@ export declare class SchedulerEventsComponent extends PageComponent implements O
     private viewContainerRef;
     private destroyRef;
     private sanitizer;
+    private aiAssistantPanelService;
     replaceComponent: Type<any>;
     replaceComponentAnchor: TbAnchorComponent;
     schedulerEventWidgetContainerRef: ElementRef;
@@ -101,7 +103,7 @@ export declare class SchedulerEventsComponent extends PageComponent implements O
     private componentResize$;
     private backNavigationCommands?;
     private modeHandler;
-    constructor(store: Store<AppState>, customTranslatePipe: CustomTranslatePipe, translate: TranslateService, schedulerEventService: SchedulerEventService, userPermissionsService: UserPermissionsService, dialogService: DialogService, dialog: MatDialog, router: Router, route: ActivatedRoute, cd: ChangeDetectorRef, fb: FormBuilder, zone: NgZone, renderer: Renderer2, popoverService: TbPopoverService, viewContainerRef: ViewContainerRef, destroyRef: DestroyRef, sanitizer: DomSanitizer);
+    constructor(store: Store<AppState>, customTranslatePipe: CustomTranslatePipe, translate: TranslateService, schedulerEventService: SchedulerEventService, userPermissionsService: UserPermissionsService, dialogService: DialogService, dialog: MatDialog, router: Router, route: ActivatedRoute, cd: ChangeDetectorRef, fb: FormBuilder, zone: NgZone, renderer: Renderer2, popoverService: TbPopoverService, viewContainerRef: ViewContainerRef, destroyRef: DestroyRef, sanitizer: DomSanitizer, aiAssistantPanelService: AiAssistantPanelService);
     ngOnInit(): void;
     private setupResizeObserver;
     private setupCalendarOptions;

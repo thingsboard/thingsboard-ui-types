@@ -1,0 +1,31 @@
+import { Observable } from 'rxjs';
+import { WidgetService } from '@core/http/widget.service';
+import { AiResourceService } from '@core/http/ai-resource.service';
+import { ImageService } from '@core/http/image.service';
+import * as i0 from "@angular/core";
+export declare class AiWidgetCheckService {
+    private widgetService;
+    private imageService;
+    private aiResources;
+    constructor(widgetService: WidgetService, imageService: ImageService, aiResources: AiResourceService);
+    checkScadaSymbol(link: string): Observable<string>;
+    private runSymbol;
+    private activeValues;
+    private sideBySide;
+    check(widgetTypeId: string): Observable<string>;
+    private run;
+    private watchConsole;
+    private inspect;
+    private capture;
+    private copyElement;
+    private canvasImage;
+    private glyphImage;
+    private attachScreenshot;
+    private upload;
+    private toReason;
+    private plain;
+    private clip;
+    private safeJson;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiWidgetCheckService, never>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<AiWidgetCheckService>;
+}

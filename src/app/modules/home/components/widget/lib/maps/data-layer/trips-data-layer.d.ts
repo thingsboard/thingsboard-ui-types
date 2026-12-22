@@ -36,9 +36,9 @@ declare class TbTripDataItem extends TbDataLayerItem<TripsDataLayerSettings, TbT
     private updateMarker;
     private createPath;
     private updatePath;
+    private extractPathLocations;
     private updatePoints;
     private updatePathAppearance;
-    private updateMarkerLocation;
     private updateMarkerIcon;
     private updateMarkerLabel;
     private prepareTripRouteData;
@@ -74,6 +74,6 @@ export declare class TbTripsDataLayer extends TbMapDataLayer<TripsDataLayerSetti
     protected defaultBaseSettings(map: TbMap<any>): Partial<TripsDataLayerSettings>;
     protected doSetup(): Observable<void>;
     private clearIncorrectFirsLastDatapoint;
-    private findFirstHistoricalDataIndexCoordinate;
+    private hasValidLocation;
 }
 export {};

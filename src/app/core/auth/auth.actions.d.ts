@@ -1,7 +1,7 @@
 import { Action } from '@ngrx/store';
 import { AuthUser, User } from '@shared/models/user.model';
 import { AuthPayload } from '@core/auth/auth.models';
-import { UserSettings } from '@shared/models/user-settings.models';
+import { AiTourStep, HomeCardsSettings, UserSettings } from '@shared/models/user-settings.models';
 export declare enum AuthActionTypes {
     AUTHENTICATED = "[Auth] Authenticated",
     UNAUTHENTICATED = "[Auth] Unauthenticated",
@@ -12,6 +12,8 @@ export declare enum AuthActionTypes {
     UPDATE_HAS_REPOSITORY = "[Auth] Change Has Repository",
     UPDATE_MOBILE_QR_ENABLED = "[Auth] Update Mobile QR Enabled",
     UPDATE_OPENED_MENU_SECTION = "[Preferences] Update Opened Menu Section",
+    UPDATE_AI_TOUR = "[Preferences] Update AI tour",
+    UPDATE_HOME_CARDS = "[Preferences] Update home cards",
     PUT_USER_SETTINGS = "[Preferences] Put user settings",
     DELETE_USER_SETTINGS = "[Preferences] Delete user settings",
     UPDATE_LICENSE_PARAMS = "[Auth] Update License Parameters"
@@ -85,6 +87,22 @@ export declare class ActionPreferencesUpdateOpenedMenuSection implements Action 
         opened: boolean;
     });
 }
+export declare class ActionPreferencesUpdateAiTour implements Action {
+    readonly payload: {
+        step: AiTourStep;
+        seen: boolean;
+    };
+    readonly type = AuthActionTypes.UPDATE_AI_TOUR;
+    constructor(payload: {
+        step: AiTourStep;
+        seen: boolean;
+    });
+}
+export declare class ActionPreferencesUpdateHomeCards implements Action {
+    readonly payload: HomeCardsSettings;
+    readonly type = AuthActionTypes.UPDATE_HOME_CARDS;
+    constructor(payload: HomeCardsSettings);
+}
 export declare class ActionPreferencesPutUserSettings implements Action {
     readonly payload: Partial<UserSettings>;
     readonly type = AuthActionTypes.PUT_USER_SETTINGS;
@@ -108,4 +126,4 @@ export declare class ActionUpdateLicenseParams implements Action {
         communityGrantLicense: boolean;
     });
 }
-export type AuthActions = ActionAuthAuthenticated | ActionAuthUnauthenticated | ActionAuthLoadUser | ActionAuthUpdateUserDetails | ActionAuthUpdateLastPublicDashboardId | ActionAuthUpdateHasRepository | ActionPreferencesUpdateOpenedMenuSection | ActionPreferencesPutUserSettings | ActionPreferencesDeleteUserSettings | ActionAuthUpdateAuthUser | ActionUpdateMobileQrCodeEnabled | ActionUpdateLicenseParams;
+export type AuthActions = ActionAuthAuthenticated | ActionAuthUnauthenticated | ActionAuthLoadUser | ActionAuthUpdateUserDetails | ActionAuthUpdateLastPublicDashboardId | ActionAuthUpdateHasRepository | ActionPreferencesUpdateOpenedMenuSection | ActionPreferencesUpdateAiTour | ActionPreferencesUpdateHomeCards | ActionPreferencesPutUserSettings | ActionPreferencesDeleteUserSettings | ActionAuthUpdateAuthUser | ActionUpdateMobileQrCodeEnabled | ActionUpdateLicenseParams;

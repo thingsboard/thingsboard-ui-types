@@ -22,6 +22,7 @@ export declare class LoginComponent extends PageComponent implements OnInit {
     oauth2Clients: Array<OAuth2ClientLoginInfo>;
     class: string;
     constructor(authService: AuthService, wl: WhiteLabelingService, selfRegistrationService: SelfRegistrationService, translateService: TranslateService, fb: UntypedFormBuilder, router: Router);
+    private destroyRef;
     ngOnInit(): void;
     login(): void;
     platformNameAndVersion$(): Observable<string>;

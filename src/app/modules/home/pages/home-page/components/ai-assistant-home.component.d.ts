@@ -1,0 +1,31 @@
+import { AfterViewInit, ElementRef } from '@angular/core';
+import { AiPromptMessage } from '@shared/models/ai-chat.models';
+import { AiPromptInputComponent } from '@home/components/ai/ai-prompt-input.component';
+import * as i0 from "@angular/core";
+export declare class AiAssistantHomeComponent implements AfterViewInit {
+    composer: AiPromptInputComponent;
+    composerHost: ElementRef<HTMLElement>;
+    readonly composerFocused: import("@angular/core").WritableSignal<boolean>;
+    private router;
+    private panelService;
+    private dialog;
+    private translate;
+    private store;
+    private tourService;
+    private chats;
+    private solutions;
+    readonly hasChats: import("@angular/core").Signal<boolean>;
+    private tourPopup;
+    private renderer;
+    private viewContainerRef;
+    private offer;
+    private offerTimer;
+    constructor();
+    ngAfterViewInit(): void;
+    private showOffer;
+    private closeOffer;
+    private seen;
+    send(prompt: AiPromptMessage): void;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiAssistantHomeComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiAssistantHomeComponent, "tb-ai-assistant-home", never, {}, {}, never, never, false, never>;
+}

@@ -32,6 +32,13 @@ export declare class TbIotHubInstalledItemsTableComponent implements OnInit, OnC
     publishedVersionMap: Map<string, ItemPublishedVersionInfo>;
     updatesChecked: boolean;
     isCheckingUpdates: boolean;
+    updatesCheckFailed: boolean;
+    onlyUpdates: boolean;
+    updatesCount: number | null;
+    installedCount: number;
+    loadFailed: boolean;
+    private loadRun;
+    private countRun;
     private widgetResize$;
     sort: MatSort;
     paginator: MatPaginator;
@@ -47,9 +54,17 @@ export declare class TbIotHubInstalledItemsTableComponent implements OnInit, OnC
     getItemTypeChipClass(itemType: string): string;
     viewItemDetails(item: IotHubInstalledItem): void;
     private openDeviceReviewDialog;
+    canOpen(item: IotHubInstalledItem): boolean;
+    /** Names what Open opens: for a device package, its dashboard, device or integration. */
+    openLabel(item: IotHubInstalledItem): string;
     openEntity(item: IotHubInstalledItem): void;
     checkForUpdates(): void;
-    viewUpdateDetails(publishedInfo: ItemPublishedVersionInfo, installedItem: IotHubInstalledItem): void;
+    showOnlyUpdates(onlyUpdates: boolean): void;
+    private setPageIndex;
+    private publishedVersionIds;
+    retryLoad(): void;
+    private reloadAfterChange;
+    private loadUpdatesCount;
     updateItem(item: IotHubInstalledItem, publishedInfo: ItemPublishedVersionInfo): void;
     getPublishedVersionInfo(item: IotHubInstalledItem): ItemPublishedVersionInfo | undefined;
     private loadData;

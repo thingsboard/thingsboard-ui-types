@@ -15,7 +15,7 @@ export declare class TimeseriesTablePreviewComponent extends AbstractReportTable
     onComponentUpdated(): void;
     private updateCreatedTimePreview;
     cellContent(column: DataKey): string;
-    protected styleFromColumnSettings(column: DataKey, header?: boolean): ComponentStyle;
+    protected styleFromColumnSettings(column: DataKey, header?: boolean, firstColumn?: boolean): ComponentStyle;
     static ɵfac: i0.ɵɵFactoryDeclaration<TimeseriesTablePreviewComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<TimeseriesTablePreviewComponent, "tb-timeseries-table-preview", never, {}, {}, never, never, false, never>;
 }

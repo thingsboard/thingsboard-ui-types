@@ -1,4 +1,3 @@
-import 'hammerjs';
 import { TranslateService, TranslateStore } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
@@ -9,6 +8,8 @@ import { AuthService } from '@core/auth/auth.service';
 import { DashboardReportService } from '@core/http/dashboard-report.service';
 import { DevelopmentService } from '@core/http/development.service';
 import { SystemSetupService } from '@core/http/system-setup.service';
+import { Router } from '@angular/router';
+import { ToastNotificationService } from '@core/services/toast-notification.service';
 import * as i0 from "@angular/core";
 export declare class AppComponent {
     private store;
@@ -21,7 +22,10 @@ export declare class AppComponent {
     private reportService;
     private developmentService;
     private systemSetupService;
-    constructor(store: Store<AppState>, storageService: LocalStorageService, translateStore: TranslateStore, translate: TranslateService, matIconRegistry: MatIconRegistry, domSanitizer: DomSanitizer, authService: AuthService, reportService: DashboardReportService, developmentService: DevelopmentService, systemSetupService: SystemSetupService);
+    private router;
+    private toastNotificationService;
+    constructor(store: Store<AppState>, storageService: LocalStorageService, translateStore: TranslateStore, translate: TranslateService, matIconRegistry: MatIconRegistry, domSanitizer: DomSanitizer, authService: AuthService, reportService: DashboardReportService, developmentService: DevelopmentService, systemSetupService: SystemSetupService, router: Router, toastNotificationService: ToastNotificationService);
+    private gotoDefaultPlaceOnInitialNavigationError;
     /**
      * setupAuth() below routes authentication changes, but it is installed only from checkSetupState()'s emission,
      * which fires for READY alone. On a locked instance nothing installs it, so a successful sign-in left the user

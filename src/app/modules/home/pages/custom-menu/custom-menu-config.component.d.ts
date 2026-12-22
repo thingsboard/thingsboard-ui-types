@@ -35,6 +35,8 @@ export declare class CustomMenuConfigComponent extends PageComponent implements 
     showHiddenItems: FormControl;
     customMenuFormGroup: UntypedFormGroup;
     get dragEnabled(): boolean;
+    private aiAssistantPanelService;
+    private destroyRef;
     constructor(store: Store<AppState>, fb: UntypedFormBuilder, router: Router, route: ActivatedRoute, customMenuService: CustomMenuService, userPermissionsService: UserPermissionsService, dialog: MatDialog, breakpointObserver: BreakpointObserver);
     ngOnInit(): void;
     ngOnDestroy(): void;

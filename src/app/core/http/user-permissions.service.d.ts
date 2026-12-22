@@ -18,6 +18,7 @@ export declare class UserPermissionsService {
     private allowedResources;
     private userPermissions;
     private userOwnerId;
+    readonly aiAvailable: import("@angular/core").Signal<boolean>;
     constructor(http: HttpClient, store: Store<AppState>);
     loadPermissionsInfo(): Observable<AllowedPermissionsInfo>;
     hasEntityPermission(entityId: EntityId, operation: Operation, config?: RequestConfig): Observable<boolean>;
@@ -29,7 +30,10 @@ export declare class UserPermissionsService {
     hasSharedReadGroupsPermission(entityType: EntityType): boolean;
     hasReadGenericPermission(resource: Resource): boolean;
     hasGenericPermission(resource: Resource, operation: Operation): boolean;
+    hasGenericPermissionExceptAi(operation: Operation): boolean;
+    private hasEveryOperation;
     isAiEnabled(): boolean;
+    isAiAvailable(operation?: Operation): boolean;
     private isResourceAllowed;
     hasGenericPermissionByEntityGroupType(operation: Operation, groupType: EntityType): boolean;
     hasGenericEntityGroupTypePermission(operation: Operation, groupType: EntityType): boolean;

@@ -2,7 +2,7 @@ import { DashboardService } from '@core/http/dashboard.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
-import { BreakpointId, Dashboard, DashboardLayoutId } from '@shared/models/dashboard.models';
+import { BreakpointId, Dashboard, DashboardInfo, DashboardLayoutId } from '@shared/models/dashboard.models';
 import { DatePipe } from '@angular/common';
 import { EntityAliases } from '@shared/models/alias.models';
 import { MatDialog } from '@angular/material/dialog';
@@ -79,6 +79,7 @@ export declare class ImportExportService {
     openCalculatedFieldImportDialog(importTitle?: string, importFileLabel?: string): Observable<CalculatedField>;
     exportDashboard(dashboardId: string): void;
     importDashboard(customerId: CustomerId, onEditMissingAliases: editMissingAliasesFunction, entityGroupId?: string): Observable<Dashboard>;
+    importDashboardVersion(dashboard: DashboardInfo, onEditMissingAliases: editMissingAliasesFunction): Observable<boolean>;
     exportWidget(dashboard: Dashboard, sourceState: string, sourceLayout: DashboardLayoutId, widget: Widget, widgetTitle: string, breakpoint: BreakpointId): void;
     importWidget(dashboard: Dashboard, targetState: string, onEditMissingAliases: editMissingAliasesFunction, targetLayoutFunction: () => Observable<DashboardLayoutId>, onAliasesUpdateFunction: () => void, onFiltersUpdateFunction: () => void): Observable<ImportWidgetResult>;
     exportWidgetType(widgetTypeId: string): void;
@@ -137,6 +138,8 @@ export declare class ImportExportService {
     private validateImportedImage;
     private validateImportedReportTemplate;
     private validateImportedDashboard;
+    private prepareImportedDashboard;
+    private resolveMissingAliases;
     private validateImportedWidget;
     private validateImportedWidgetTypeDetails;
     private validateImportedWidgetsBundle;

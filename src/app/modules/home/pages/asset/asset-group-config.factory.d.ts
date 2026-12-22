@@ -24,6 +24,7 @@ export declare class AssetGroupConfigFactory implements EntityGroupStateConfigFa
     private router;
     private broadcast;
     private window;
+    private aiAssistantConfigService;
     constructor(groupConfigTableConfigService: GroupConfigTableConfigService<AssetInfo>, userPermissionsService: UserPermissionsService, translate: TranslateService, utils: UtilsService, dialog: MatDialog, homeDialogs: HomeDialogsService, assetService: AssetService, router: Router, broadcast: BroadcastService, window: Window);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<AssetInfo>): Observable<GroupEntityTableConfig<AssetInfo>>;
     importAssets($event: Event, config: GroupEntityTableConfig<AssetInfo>): void;

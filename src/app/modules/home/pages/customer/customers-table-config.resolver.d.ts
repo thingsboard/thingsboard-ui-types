@@ -25,6 +25,7 @@ export declare class CustomersTableConfigResolver {
     private router;
     private store;
     private utils;
+    private aiAssistantConfigService;
     constructor(allEntitiesTableConfigService: AllEntitiesTableConfigService<CustomerInfo>, userPermissionsService: UserPermissionsService, customerService: CustomerService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, router: Router, store: Store<AppState>, utils: UtilsService);
     resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<CustomerInfo>>;
     configDefaults(config: EntityTableConfig<CustomerInfo>): void;

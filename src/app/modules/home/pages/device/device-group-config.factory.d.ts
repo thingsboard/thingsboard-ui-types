@@ -3,7 +3,6 @@ import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { UtilsService } from '@core/services/utils.service';
 import { EntityGroupStateConfigFactory, EntityGroupStateInfo, GroupEntityTableConfig } from '@home/models/group/group-entities-table-config.models';
-import { DestroyRef } from '@angular/core';
 import { DeviceService } from '@core/http/device.service';
 import { BroadcastService } from '@core/services/broadcast.service';
 import { EntityAction } from '@home/models/entity/entity-component.models';
@@ -34,9 +33,8 @@ export declare class DeviceGroupConfigFactory implements EntityGroupStateConfigF
     private wl;
     private iotHubActions;
     private window;
-    private destroyRef;
     private aiDashboardGenerationService;
-    constructor(groupConfigTableConfigService: GroupConfigTableConfigService<DeviceInfo>, userPermissionsService: UserPermissionsService, translate: TranslateService, utils: UtilsService, dialog: MatDialog, homeDialogs: HomeDialogsService, deviceService: DeviceService, router: Router, broadcast: BroadcastService, store: Store<AppState>, wl: WhiteLabelingService, iotHubActions: IotHubActionsService, window: Window, destroyRef: DestroyRef, aiDashboardGenerationService: AiDashboardGenerationService);
+    constructor(groupConfigTableConfigService: GroupConfigTableConfigService<DeviceInfo>, userPermissionsService: UserPermissionsService, translate: TranslateService, utils: UtilsService, dialog: MatDialog, homeDialogs: HomeDialogsService, deviceService: DeviceService, router: Router, broadcast: BroadcastService, store: Store<AppState>, wl: WhiteLabelingService, iotHubActions: IotHubActionsService, window: Window, aiDashboardGenerationService: AiDashboardGenerationService);
     createConfig(params: EntityGroupParams, entityGroup: EntityGroupStateInfo<DeviceInfo>): Observable<GroupEntityTableConfig<DeviceInfo>>;
     deviceWizard(config: GroupEntityTableConfig<DeviceInfo>): Observable<DeviceInfo>;
     importDevices($event: Event, config: GroupEntityTableConfig<DeviceInfo>): void;

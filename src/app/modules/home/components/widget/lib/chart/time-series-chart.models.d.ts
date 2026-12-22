@@ -223,6 +223,7 @@ export interface TimeSeriesChartSettings extends TimeSeriesChartTooltipWidgetSet
     dataZoom: boolean;
     dataZoomUpdateTimewindow: boolean;
     stack: boolean;
+    sortSeries: boolean;
     grid: TimeSeriesChartGridSettings;
     yAxes: TimeSeriesChartYAxes;
     xAxis: TimeSeriesChartXAxisSettings;

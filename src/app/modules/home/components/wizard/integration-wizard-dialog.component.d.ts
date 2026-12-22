@@ -34,7 +34,9 @@ export declare class IntegrationWizardDialogComponent extends DialogComponent<In
     private destroyRef;
     addIntegrationWizardStepper: MatStepper;
     uplinkDataConverterComponent: ConverterComponent;
-    downlinkDataConverterComponent: ConverterComponent;
+    private _downlinkDataConverterComponent;
+    set downlinkDataConverterComponent(component: ConverterComponent);
+    get downlinkDataConverterComponent(): ConverterComponent;
     selectedIndex: number;
     converterType: typeof ConverterType;
     ConverterSourceType: typeof ConverterSourceType;
@@ -60,6 +62,7 @@ export declare class IntegrationWizardDialogComponent extends DialogComponent<In
     add(): void;
     get helpLinkId(): string;
     private createUplinkConverter;
+    get isDownlinkConverterSet(): boolean;
     private createDownlinkConverter;
     private getIntegrationData;
     private createdIntegration;

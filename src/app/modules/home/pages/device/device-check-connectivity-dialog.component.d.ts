@@ -1,4 +1,4 @@
-import { DestroyRef, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { NgZone, OnDestroy, OnInit } from '@angular/core';
 import { DialogComponent } from '@shared/components/dialog.component';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
@@ -25,7 +25,6 @@ export declare class DeviceCheckConnectivityDialogComponent extends DialogCompon
     private telemetryWsService;
     private wl;
     private zone;
-    private destroyRef;
     private aiDashboardGenerationService;
     loadedCommand: boolean;
     status: boolean;
@@ -46,7 +45,7 @@ export declare class DeviceCheckConnectivityDialogComponent extends DialogCompon
     private telemetrySubscriber;
     private currentTime;
     private transportTypes;
-    constructor(store: Store<AppState>, router: Router, data: DeviceCheckConnectivityDialogData, dialogRef: MatDialogRef<DeviceCheckConnectivityDialogComponent>, deviceService: DeviceService, telemetryWsService: TelemetryWebsocketService, wl: WhiteLabelingService, zone: NgZone, destroyRef: DestroyRef, aiDashboardGenerationService: AiDashboardGenerationService);
+    constructor(store: Store<AppState>, router: Router, data: DeviceCheckConnectivityDialogData, dialogRef: MatDialogRef<DeviceCheckConnectivityDialogComponent>, deviceService: DeviceService, telemetryWsService: TelemetryWebsocketService, wl: WhiteLabelingService, zone: NgZone, aiDashboardGenerationService: AiDashboardGenerationService);
     ngOnInit(): void;
     ngOnDestroy(): void;
     close(): void;

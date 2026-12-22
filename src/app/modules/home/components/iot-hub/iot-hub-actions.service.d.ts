@@ -5,6 +5,7 @@ import { DialogService } from '@core/services/dialog.service';
 import { MpItemVersionView } from '@shared/models/iot-hub/iot-hub-version.models';
 import { ItemType } from '@shared/models/iot-hub/iot-hub-item.models';
 import { DeviceInstalledItemDescriptor, IotHubInstalledItem } from '@shared/models/iot-hub/iot-hub-installed-item.models';
+import { IotHubApiService } from '@core/http/iot-hub-api.service';
 import { EntityId } from '@shared/models/id/entity-id';
 import { IotHubAddItemDialogResult } from './iot-hub-add-item-dialog.component';
 import { IotHubItemDetailDialogMode } from './iot-hub-item-detail-dialog.component';
@@ -21,7 +22,8 @@ export declare class IotHubActionsService {
     private dialogService;
     private translate;
     private builtInService;
-    constructor(dialog: MatDialog, dialogService: DialogService, translate: TranslateService, builtInService: IotHubBuiltInService);
+    private iotHubApiService;
+    constructor(dialog: MatDialog, dialogService: DialogService, translate: TranslateService, builtInService: IotHubBuiltInService, iotHubApiService: IotHubApiService);
     openItemDetail(item: MpItemVersionView, installedItem?: IotHubInstalledItem, installedItemsCount?: number, mode?: IotHubItemDetailDialogMode, showCreator?: boolean, preview?: boolean): Observable<any>;
     openInstalledItems(item: MpItemVersionView): Observable<any>;
     addItem(itemType: ItemType, options?: {
@@ -53,6 +55,12 @@ export declare class IotHubActionsService {
         customerId?: string;
     }): Observable<string>;
     reviewDevice(item: MpItemVersionView, deviceDescriptor: DeviceInstalledItemDescriptor): Observable<any>;
+    /**
+     * A device package is updated by the install wizard of the new version: its steps change what
+     * the package created in place, so the device and its history stay. When only texts changed,
+     * the wizard records the new version without opening.
+     */
+    private updateDevice;
     private openDeviceInstallDialog;
     static ɵfac: i0.ɵɵFactoryDeclaration<IotHubActionsService, never>;
     static ɵprov: i0.ɵɵInjectableDeclaration<IotHubActionsService>;

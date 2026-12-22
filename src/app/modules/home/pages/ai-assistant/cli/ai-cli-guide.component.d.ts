@@ -1,0 +1,56 @@
+import { CliAgentInfo, CliBuild, CliOs, CliWay } from '@home/pages/ai-assistant/cli/ai-cli.models';
+import * as i0 from "@angular/core";
+interface CliTreeRow {
+    depth: number;
+    name: string;
+    last: boolean;
+    first: boolean;
+    icon: string;
+    tone?: string;
+}
+export declare class AiCliGuideComponent {
+    private static readonly PICKS_KEY;
+    closed: import("@angular/core").OutputEmitterRef<void>;
+    readonly docs = "https://thingsboard.io/docs/cli/";
+    readonly agents: CliAgentInfo[];
+    readonly builds: import("@home/pages/ai-assistant/cli/ai-cli.models").CliBuildInfo[];
+    readonly links: import("@home/pages/ai-assistant/cli/ai-cli.models").CliDocsLink[];
+    readonly ways: CliWay[];
+    readonly globe: string;
+    readonly url: string;
+    readonly tree: CliTreeRow[];
+    private readonly picks;
+    way: import("@angular/core").WritableSignal<CliWay>;
+    build: import("@angular/core").WritableSignal<CliBuild>;
+    os: import("@angular/core").WritableSignal<CliOs>;
+    fullscreen: import("@angular/core").WritableSignal<boolean>;
+    scrolled: import("@angular/core").WritableSignal<boolean>;
+    private translate;
+    private clipboard;
+    private router;
+    private injector;
+    private host;
+    private zone;
+    private term;
+    readonly hostElement: HTMLElement;
+    constructor();
+    pickWay(way: CliWay, event: Event): void;
+    pickBuild(build: CliBuild): void;
+    toSteps(): void;
+    openApiKeys(): void;
+    toggleFullscreen(): void;
+    onScroll(scroller: HTMLElement): void;
+    buildLink(build: CliBuild): string | null;
+    private scroller;
+    private fillSlots;
+    private blockFor;
+    private termBlock;
+    private installBlock;
+    private agentBlock;
+    private savePicks;
+    private static readPicks;
+    private static storedOs;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AiCliGuideComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AiCliGuideComponent, "tb-ai-cli-guide", never, {}, { "closed": "closed"; }, never, ["[aiChatLead]"], false, never>;
+}
+export {};

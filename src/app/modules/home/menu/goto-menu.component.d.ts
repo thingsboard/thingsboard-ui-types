@@ -4,6 +4,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { CustomTranslatePipe } from '@shared/pipe/custom-translate.pipe';
 import { WhiteLabelingService } from '@core/http/white-labeling.service';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
 import * as i0 from "@angular/core";
 interface GotoMenuLink {
     name: string;
@@ -25,6 +27,7 @@ export declare class GotoMenuComponent implements OnInit, OnDestroy {
     private translate;
     private customTranslate;
     private router;
+    private store;
     wl: WhiteLabelingService;
     searchLinkInput: ElementRef;
     collapsed: boolean;
@@ -35,7 +38,7 @@ export declare class GotoMenuComponent implements OnInit, OnDestroy {
     private searchSubject;
     private searchSubscription;
     searchText: string;
-    constructor(menuService: MenuService, translate: TranslateService, customTranslate: CustomTranslatePipe, router: Router, wl: WhiteLabelingService);
+    constructor(menuService: MenuService, translate: TranslateService, customTranslate: CustomTranslatePipe, router: Router, store: Store<AppState>, wl: WhiteLabelingService);
     ngOnInit(): void;
     ngOnDestroy(): void;
     onSearchInput(): void;
@@ -46,6 +49,8 @@ export declare class GotoMenuComponent implements OnInit, OnDestroy {
     private fetchLinks;
     private allLinks;
     private filterLinks;
+    private accountLinks;
+    private hasMenuLink;
     private toGotoMenus;
     static ɵfac: i0.ɵɵFactoryDeclaration<GotoMenuComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<GotoMenuComponent, "tb-goto-menu", never, { "collapsed": { "alias": "collapsed"; "required": false; }; }, { "searchBtnClicked": "searchBtnClicked"; "linkClicked": "linkClicked"; }, never, never, false, never>;

@@ -26,8 +26,11 @@ export declare class MailTemplatesComponent extends PageComponent implements OnI
     readonly: boolean;
     isDirty: boolean;
     hugeRteOptions: Partial<EditorOptions>;
+    private aiAssistantPanelService;
+    private destroyRef;
     constructor(store: Store<AppState>, route: ActivatedRoute, wl: WhiteLabelingService, userPermissionsService: UserPermissionsService);
     ngOnInit(): void;
+    private applySettings;
     isTenantAdmin(): boolean;
     save(): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<MailTemplatesComponent, never>;

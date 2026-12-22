@@ -1,4 +1,5 @@
 import { BaseData } from '@shared/models/base-data';
+import { EntityType } from '@shared/models/entity-type.models';
 export interface WidgetInstalledItemDescriptor {
     type: 'WIDGET';
     widgetTypeId: {
@@ -37,11 +38,61 @@ export interface DeviceInstalledItemDescriptor {
         entityType: string;
         id: string;
     }[];
+    usedExistingEntityIds?: {
+        entityType: string;
+        id: string;
+    }[];
     dashboardId?: {
         id: string;
     };
     selectedInstallMethod?: string;
     installState?: Record<string, any>;
+}
+/** An entity of an installed device package as the server finds it before an update. */
+export interface DevicePackageEntityState {
+    stepName: string;
+    entityId: {
+        entityType: string;
+        id: string;
+    };
+    exists: boolean;
+    version?: number;
+    modified?: boolean | null;
+    shared: boolean;
+}
+/** A step of a device package install or update, with its entity resolved from the template of the version being installed. */
+export interface DevicePackageStep {
+    name: string;
+    type: string;
+    action: 'KEEP' | 'OVERWRITE' | 'CREATE';
+    entityId?: string;
+    expectedVersion?: number;
+    confirmed?: boolean;
+    entity?: any;
+    credentials?: any;
+    serverAttributes?: any;
+    sharedAttributes?: any;
+    resolution?: string;
+    id?: string;
+    metadata?: Record<string, string | null>;
+    defaultConverter?: boolean;
+}
+export interface DevicePackageRequest {
+    versionId: string;
+    fromVersionId?: string;
+    selectedInstallMethod?: string;
+    installState: Record<string, any>;
+    steps: DevicePackageStep[];
+    customerId?: string;
+    entityGroupId?: string;
+}
+/** All of the request was applied, or none of it: failedStep is the install state key of the step that failed, if one did. */
+export interface DevicePackageResult {
+    success: boolean;
+    errorMessage?: string;
+    failedStep?: string;
+    descriptor?: DeviceInstalledItemDescriptor;
+    outputs?: Record<string, any>;
 }
 export interface SolutionTemplateInstalledItemDescriptor {
     type: 'SOLUTION_TEMPLATE';
@@ -105,6 +156,20 @@ export interface ItemPublishedVersionInfo {
     publishedVersionId: string;
     publishedVersion: string;
 }
+/** An entity that deleting an installed item keeps. */
+export interface IotHubKeptEntity {
+    entityId: {
+        id: string;
+        entityType: string;
+    };
+    name: string;
+}
+export interface IotHubInstalledItemKeptEntities {
+    entities: IotHubKeptEntity[];
+    usedByItemsCount: number;
+    usedExistingCount: number;
+    referencedEntities?: IotHubKeptEntity[];
+}
 export interface IotHubInstalledItem extends BaseData<{
     id: string;
 }> {
@@ -115,4 +180,9 @@ export interface IotHubInstalledItem extends BaseData<{
     version: string;
     descriptor: IotHubInstalledItemDescriptor;
 }
+/** The entity the Open action of an installed item opens, and its URL. */
+export declare const getInstalledItemTarget: (descriptor?: IotHubInstalledItemDescriptor) => {
+    url: string;
+    entityType: EntityType;
+} | null;
 export declare const getInstalledItemUrl: (descriptor?: IotHubInstalledItemDescriptor) => string | null;

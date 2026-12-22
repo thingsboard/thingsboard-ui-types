@@ -16,6 +16,7 @@ export declare class RolesTableConfigResolver {
     private datePipe;
     private customTranslate;
     private readonly config;
+    private aiAssistantConfigService;
     constructor(roleService: RoleService, userPermissionsService: UserPermissionsService, translate: TranslateService, router: Router, datePipe: DatePipe, customTranslate: CustomTranslatePipe);
     resolve(): EntityTableConfig<Role>;
     openRoles($event: Event, role: Role): void;

@@ -20,6 +20,7 @@ export declare class AssetProfilesTableConfigResolver {
     private router;
     private customTranslate;
     private readonly config;
+    private aiAssistantConfigService;
     constructor(assetProfileService: AssetProfileService, importExport: ImportExportService, userPermissionsService: UserPermissionsService, translate: TranslateService, datePipe: DatePipe, dialogService: DialogService, router: Router, customTranslate: CustomTranslatePipe);
     resolve(): EntityTableConfig<AssetProfile>;
     configureAddActions(): Array<HeaderActionDescriptor>;

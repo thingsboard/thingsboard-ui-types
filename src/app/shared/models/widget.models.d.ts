@@ -158,6 +158,7 @@ export declare enum LegendPosition {
 }
 export declare const legendPositions: LegendPosition[];
 export declare const legendPositionTranslationMap: Map<LegendPosition, string>;
+export declare const compareLegendDataKeys: (a: DataKey, b: DataKey) => number;
 export interface LegendConfig {
     position: LegendPosition;
     direction?: LegendDirection;

@@ -1,0 +1,60 @@
+import { AfterViewInit, ElementRef, EventEmitter, OnChanges, OnDestroy } from '@angular/core';
+import { ClusterNode, Edge, GraphComponent, Node } from '@swimlane/ngx-graph';
+import { SolutionDescriptor, SolutionDescriptorAlarm, SolutionDescriptorEntityBase, SolutionDescriptorEntityBaseRelation, SolutionDescriptorIam } from '@shared/models/solution-creator.models';
+import * as i0 from "@angular/core";
+type SectionId = 'profiles' | 'roles' | 'metrics' | 'alarms';
+interface Section {
+    id: SectionId;
+    title: string;
+}
+export declare function roleOperations(permissions: string | undefined): string[];
+export declare class SolutionOverviewComponent implements OnChanges, AfterViewInit, OnDestroy {
+    descriptor: SolutionDescriptor;
+    descriptorChange: EventEmitter<SolutionDescriptor>;
+    graphContainer: ElementRef<HTMLElement>;
+    graphComponent: GraphComponent;
+    private translate;
+    private dialog;
+    private host;
+    mode: import("@angular/core").WritableSignal<"schema" | "list">;
+    open: import("@angular/core").WritableSignal<string>;
+    keysOf: import("@angular/core").WritableSignal<"telemetry" | "relations">;
+    active: import("@angular/core").WritableSignal<SectionId>;
+    wide: import("@angular/core").WritableSignal<boolean>;
+    profiles: SolutionDescriptorEntityBase[];
+    nodes: Node[];
+    links: Edge[];
+    clusters: ClusterNode[];
+    sections: import("@angular/core").Signal<Section[]>;
+    private resize;
+    private scroller;
+    private scrollListener;
+    private graphResize;
+    ngOnChanges(): void;
+    ngAfterViewInit(): void;
+    ngOnDestroy(): void;
+    severityColor(severity: string): string;
+    severityTone(severity: string): string;
+    severityLabel(severity: string): string;
+    setMode(mode: 'list' | 'schema'): void;
+    toggle(key: string): void;
+    goTo(section: SectionId): void;
+    onScroll(scroller: HTMLElement): void;
+    kind(entity: SolutionDescriptorEntityBase): {
+        icon: string;
+        palette: string;
+    };
+    typeLabel(entity: SolutionDescriptorEntityBase): string;
+    relationsOf(entity: SolutionDescriptorEntityBase): SolutionDescriptorEntityBaseRelation[];
+    dataOf(entity: SolutionDescriptorEntityBase): string;
+    operations(iam: SolutionDescriptorIam): string[];
+    alarmKey(alarm: SolutionDescriptorAlarm): string;
+    removeAlarm(alarm: SolutionDescriptorAlarm): void;
+    openFromSchema(node: Node): void;
+    schemaEntity(): SolutionDescriptorEntityBase | undefined;
+    private buildSchema;
+    private observeGraph;
+    static ɵfac: i0.ɵɵFactoryDeclaration<SolutionOverviewComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<SolutionOverviewComponent, "tb-solution-overview", never, { "descriptor": { "alias": "descriptor"; "required": true; }; }, { "descriptorChange": "descriptorChange"; }, never, never, false, never>;
+}
+export {};

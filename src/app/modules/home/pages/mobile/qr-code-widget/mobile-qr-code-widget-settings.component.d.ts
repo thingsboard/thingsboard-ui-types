@@ -7,14 +7,16 @@ import { MobileApplicationService } from '@core/http/mobile-application.service'
 import { BadgePosition } from '@shared/models/mobile-app.models';
 import { EntityType } from '@shared/models/entity-type.models';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
-import { WhiteLabelingService } from '@core/http/white-labeling.service';
+import { ActivatedRoute } from '@angular/router';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import * as i0 from "@angular/core";
 export declare class MobileQrCodeWidgetSettingsComponent extends PageComponent implements HasConfirmForm {
     protected store: Store<AppState>;
     private mobileAppService;
     private fb;
     private userPermissionsService;
-    private wl;
+    private route;
+    private aiAssistantPanelService;
     readonly badgePositionTranslationsMap: Map<BadgePosition, string>;
     readonly entityType: typeof EntityType;
     setBaseURL: boolean;
@@ -35,7 +37,7 @@ export declare class MobileQrCodeWidgetSettingsComponent extends PageComponent i
     private authUser;
     private mobileAppSettings;
     readonly: boolean;
-    constructor(store: Store<AppState>, mobileAppService: MobileApplicationService, fb: FormBuilder, userPermissionsService: UserPermissionsService, wl: WhiteLabelingService);
+    constructor(store: Store<AppState>, mobileAppService: MobileApplicationService, fb: FormBuilder, userPermissionsService: UserPermissionsService, route: ActivatedRoute, aiAssistantPanelService: AiAssistantPanelService);
     isTenantAdmin(): boolean;
     private processMobileAppSettings;
     save(): void;

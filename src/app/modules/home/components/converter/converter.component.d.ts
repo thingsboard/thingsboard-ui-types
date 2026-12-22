@@ -60,10 +60,15 @@ export declare class ConverterComponent extends EntityComponent<Converter> imple
     private integrationsConvertersInfo;
     private defaultUpdateOnlyKeysByIntegrationType;
     private defaultConverterV2Configuration;
+    private readonly defaults$;
+    private scriptTemplateSubscriptions;
     constructor(store: Store<AppState>, translate: TranslateService, converterService: ConverterService, integrationService: IntegrationService, dialog: MatDialog, resourcesService: ResourcesService, converterLibraryService: ConverterLibraryService, entityValue: Converter, entitiesTableConfigValue: EntityTableConfig<Converter>, fb: FormBuilder, cd: ChangeDetectorRef, destroyRef: DestroyRef, userPermissionsService: UserPermissionsService);
     onConverterTypeChange(type: ConverterSourceType): void;
     private updateIntegrationsInfo;
     ngOnInit(): void;
+    private onTypesChanged;
+    private applyTypesDefaults;
+    private whenDefaultsLoaded;
     private resetToNewTab;
     hideDelete(): boolean;
     onConverterSelected(converter: Converter): void;

@@ -20,6 +20,7 @@ export interface AlarmDetailsDialogData {
     allowClear: boolean;
     displayDetails: boolean;
     allowAssign: boolean;
+    displayOriginatorName?: boolean;
 }
 export declare class AlarmDetailsDialogComponent extends DialogComponent<AlarmDetailsDialogComponent, boolean> {
     protected store: Store<AppState>;

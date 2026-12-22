@@ -1,0 +1,57 @@
+import { HomeCardId } from '@shared/models/user-settings.models';
+import * as i0 from "@angular/core";
+type StatusKind = 'crit' | 'warn' | 'ok';
+interface StatusPart {
+    key: string;
+    params?: Record<string, unknown>;
+    cards?: HomeCardId[];
+    link?: string;
+}
+export declare class StatusLineHomeComponent {
+    private telemetryWsService;
+    private zone;
+    private router;
+    private store;
+    private translate;
+    private readonly authority;
+    private readonly customer;
+    readonly sysAdmin: boolean;
+    private readonly homePermissions;
+    private homeCounts;
+    private destroyRef;
+    private readonly canReadAlarms;
+    private readonly canReadDevices;
+    private readonly devicesLink;
+    private readonly shownKey;
+    readonly reserve: boolean;
+    private systemLoad;
+    private subscription;
+    private features;
+    private tenants;
+    private critical;
+    private active;
+    private devices;
+    private inactive;
+    private subscribers;
+    readonly parts: import("@angular/core").Signal<StatusPart[]>;
+    readonly resolved: import("@angular/core").Signal<boolean>;
+    readonly kind: import("@angular/core").Signal<StatusKind>;
+    private tenantParts;
+    private sysAdminParts;
+    private sysAdminKind;
+    private licenseNear;
+    constructor();
+    private watchTenant;
+    private wasShown;
+    private rememberShown;
+    open(part: StatusPart): void;
+    private countAlarms;
+    private watchSysAdmin;
+    private toSystemLoad;
+    private countDevices;
+    private countEntities;
+    private subscribe;
+    static ɵfac: i0.ɵɵFactoryDeclaration<StatusLineHomeComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<StatusLineHomeComponent, "tb-status-line-home", never, {}, {}, never, never, false, never>;
+}
+export {};

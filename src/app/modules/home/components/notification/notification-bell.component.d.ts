@@ -5,6 +5,7 @@ import { TbPopoverService } from '@shared/components/popover.service';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
 import { WhiteLabelingService } from '@core/http/white-labeling.service';
+import { MenuService } from '@core/services/menu.service';
 import * as i0 from "@angular/core";
 export declare class NotificationBellComponent implements OnDestroy {
     private notificationWsService;
@@ -14,12 +15,15 @@ export declare class NotificationBellComponent implements OnDestroy {
     private renderer;
     private viewContainerRef;
     private store;
+    private menuService;
     wl: WhiteLabelingService;
     private notificationSubscriber;
     private notificationCountSubscriber;
     private countSubject;
+    private destroy$;
+    readonly available$: import("rxjs").Observable<boolean>;
     count$: import("rxjs").Observable<string | number>;
-    constructor(notificationWsService: NotificationWebsocketService, zone: NgZone, cd: ChangeDetectorRef, popoverService: TbPopoverService, renderer: Renderer2, viewContainerRef: ViewContainerRef, store: Store<AppState>, wl: WhiteLabelingService);
+    constructor(notificationWsService: NotificationWebsocketService, zone: NgZone, cd: ChangeDetectorRef, popoverService: TbPopoverService, renderer: Renderer2, viewContainerRef: ViewContainerRef, store: Store<AppState>, menuService: MenuService, wl: WhiteLabelingService);
     ngOnDestroy(): void;
     showNotification($event: Event, createVersionButton: MatIconButton): void;
     private initSubscription;

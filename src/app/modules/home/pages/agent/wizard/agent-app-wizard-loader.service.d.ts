@@ -1,3 +1,4 @@
+import { DestroyRef } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AgentService } from '@core/http/agent.service';
 import { EntityId } from '@shared/models/id/entity-id';
@@ -18,7 +19,7 @@ export declare class AgentAppWizardLoaderService {
     private templatesByTypeCache;
     private profilesCache;
     constructor(agentService: AgentService);
-    prewarmTemplates(types: AgentApplicationType[]): void;
+    prewarmTemplates(types: AgentApplicationType[], destroyRef: DestroyRef): void;
     loadTemplate(type: AgentApplicationType): Observable<AgentAppTemplate>;
     loadTemplateByVersion(appType: AgentApplicationType, version: string, configType?: string): Observable<AgentAppTemplate>;
     loadTemplatesByType(type: AgentApplicationType): Observable<AgentAppTemplate[]>;

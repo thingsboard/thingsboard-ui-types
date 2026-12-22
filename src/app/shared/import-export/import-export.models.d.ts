@@ -49,6 +49,7 @@ export declare enum ImportEntityColumnType {
     snmpVersion = "SNMP_VERSION",
     snmpCommunityString = "SNMP_COMMUNITY_STRING",
     isGateway = "IS_GATEWAY",
+    overwriteActivityTime = "OVERWRITE_ACTIVITY_TIME",
     description = "DESCRIPTION",
     edgeLicenseKey = "EDGE_LICENSE_KEY",
     cloudEndpoint = "CLOUD_ENDPOINT",

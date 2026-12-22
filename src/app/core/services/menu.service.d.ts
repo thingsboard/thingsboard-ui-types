@@ -39,6 +39,7 @@ export declare class MenuService {
     availableMenuLinks(): Observable<Array<MenuSection>>;
     availableMenuSections(): Observable<Array<MenuSection>>;
     menuLinkById(id: string): Observable<MenuSection | undefined>;
+    isMenuLinkAvailable(id: string): Observable<boolean>;
     menuLinksByIds(ids: string[]): Observable<Array<MenuSection>>;
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuService, never>;
     static ɵprov: i0.ɵɵInjectableDeclaration<MenuService>;

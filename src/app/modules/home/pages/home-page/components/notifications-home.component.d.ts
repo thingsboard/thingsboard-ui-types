@@ -1,0 +1,53 @@
+import { Notification } from '@shared/models/notification.models';
+import * as i0 from "@angular/core";
+interface NotificationHomeRow {
+    id: string;
+    notification: Notification;
+    icon: string;
+    iconColor: string | null;
+    severity: string | null;
+    title: string;
+    message: string;
+    ago: string;
+    when: string;
+    action: string | null;
+}
+export declare class NotificationsHomeComponent {
+    readonly card: import("@home/pages/home-page/home-cards.models").HomeCardDefinition;
+    readonly inboxLink = "/notification/inbox";
+    private notificationWsService;
+    private zone;
+    private router;
+    private sanitizer;
+    private translate;
+    private utils;
+    private toast;
+    private host;
+    private readonly notifications;
+    private readonly now;
+    readonly total: import("@angular/core").WritableSignal<number>;
+    readonly expanded: import("@angular/core").WritableSignal<boolean>;
+    readonly openId: import("@angular/core").WritableSignal<string>;
+    readonly markAllIcon: import("@angular/core").WritableSignal<boolean>;
+    private markAllWidth;
+    readonly loaded: import("@angular/core").Signal<boolean>;
+    readonly listed: import("@angular/core").Signal<number>;
+    readonly rows: import("@angular/core").Signal<NotificationHomeRow[]>;
+    private subscriber;
+    constructor();
+    toggle(row: NotificationHomeRow, event?: Event): void;
+    onRowKeydown(row: NotificationHomeRow, event: KeyboardEvent): void;
+    markAsRead(row: NotificationHomeRow, event: Event): void;
+    markAllAsRead(): void;
+    runAction(row: NotificationHomeRow, event: Event): void;
+    refresh(): void;
+    private connect;
+    private measureHeader;
+    private toRow;
+    private exactTime;
+    private iconColor;
+    private notify;
+    static ɵfac: i0.ɵɵFactoryDeclaration<NotificationsHomeComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<NotificationsHomeComponent, "tb-notifications-home", never, {}, {}, never, never, false, never>;
+}
+export {};

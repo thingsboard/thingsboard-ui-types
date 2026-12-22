@@ -186,6 +186,7 @@ export declare abstract class DateFormatProcessor {
     static fromSettings($injector: Injector, settings: DateFormatSettings): DateFormatProcessor;
     formatted: string;
     protected constructor($injector: Injector, settings: DateFormatSettings);
+    formattedUpdated?: Observable<void>;
     abstract update(ts: string | number | Date, interval?: Interval): string;
 }
 export declare class SimpleDateFormatProcessor extends DateFormatProcessor {
@@ -200,8 +201,13 @@ export declare class LastUpdateAgoDateFormatProcessor extends DateFormatProcesso
     protected settings: DateFormatSettings;
     private dateAgoPipe;
     private translate;
+    private ngZone;
+    private readonly ts$;
+    readonly formattedUpdated: Observable<void>;
     constructor($injector: Injector, settings: DateFormatSettings);
     update(ts: string | number | Date): string;
+    private format;
+    private agoTicks;
 }
 export declare class AutoDateFormatProcessor extends DateFormatProcessor {
     protected $injector: Injector;

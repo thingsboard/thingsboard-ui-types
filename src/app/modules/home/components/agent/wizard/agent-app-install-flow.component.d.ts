@@ -14,7 +14,7 @@ import { appProfileTrackKey } from '@home/pages/agent/util/virtual-app-profiles'
 import { UserPermissionsService } from '@core/http/user-permissions.service';
 import { AgentAppWizardLoaderService } from '@home/pages/agent/wizard/agent-app-wizard-loader.service';
 import { AgentAppWizardSubmitService } from '@home/pages/agent/wizard/agent-app-wizard-submit.service';
-import { AgentAppUpgradeResult, AgentAppWizardFinish, AgentTypeCard } from '@home/pages/agent/wizard/agent-app-wizard.models';
+import { AgentAppInstallStepKey, AgentAppUpgradeResult, AgentAppWizardFinish, AgentTypeCard } from '@home/pages/agent/wizard/agent-app-wizard.models';
 import { EdgeTemplateCompatibilityService } from '@home/pages/agent/util/edge-template-compatibility.service';
 import * as i0 from "@angular/core";
 export declare class AgentAppInstallFlowComponent extends PageComponent implements OnInit {
@@ -47,6 +47,9 @@ export declare class AgentAppInstallFlowComponent extends PageComponent implemen
     installedApplication: AgentApplication | null;
     installedEvent: AgentAppEvent | null;
     stepper: MatStepper;
+    readonly stepLabels: Record<AgentAppInstallStepKey, string>;
+    steps: AgentAppInstallStepKey[];
+    selectedIndex: number;
     bindings: StepBinding[];
     proposedYaml: string;
     currentYaml: string;
@@ -58,6 +61,7 @@ export declare class AgentAppInstallFlowComponent extends PageComponent implemen
     composeTypeKeys: string[];
     loadingTemplate: boolean;
     loadError: string;
+    mergeError: string;
     private advanceAfterTypeSelect;
     appName: string;
     composeYaml: string;
@@ -66,6 +70,12 @@ export declare class AgentAppInstallFlowComponent extends PageComponent implemen
     useProfile: boolean;
     selectedProfile: AgentAppProfile | null;
     loadingProfiles: boolean;
+    typesWithoutTemplates: Set<AgentApplicationType>;
+    unavailableTypes: Set<AgentApplicationType>;
+    detectingTypes: boolean;
+    private typeAvailability$;
+    private typeLoadSubscription;
+    private mergeSubscription;
     profileSelectFormGroup: UntypedFormGroup;
     filteredProfiles: Observable<AgentAppProfile[]>;
     readonly trackKey: typeof appProfileTrackKey;
@@ -82,8 +92,12 @@ export declare class AgentAppInstallFlowComponent extends PageComponent implemen
     private savedCustomCompose;
     private pendingCustomCompose;
     readonly canCreateAppProfile: boolean;
+    private readonly canReadAppProfiles;
     constructor(router: Router, translate: TranslateService, agentService: AgentService, loader: AgentAppWizardLoaderService, submitSvc: AgentAppWizardSubmitService, userPermissionsService: UserPermissionsService, fb: UntypedFormBuilder, dialog: MatDialog, edgeTemplateCompatibility: EdgeTemplateCompatibilityService, destroyRef: DestroyRef);
     ngOnInit(): void;
+    private detectTypeAvailability;
+    isTypeDisabled(type: AgentApplicationType): boolean;
+    get canCreateProfileForType(): boolean;
     selectType(type: AgentApplicationType): void;
     private advanceFromTypeStep;
     toggleUseProfile(value: boolean): void;
@@ -121,6 +135,13 @@ export declare class AgentAppInstallFlowComponent extends PageComponent implemen
     canSubmit(): boolean;
     submit(): void;
     cancel(): void;
+    currentStep(): AgentAppInstallStepKey | undefined;
+    canGoBack(): boolean;
+    canInstall(): boolean;
+    showNext(): boolean;
+    canGoNext(): boolean;
+    nextStepLabel(): string;
+    private buildSteps;
     static ɵfac: i0.ɵɵFactoryDeclaration<AgentAppInstallFlowComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<AgentAppInstallFlowComponent, "tb-agent-app-install-flow", never, { "agentId": { "alias": "agentId"; "required": false; }; "agent": { "alias": "agent"; "required": false; }; "lockedType": { "alias": "lockedType"; "required": false; }; "lockedRelatedEntity": { "alias": "lockedRelatedEntity"; "required": false; }; "navigateToAgentOnFinish": { "alias": "navigateToAgentOnFinish"; "required": false; }; "selectAgent": { "alias": "selectAgent"; "required": false; }; "embedded": { "alias": "embedded"; "required": false; }; "showBack": { "alias": "showBack"; "required": false; }; "stepperOrientation": { "alias": "stepperOrientation"; "required": false; }; "stepperLabelPosition": { "alias": "stepperLabelPosition"; "required": false; }; }, { "finished": "finished"; "cancelled": "cancelled"; "back": "back"; }, never, never, false, never>;
 }

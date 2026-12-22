@@ -4,7 +4,7 @@ import { EntityType } from '@shared/models/entity-type.models';
 import { ControlValueAccessor } from '@angular/forms';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { TbPopoverService } from '@shared/components/popover.service';
-import { AgentAppArgument, AgentAppArgumentSource } from '@shared/models/agent.models';
+import { AgentAppArgument } from '@shared/models/agent.models';
 import * as i0 from "@angular/core";
 export declare class AgentAppArgumentsComponent implements ControlValueAccessor, OnDestroy {
     private popoverService;
@@ -13,14 +13,14 @@ export declare class AgentAppArgumentsComponent implements ControlValueAccessor,
     private entityService;
     private destroyRef;
     private cd;
-    set disabled(value: boolean);
+    set readonly(value: boolean);
     get disabled(): boolean;
     private inputDisabled;
     private cvaDisabled;
     arguments: AgentAppArgument[];
     expanded: boolean;
     displayColumns: string[];
-    readonly argumentSourceTranslationMap: Map<AgentAppArgumentSource, string>;
+    readonly argumentSourceTranslationMap: Map<import("@shared/models/agent.models").AgentAppArgumentSource, string>;
     readonly tokenExample = "${tb.<name>}";
     entityNameMap: Map<string, string>;
     private popoverComponent;
@@ -39,5 +39,5 @@ export declare class AgentAppArgumentsComponent implements ControlValueAccessor,
     manageArgument($event: Event, matButton: MatButton | MatIconButton, index?: number): void;
     private updateModel;
     static ɵfac: i0.ɵɵFactoryDeclaration<AgentAppArgumentsComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<AgentAppArgumentsComponent, "tb-agent-app-arguments", never, { "disabled": { "alias": "disabled"; "required": false; }; }, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AgentAppArgumentsComponent, "tb-agent-app-arguments", never, { "readonly": { "alias": "readonly"; "required": false; }; }, {}, never, never, false, never>;
 }

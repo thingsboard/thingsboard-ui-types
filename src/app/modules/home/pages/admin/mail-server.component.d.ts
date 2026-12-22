@@ -10,13 +10,17 @@ import { HasConfirmForm } from '@core/guards/confirm-on-exit.guard';
 import { AuthState } from '@core/auth/auth.models';
 import { AuthUser } from '@shared/models/user.model';
 import { UserPermissionsService } from '@core/http/user-permissions.service';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import { DomainSchema } from '@shared/models/oauth2.models';
+import { ActivatedRoute } from '@angular/router';
 import * as i0 from "@angular/core";
 export declare class MailServerComponent extends PageComponent implements OnInit, OnDestroy, HasConfirmForm {
     protected store: Store<AppState>;
     private adminService;
     private translate;
     private userPermissionsService;
+    private route;
+    private aiAssistantPanelService;
     fb: FormBuilder;
     private window;
     authState: AuthState;
@@ -66,8 +70,9 @@ export declare class MailServerComponent extends PageComponent implements OnInit
         name: import("@angular/forms").FormControl<string>;
         scheme: import("@angular/forms").FormControl<DomainSchema>;
     }>;
-    constructor(store: Store<AppState>, adminService: AdminService, translate: TranslateService, userPermissionsService: UserPermissionsService, fb: FormBuilder, window: Window);
+    constructor(store: Store<AppState>, adminService: AdminService, translate: TranslateService, userPermissionsService: UserPermissionsService, route: ActivatedRoute, aiAssistantPanelService: AiAssistantPanelService, fb: FormBuilder, window: Window);
     ngOnInit(): void;
+    private applySettings;
     ngOnDestroy(): void;
     private initTemplates;
     isTenantAdmin(): boolean;

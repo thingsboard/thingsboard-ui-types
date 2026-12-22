@@ -22,6 +22,8 @@ export declare class MapLayerRowComponent implements ControlValueAccessor, OnIni
     openStreetMapLayerTranslationMap: Map<import("@shared/models/widget/maps/map.models").OpenStreetLayerType, string>;
     cartoLayerTypes: import("@shared/models/widget/maps/map.models").CartoLayerType[];
     cartoLayerTranslationMap: Map<import("@shared/models/widget/maps/map.models").CartoLayerType, string>;
+    esriLayerTypes: import("@shared/models/widget/maps/map.models").EsriLayerType[];
+    esriLayerTranslationMap: Map<import("@shared/models/widget/maps/map.models").EsriLayerType, string>;
     googleMapLayerTypes: import("@shared/models/widget/maps/map.models").GoogleLayerType[];
     googleMapLayerTranslationMap: Map<import("@shared/models/widget/maps/map.models").GoogleLayerType, string>;
     hereLayerTypes: import("@shared/models/widget/maps/map.models").HereLayerType[];

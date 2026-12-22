@@ -62,9 +62,7 @@ export declare class EntitiesTableComponent extends PageComponent implements IEn
     cellActionType: typeof CellActionDescriptorType;
     isDetailsOpen: boolean;
     detailsPanelOpened: EventEmitter<boolean>;
-    get isAiAssistantOpen(): boolean;
     aiEnabled: boolean;
-    configureWithAiButton: HeaderActionDescriptor;
     replaceComponent: Type<any>;
     replaceComponentAnchor: TbAnchorComponent;
     entityTableHeaderAnchor: TbAnchorComponent;

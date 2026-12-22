@@ -68,6 +68,8 @@ export declare class AuthService {
     defaultUrl(isAuthenticated: boolean, authState?: AuthState, path?: string, params?: any, data?: any): UrlTree;
     loadUserFromPublicId(publicId: string): Observable<AuthPayload>;
     loadUserFromAccessToken(accessToken?: string): Observable<AuthPayload>;
+    private defaultPlaceUrl;
+    private isDeepLink;
     private loadUser;
     private showLoginErrorDialog;
     private procceedJwtTokenValidate;

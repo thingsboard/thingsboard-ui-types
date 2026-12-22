@@ -10,6 +10,8 @@ export declare class AssetTableHeaderComponent extends EntityTableHeaderComponen
     protected store: Store<AppState>;
     entityType: typeof EntityType;
     includeCustomersLabel: string;
+    private assetProfileService;
+    readonly assetProfileLabel: (assetProfileId: AssetProfileId) => import("rxjs").Observable<string>;
     constructor(store: Store<AppState>);
     ngOnInit(): void;
     assetProfileChanged(assetProfileId: AssetProfileId): void;

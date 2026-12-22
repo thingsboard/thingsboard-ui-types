@@ -1,3 +1,4 @@
+import { DashboardSelectComponent } from '@shared/components/dashboard-select.component';
 import { AfterViewInit, ChangeDetectorRef, ElementRef, EventEmitter, Injector, NgZone, OnDestroy, OnInit, Renderer2, ViewContainerRef } from '@angular/core';
 import { PageComponent } from '@shared/components/page.component';
 import { Store } from '@ngrx/store';
@@ -107,6 +108,9 @@ export declare class DashboardPageComponent extends PageComponent implements IDa
     isMobileApp: boolean;
     isFullscreen: boolean;
     isEdit: boolean;
+    private aiSlash;
+    private releaseSlash;
+    private editedWhileEmpty;
     isEditingWidget: boolean;
     isEditingWidgetClosed: boolean;
     isMobile: boolean;
@@ -154,6 +158,7 @@ export declare class DashboardPageComponent extends PageComponent implements IDa
     set mobileDisplayRightLayoutFirst(mobileDisplayRightLayoutFirst: boolean);
     editWidgetComponent: EditWidgetComponent;
     dashboardWidgetSelectComponent: DashboardWidgetSelectComponent;
+    dashboardSelect: DashboardSelectComponent;
     private changeMobileSize;
     constructor(store: Store<AppState>, window: Window, document: Document, breakpointObserver: BreakpointObserver, route: ActivatedRoute, router: Router, utils: UtilsService, reportService: DashboardReportService, dashboardUtils: DashboardUtilsService, entityService: EntityService, dialogService: DialogService, widgetComponentService: WidgetComponentService, dashboardService: DashboardService, userPermissionsService: UserPermissionsService, panelService: AiAssistantPanelService, wl: WhiteLabelingService, itembuffer: ItemBufferService, importExport: ImportExportService, mobileService: MobileService, dialog: MatDialog, translate: TranslateService, popoverService: TbPopoverService, renderer: Renderer2, ngZone: NgZone, embeddedValue: any, viewContainerRef: ViewContainerRef, cd: ChangeDetectorRef, elRef: ElementRef, injector: Injector, homeService: HomeService);
     ngOnInit(): void;
@@ -198,8 +203,6 @@ export declare class DashboardPageComponent extends PageComponent implements IDa
     get aiAssistantPanelEnabled(): boolean;
     get aiAssistantPanelOpen(): boolean;
     get aiConfigurableForDashboard(): boolean;
-    get showConfigureWithAi(): boolean;
-    toggleAiAssistant($event: Event): void;
     configureWithAi($event: Event): void;
     exportDashboard($event: Event): void;
     generateDashboardReport($event: Event, reportType: DashboardReportType): void;

@@ -4,11 +4,15 @@ import { AppState } from '@core/core.state';
 import { EntityTableHeaderComponent } from '../../components/entity/entity-table-header.component';
 import { DeviceInfo, DeviceInfoFilter } from '@app/shared/models/device.models';
 import { EntityType } from '@shared/models/entity-type.models';
+import { Observable } from 'rxjs';
 import * as i0 from "@angular/core";
 export declare class DeviceTableHeaderComponent extends EntityTableHeaderComponent<DeviceInfo> implements OnInit {
     protected store: Store<AppState>;
     entityType: typeof EntityType;
     includeCustomersLabel: string;
+    private deviceProfileService;
+    private translate;
+    readonly deviceInfoFilterLabel: (deviceInfoFilter: DeviceInfoFilter) => Observable<string>;
     constructor(store: Store<AppState>);
     ngOnInit(): void;
     deviceInfoFilterChanged(deviceInfoFilter: DeviceInfoFilter): void;

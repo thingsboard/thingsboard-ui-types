@@ -15,6 +15,7 @@ export declare class RouterTabsComponent extends PageComponent implements OnInit
     router: Router;
     private menuService;
     private activeComponentService;
+    readonly isRouterTabsComponent = true;
     replaceComponentAnchor: TbAnchorComponent;
     tabsHeaderComponentAnchor: TbAnchorComponent;
     tabsHeaderComponentRef: ComponentRef<any>;

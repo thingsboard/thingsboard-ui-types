@@ -8,6 +8,8 @@ export declare class ResourcesTableHeaderComponent extends EntityTableHeaderComp
     protected store: Store<AppState>;
     readonly resourceTypes: ResourceType[];
     readonly resourceTypesTranslationMap: Map<ResourceType, string>;
+    private translate;
+    readonly resourceTypeLabel: (resourceType: ResourceType) => string;
     constructor(store: Store<AppState>);
     resourceTypeChanged(resourceType: ResourceType): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<ResourcesTableHeaderComponent, never>;

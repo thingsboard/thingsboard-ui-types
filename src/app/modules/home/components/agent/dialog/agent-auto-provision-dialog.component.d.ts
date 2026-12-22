@@ -35,6 +35,7 @@ export declare class AgentAutoProvisionDialogComponent extends DialogComponent<A
     validation: ValidationState;
     searchText: string;
     loading: boolean;
+    selectedIndex: number;
     stepper: MatStepper;
     private autocompleteTrigger;
     stepperLabelPosition: Observable<'bottom' | 'end'>;

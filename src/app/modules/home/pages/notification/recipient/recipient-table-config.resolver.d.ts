@@ -19,6 +19,7 @@ export declare class RecipientTableConfigResolver {
     private customTranslate;
     private userPermissionsService;
     private readonly config;
+    private panelService;
     constructor(store: Store<AppState>, notificationService: NotificationService, translate: TranslateService, dialog: MatDialog, datePipe: DatePipe, customTranslate: CustomTranslatePipe, userPermissionsService: UserPermissionsService);
     resolve(_route: ActivatedRouteSnapshot): EntityTableConfig<NotificationTarget>;
     private editTarget;

@@ -119,7 +119,6 @@ export declare enum MenuId {
     dashboard_all = "dashboard_all",
     dashboard_groups = "dashboard_groups",
     dashboard_shared = "dashboard_shared",
-    ai_solution_creator = "ai_solution_creator",
     device_all = "device_all",
     device_groups = "device_groups",
     device_shared = "device_shared",
@@ -152,6 +151,7 @@ export declare enum MenuId {
     secrets = "secrets",
     ai_models = "ai_models",
     iot_hub = "iot_hub",
+    ai_assistant = "ai_assistant",
     reporting = "reporting",
     report_templates = "report_templates",
     report_scheduling = "report_scheduling",
@@ -165,3 +165,4 @@ export declare const buildUserHome: (currentMenuSections: MenuSection[]) => Arra
 export declare const menuItemToMenuSection: (authState: AuthState, userPermissionsService: UserPermissionsService, allowedMenuIds: Array<MenuId | string>, customStateIds: {
     [stateId: string]: boolean;
 }, item: MenuItem) => MenuSection | undefined;
+export declare const defaultMenuSection: (id: MenuId | string, sysAdmin: boolean) => MenuSection | undefined;

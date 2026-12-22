@@ -56,6 +56,7 @@ export declare class TranslationMapTableComponent extends PageComponent implemen
     filterParams: import("@angular/forms").FormControl<CustomTranslationState[]>;
     private tableResize$;
     private destroy$;
+    private aiAssistantPanelService;
     private defaultSortOrder;
     constructor(store: Store<AppState>, fb: FormBuilder, customTranslationService: CustomTranslationService, cd: ChangeDetectorRef, elementRef: ElementRef, router: Router, route: ActivatedRoute, translate: TranslateService, translateStore: TranslateStore, zone: NgZone);
     ngOnInit(): void;

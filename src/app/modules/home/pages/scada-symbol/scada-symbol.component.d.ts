@@ -2,7 +2,7 @@ import { ChangeDetectorRef, EventEmitter, OnDestroy, OnInit } from '@angular/cor
 import { PageComponent } from '@shared/components/page.component';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ScadaSymbolData, ScadaSymbolEditObjectCallbacks } from '@home/pages/scada-symbol/scada-symbol-editor.models';
 import { ScadaSymbolMetadata } from '@home/components/widget/lib/scada/scada-symbol.models';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
@@ -16,6 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Widget, widgetType } from '@shared/models/widget.models';
 import { WidgetActionCallbacks } from '@home/components/widget/action/manage-widget-actions.component.models';
 import { ScadaSymbolMetadataComponent } from '@home/pages/scada-symbol/metadata-components/scada-symbol-metadata.component';
+import { AiAssistantPanelService } from '@core/services/ai-assistant-panel.service';
 import { MatDialog } from '@angular/material/dialog';
 import { GridType } from 'angular-gridster2';
 import { WidgetService } from '@core/http/widget.service';
@@ -24,6 +25,7 @@ import * as i0 from "@angular/core";
 export declare class ScadaSymbolComponent extends PageComponent implements OnInit, OnDestroy, HasDirtyFlag, ScadaSymbolEditObjectCallbacks {
     protected store: Store<AppState>;
     private route;
+    private router;
     private fb;
     private cd;
     private entityService;
@@ -32,6 +34,7 @@ export declare class ScadaSymbolComponent extends PageComponent implements OnIni
     private imageService;
     private widgetService;
     private userPermissionsService;
+    private panelService;
     private dialog;
     widgetType: typeof widgetType;
     GridType: typeof GridType;
@@ -64,8 +67,13 @@ export declare class ScadaSymbolComponent extends PageComponent implements OnIni
     showCreateWidgetButton: boolean;
     get isDirty(): boolean;
     set isDirty(value: boolean);
-    constructor(store: Store<AppState>, route: ActivatedRoute, fb: UntypedFormBuilder, cd: ChangeDetectorRef, entityService: EntityService, utils: UtilsService, translate: TranslateService, imageService: ImageService, widgetService: WidgetService, userPermissionsService: UserPermissionsService, dialog: MatDialog);
+    constructor(store: Store<AppState>, route: ActivatedRoute, router: Router, fb: UntypedFormBuilder, cd: ChangeDetectorRef, entityService: EntityService, utils: UtilsService, translate: TranslateService, imageService: ImageService, widgetService: WidgetService, userPermissionsService: UserPermissionsService, panelService: AiAssistantPanelService, dialog: MatDialog);
     ngOnInit(): void;
+    private get aiAssistantAvailable();
+    private aiEditorDraftProvider;
+    private setupAiAssistant;
+    private aiEditorDraft;
+    private reloadFromServer;
     ngOnDestroy(): void;
     onApplyScadaSymbolConfig(): void;
     onRevertScadaSymbolConfig(): void;

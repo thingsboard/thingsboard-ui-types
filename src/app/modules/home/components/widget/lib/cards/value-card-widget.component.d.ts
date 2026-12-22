@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, DestroyRef, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef } from '@angular/core';
 import { WidgetContext } from '@home/models/widget-component.models';
 import { ColorProcessor, ComponentStyle, DateFormatProcessor } from '@shared/models/widget-settings.models';
 import { ValueCardLayout, ValueCardWidgetSettings } from './value-card-widget.models';
@@ -13,6 +13,7 @@ export declare class ValueCardWidgetComponent implements OnInit, AfterViewInit, 
     private renderer;
     private widgetComponent;
     private cd;
+    private destroyRef;
     valueCardPanel: ElementRef<HTMLElement>;
     valueCardContent: ElementRef<HTMLElement>;
     settings: ValueCardWidgetSettings;
@@ -41,7 +42,7 @@ export declare class ValueCardWidgetComponent implements OnInit, AfterViewInit, 
     private panelResize$;
     private horizontal;
     private valueFormat;
-    constructor(imagePipe: ImagePipe, sanitizer: DomSanitizer, renderer: Renderer2, widgetComponent: WidgetComponent, cd: ChangeDetectorRef);
+    constructor(imagePipe: ImagePipe, sanitizer: DomSanitizer, renderer: Renderer2, widgetComponent: WidgetComponent, cd: ChangeDetectorRef, destroyRef: DestroyRef);
     ngOnInit(): void;
     ngAfterViewInit(): void;
     ngOnDestroy(): void;

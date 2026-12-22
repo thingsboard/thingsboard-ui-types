@@ -70,6 +70,7 @@ export declare const stepTypeAliasMap: Record<string, string>;
 export interface DeviceInstallStep {
     type: InstallStepType;
     name: string;
+    id?: string;
     file?: string;
     template?: string;
     serverAttributes?: string;
@@ -77,6 +78,8 @@ export interface DeviceInstallStep {
     credentials?: string;
     dockerCompose?: string;
     form?: string;
+    default?: boolean;
+    metadata?: Record<string, string>;
 }
 export interface DevicePackageInfo {
     name: string;
@@ -121,7 +124,27 @@ export interface FormFieldDefinition {
     secretSupport?: boolean;
     secretType?: SecretType;
     group?: string;
+    readOnly?: boolean;
+    resettable?: boolean;
+    placeholder?: string;
+    defaultValueTemplate?: string;
+    defaultValueTemplateHelpText?: string;
+    section?: FormFieldSection;
+    checkConnection?: boolean;
+    checkConnectionFailedText?: string;
+    cleanupPattern?: string;
+    portField?: string;
+    helpPopupId?: string;
+    helpPopupText?: string;
+    errorMessage?: string;
+    row?: string;
+    width?: number;
 }
+export type FormFieldSection = 'advanced';
+/** The value without the port that portField takes, then without the cleanupPattern matches. */
+export declare const cleanFormFieldValue: (field: FormFieldDefinition, value: any) => any;
+/** The port at the end of the value of a field with portField, e.g. 8883 for "eu1.example.com:8883". */
+export declare const pastedPortOf: (field: FormFieldDefinition, value: any) => number | undefined;
 export interface EntityStepOutput {
     id: string;
     name: string;
@@ -132,15 +155,12 @@ export interface EntityStepOutput {
     httpEndpoint?: string;
     baseUrl?: string;
 }
-export type EntityStepStatus = 'pending' | 'running' | 'success' | 'error' | 'conflict';
-export type ConflictType = 'use-or-overwrite' | 'overwrite-or-copy';
+export type EntityStepStatus = 'pending' | 'running' | 'success' | 'error' | 'skipped';
 export interface EntityStepProgress {
     step: DeviceInstallStep;
     status: EntityStepStatus;
     resolvedName?: string;
     entityOutput?: EntityStepOutput;
     errorMessage?: string;
-    existingEntity?: EntityStepOutput;
-    conflictType?: ConflictType;
     resolution?: string;
 }

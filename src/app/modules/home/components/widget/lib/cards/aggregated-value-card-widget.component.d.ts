@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, DestroyRef, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef } from '@angular/core';
 import { AggregatedValueCardKeyPosition, AggregatedValueCardValue, AggregatedValueCardWidgetSettings } from '@home/components/widget/lib/cards/aggregated-value-card.models';
 import { WidgetContext } from '@home/models/widget-component.models';
 import { Observable } from 'rxjs';
@@ -11,6 +11,7 @@ export declare class AggregatedValueCardWidgetComponent implements OnInit, After
     private sanitizer;
     private renderer;
     private cd;
+    private destroyRef;
     chartElement: ElementRef;
     valueCardValues: ElementRef<HTMLElement>;
     valueCardValueContainer: ElementRef<HTMLElement>;
@@ -40,7 +41,7 @@ export declare class AggregatedValueCardWidgetComponent implements OnInit, After
     tickMin$: Observable<string>;
     tickMax$: Observable<string>;
     private panelResize$;
-    constructor(imagePipe: ImagePipe, sanitizer: DomSanitizer, renderer: Renderer2, cd: ChangeDetectorRef);
+    constructor(imagePipe: ImagePipe, sanitizer: DomSanitizer, renderer: Renderer2, cd: ChangeDetectorRef, destroyRef: DestroyRef);
     ngOnInit(): void;
     ngAfterViewInit(): void;
     ngOnDestroy(): void;
